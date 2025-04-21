@@ -7,6 +7,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DIKUArcade", "DIKUArcade", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DIKUArcade", "DIKUArcade\DIKUArcade\DIKUArcade.csproj", "{17C53A8A-F79B-4CBC-8A97-2F7127382C42}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Breakout", "Breakout\Breakout.csproj", "{09E9CBB2-3E53-4AC2-A8DA-A84BC6AF806E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BreakoutTests", "BreakoutTests\BreakoutTests.csproj", "{1C8F8966-E22D-4149-992D-F29D69B38200}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,6 +24,14 @@ Global
 		{17C53A8A-F79B-4CBC-8A97-2F7127382C42}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{17C53A8A-F79B-4CBC-8A97-2F7127382C42}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{17C53A8A-F79B-4CBC-8A97-2F7127382C42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{09E9CBB2-3E53-4AC2-A8DA-A84BC6AF806E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09E9CBB2-3E53-4AC2-A8DA-A84BC6AF806E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09E9CBB2-3E53-4AC2-A8DA-A84BC6AF806E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09E9CBB2-3E53-4AC2-A8DA-A84BC6AF806E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C8F8966-E22D-4149-992D-F29D69B38200}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C8F8966-E22D-4149-992D-F29D69B38200}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C8F8966-E22D-4149-992D-F29D69B38200}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C8F8966-E22D-4149-992D-F29D69B38200}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{17C53A8A-F79B-4CBC-8A97-2F7127382C42} = {4375D13C-4DF3-40F3-BF25-915990EF5F8B}
