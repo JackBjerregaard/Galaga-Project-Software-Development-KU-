@@ -29,7 +29,7 @@ public class LevelParser
             return reader.ReadToEnd();
         }
     }
-    private static Level ParseLevelContent(string content)
+    public static Level ParseLevelContent(string content)
     {
         char[][] map = ParseMapSection(ExtractSection(content, "Map:", "Map/"));
         Dictionary<string, string> metadata = ParseMetadataSection(ExtractSection(content, "Meta:", "Meta/"));
@@ -38,9 +38,21 @@ public class LevelParser
     }
 
     private static string ExtractSection(string content, string startMarker, string endMarker)
-    {
+    {   
+
+        if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(startMarker) || string.IsNullOrEmpty(endMarker)){
+            return string.Empty;    
+        }
         int startIndex = content.IndexOf(startMarker);
+        if (startIndex == -1) {
+            return string.Empty;
+        }
+
         int endIndex = content.IndexOf(endMarker);
+        if (endIndex == -1 || endIndex <= startIndex) {
+            return string.Empty;
+        }
+
         startIndex += startMarker.Length;
 
         string section = content.Substring(startIndex, endIndex - startIndex);
