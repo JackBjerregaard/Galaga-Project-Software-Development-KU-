@@ -8,10 +8,12 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-
+using Breakout.Blocks; 
+using Breakout.LevelLoader; 
 
 public class Game : DIKUGame {
     private GameEventBus gameEventBus;
+    private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
     
     public Game(WindowArgs windowArgs) : base(windowArgs) {
@@ -27,10 +29,16 @@ public class Game : DIKUGame {
             new Image("Breakout.Assets.Images.player.png")
         );
 
+        LoadLevel("level2");
+    }
+    private void LoadLevel(string levelName) {
+        var level = LevelParser.loadLevel(levelName);
+        blocks = BlocksPlacer.Place(level);
     }
 
     public override void Render(WindowContext context) {
         player.RenderEntity(context);
+        blocks.RenderEntities(context);
     }
 
     public override void Update() {

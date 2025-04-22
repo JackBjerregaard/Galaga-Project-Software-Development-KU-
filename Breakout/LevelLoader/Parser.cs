@@ -1,18 +1,15 @@
-namespace LevelLoader;
+namespace Breakout.LevelLoader;
 
 using System.Reflection;
 using System.IO;
 
 
-// Main function to call from your game
 public class LevelParser
 {
     public static Level loadLevel(string levelName)
     {
-        // Build the resource path using the level name
         string resourcePath = $"Breakout.Assets.Levels.{levelName}.txt";
 
-        // Get the resource stream
         var stream = Assembly.GetCallingAssembly().GetManifestResourceStream(resourcePath);
 
         if (stream == null)
@@ -20,13 +17,11 @@ public class LevelParser
             throw new FileNotFoundException($"Level file not found: {resourcePath}");
         }
 
-        // Read the content
         string content = StreamToString(stream);
 
         return ParseLevelContent(content);
     }
 
-    // Helper method to convert a stream to a string
     private static string StreamToString(Stream stream)
     {
         using (StreamReader reader = new StreamReader(stream))
@@ -34,31 +29,24 @@ public class LevelParser
             return reader.ReadToEnd();
         }
     }
-
-    // Helper function to parse the raw content
     private static Level ParseLevelContent(string content)
     {
-        // Splits content into sections and parses each one
-        // This is a placeholder - you'll need to implement this based on your level format
         char[][] map = ParseMapSection(ExtractSection(content, "Map:", "Map/"));
         Dictionary<string, string> metadata = ParseMetadataSection(ExtractSection(content, "Meta:", "Meta/"));
-        Dictionary<string, string> legend = ParseLegendSection(ExtractSection(content, "Legend:", "Legend/"));
+        Dictionary<char, string> legend = ParseLegendSection(ExtractSection(content, "Legend:", "Legend/"));
         return new Level(map,metadata,legend);
     }
 
-    // Helper for extracting sections from content
     private static string ExtractSection(string content, string startMarker, string endMarker)
     {
-        // Returns the text between startMarker and endMarker
         int startIndex = content.IndexOf(startMarker);
-        int endIndex = content.IndexOf(startMarker);
+        int endIndex = content.IndexOf(endMarker);
         startIndex += startMarker.Length;
 
         string section = content.Substring(startIndex, endIndex - startIndex);
         return section.Trim();
     }
 
-    // Parse each section into appropriate structures
     private static char[][] ParseMapSection(string mapSection)
     {
 
@@ -76,14 +64,13 @@ public class LevelParser
     }
     private static Dictionary<string, string> ParseMetadataSection(string metaSection)
     {
-        // Converts the metadata into key-value pairs
         var lines = metaSection.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
         var metadata = new Dictionary<string, string>();
 
         foreach (var line in lines)
         {
-            if (string.IsNullOrWhiteSpace(line) || !contains(':')) continue;
+            if (string.IsNullOrWhiteSpace(line) || !line.Contains(':')) continue;
 
             var parts = line.Split(':', 2);
 
@@ -98,8 +85,7 @@ public class LevelParser
         return metadata;
     }
 
-    private static Dictionary<char, string> ParseLegendSection(string legendSection)
-    {
+    private static Dictionary<char, string> ParseLegendSection(string legendSection) {
         var legend = new Dictionary<char, string>();
         var lines = legendSection.Split('\n', StringSplitOptions.RemoveEmptyEntries);
 
@@ -112,9 +98,8 @@ public class LevelParser
                 string imagePath = parts[1].Trim();
                 legend[symbol] = imagePath;
             }
-
-
         }
-
+        return legend;
     }
+
 }
