@@ -1,0 +1,69 @@
+namespace Breakout.Entities;
+
+using System;
+using System.Numerics;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
+using DIKUArcade.GUI;
+using DIKUArcade.Input;
+
+public class Player : Entity {
+
+    private const float MOVEMENT_SPEED = 0.01f;
+
+    private float moveLeft = 0.0f;
+    private float moveRight = 0.0f;
+
+    public Player(DynamicShape shape, IBaseImage image) : base(shape, image) {
+        //base entity 
+    }
+
+    public void Move() {
+        if (Shape is DynamicShape dynamicShape) {
+            dynamicShape.Move();
+
+            var position = dynamicShape.Position;
+            position.X = Math.Clamp(position.X, 0.0f, 1.0f - dynamicShape.Extent.X);
+            dynamicShape.Position = position;
+        }
+    }
+
+    public void SetmoveLeft(bool val) {
+        moveLeft = val ? -MOVEMENT_SPEED : 0.0f;
+        UpdateVelocity();
+    }
+
+    public void SetmoveRight(bool val) {
+        moveRight = val ? MOVEMENT_SPEED : 0.0f;
+        UpdateVelocity();
+    }
+
+    public void UpdateVelocity() {
+        if (Shape is DynamicShape dynamicShape) {
+            dynamicShape.Velocity.X = moveLeft + moveRight;
+        }
+    }
+
+    public void KeyHandler(KeyboardAction action, KeyboardKey key) {
+        if (action == KeyboardAction.KeyPress) {
+            switch (key) {
+                case KeyboardKey.Left:
+                    SetmoveLeft(true);
+                    break;
+                case KeyboardKey.Right:
+                    SetmoveRight(true);
+                    break;
+            }
+        } else if (action == KeyboardAction.KeyRelease) {
+            switch (key) {
+                case KeyboardKey.Left:
+                    SetmoveLeft(false);
+                    break;
+                case KeyboardKey.Right:
+                    SetmoveRight(false);
+                    break;
+            }
+        }
+    }
+}
+
