@@ -4,7 +4,7 @@ using System.Reflection;
 using System.IO;
 
 
-public class LevelParser
+public static class LevelParser
 {
     public static Level loadLevel(string levelName) {
         string resourcePath = $"Breakout.Assets.Levels.{levelName}.txt";
