@@ -44,6 +44,10 @@ public class Player : Entity {
         }
     }
 
+    public Vector2 GetPosition(){
+        return Shape.Position;
+    }
+
     public void KeyHandler(KeyboardAction action, KeyboardKey key) {
         if (action == KeyboardAction.KeyPress) {
             switch (key) {
