@@ -6,28 +6,21 @@ using System.IO;
 
 public class LevelParser
 {
-    public static Level loadLevel(string levelName)
-    {
+    public static Level loadLevel(string levelName) {
         string resourcePath = $"Breakout.Assets.Levels.{levelName}.txt";
 
         var stream = Assembly.GetCallingAssembly().GetManifestResourceStream(resourcePath);
 
-        if (stream == null)
-        {
+        if (stream == null) {
             throw new FileNotFoundException($"Level file not found: {resourcePath}");
         }
 
-        string content = StreamToString(stream);
+        string content;
+        using (StreamReader reader = new StreamReader(stream)) {
+            content = reader.ReadToEnd();
+        }
 
         return ParseLevelContent(content);
-    }
-
-    private static string StreamToString(Stream stream)
-    {
-        using (StreamReader reader = new StreamReader(stream))
-        {
-            return reader.ReadToEnd();
-        }
     }
     public static Level ParseLevelContent(string content)
     {
@@ -38,10 +31,10 @@ public class LevelParser
     }
 
     private static string ExtractSection(string content, string startMarker, string endMarker)
-    {   
+    {
 
         if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(startMarker) || string.IsNullOrEmpty(endMarker)){
-            return string.Empty;    
+            return string.Empty;
         }
         int startIndex = content.IndexOf(startMarker);
         if (startIndex == -1) {
