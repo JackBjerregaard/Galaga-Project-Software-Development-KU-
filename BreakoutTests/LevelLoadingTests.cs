@@ -8,9 +8,8 @@ using System.Collections.Generic;
 public class LevelLoadingTests {
 
     [Test]
+    // Testing for differences in metadata
     public void ParseLevel_MetaDataDifference() {
-
-        // Creating data structure
         string levelContent = @"
         Map:
         ------------
@@ -40,7 +39,6 @@ public class LevelLoadingTests {
     [Test]
     // Same as ParseLevel_MetaDataDifference but with a missing "TimeLimit"
     public void ParseLevel_MetaDataDifference2() {
-        
         string levelContent2 = @"
         Map:
         ------------
@@ -80,7 +78,7 @@ public class LevelLoadingTests {
         Meta:
         Name: Central Mass
         TimeLimit: 60
-        Author: John Doe
+        Author: Olafur
         Meta/
         Legend:
         #) red-block.png
@@ -92,7 +90,7 @@ public class LevelLoadingTests {
         Assert.That(level3.Metadata.ContainsKey("Name"));
         Assert.That(level3.Metadata.ContainsKey("TimeLimit"));
         Assert.That(level3.Metadata.ContainsKey("Author"));
-        Assert.That(level3.Metadata["Author"], Is.EqualTo("John Doe"));
+        Assert.That(level3.Metadata["Author"], Is.EqualTo("Olafur"));
     }
 
     [Test]
@@ -186,13 +184,10 @@ public class LevelLoadingTests {
     [Test]
     // Testing for invalid format with just a string
     public void ParseLevel_HandleInvalidFormat2() {
-        
         string content = "This is just a normal text string.";
-
         
         var level = LevelParser.ParseLevelContent(content);
 
-        
         Assert.That(level.Metadata, Is.Empty);
         Assert.That(level.Legend, Is.Empty);
         Assert.That(level.Map.Length, Is.EqualTo(0));
