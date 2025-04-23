@@ -1,17 +1,15 @@
 namespace BreakoutTests;
 
-using System;
 using NUnit.Framework;
 using Breakout.LevelLoader;
 using System.Collections.Generic;
 
 [TestFixture]
-partial class LevelLoadingTests {
+public class LevelLoadingTests {
 
     [Test]
+    // Testing for differences in metadata
     public void ParseLevel_MetaDataDifference() {
-
-        // Creating data structure
         string levelContent = @"
         Map:
         ------------
@@ -41,7 +39,6 @@ partial class LevelLoadingTests {
     [Test]
     // Same as ParseLevel_MetaDataDifference but with a missing "TimeLimit"
     public void ParseLevel_MetaDataDifference2() {
-        
         string levelContent2 = @"
         Map:
         ------------
@@ -81,7 +78,7 @@ partial class LevelLoadingTests {
         Meta:
         Name: Central Mass
         TimeLimit: 60
-        Author: John Doe
+        Author: Olafur
         Meta/
         Legend:
         #) red-block.png
@@ -93,13 +90,12 @@ partial class LevelLoadingTests {
         Assert.That(level3.Metadata.ContainsKey("Name"));
         Assert.That(level3.Metadata.ContainsKey("TimeLimit"));
         Assert.That(level3.Metadata.ContainsKey("Author"));
-        Assert.That(level3.Metadata["Author"], Is.EqualTo("John Doe"));
+        Assert.That(level3.Metadata["Author"], Is.EqualTo("Olafur"));
     }
 
     [Test]
+    // Testing to make sure that data structures is the same when reading it
     public void ParseLevel_StoringDataCorrectly() {
-
-        // Creating data structure
         string levelContent4 = @"
         Map:
         ------------
@@ -149,36 +145,88 @@ partial class LevelLoadingTests {
     }
 
     [Test]
+    // Testing handling of empty files
     public void ParseLevel_HandleEmptyFile() {
         string emptyLevelContent = "";
+
         var level = LevelParser.ParseLevelContent(emptyLevelContent);
 
         Assert.That(level, Is.Not.Null);
         Assert.That(level.Metadata, Is.Empty);
+        Assert.That(level.Legend, Is.Empty);
+        Assert.That(level.Map.Length, Is.EqualTo(0));
     }
 
     [Test]
+    // Testing for invalid format with missing end markers
     public void ParseLevel_HandleInvalidFormat() {
-        string invalidLevelContent = @"
+        string content = @"
         Map:
-        ------------
-        ----#%#%----
-        ------------
+        ---#---
+        ---#---
 
         Meta:
-        Name: Invalid Map
+        Name: Test Level
         TimeLimit: 60
-        Meta/
-        
+
         Legend:
-        #) red-block.png
-        %) orange-block.png
-        Legend/";
+        #) block.png
+        Legend/
+    ";
 
-        var level5 = LevelParser.ParseLevelContent(invalidLevelContent);
+        var level = LevelParser.ParseLevelContent(content);
 
-        Assert.That(level5.Metadata.ContainsKey("Name"), Is.True);
-        Assert.That(level5.Metadata.ContainsKey("TimeLimit"), Is.True);
+        Assert.That(level.Map.Length, Is.EqualTo(0), "Map should be empty due to missing end marker.");
+        Assert.That(level.Metadata, Is.Empty, "Metadata should be empty due to missing end marker.");
+        Assert.That(level.Legend.Count, Is.EqualTo(1));
+    }
+
+    [Test]
+    // Testing for invalid format with just a string
+    public void ParseLevel_HandleInvalidFormat2() {
+        string content = "This is just a normal text string.";
+        
+        var level = LevelParser.ParseLevelContent(content);
+
+        Assert.That(level.Metadata, Is.Empty);
+        Assert.That(level.Legend, Is.Empty);
+        Assert.That(level.Map.Length, Is.EqualTo(0));
+    }
+
+    [Test]
+    // Testing for invalid format for metadata
+    public void ParseLevel_HandleInvalidFormat3() {
+        string content = @"
+        Meta:
+        Name=Test Level
+        TimeLimit
+        Author: David
+        Meta/
+        ";
+
+        var level = LevelParser.ParseLevelContent(content);
+
+        Assert.That(level.Metadata.ContainsKey("Author"), Is.True);
+        Assert.That(level.Metadata.ContainsKey("Name"), Is.False, "Invalid format with '=' should be ignored.");
+        Assert.That(level.Metadata.ContainsKey("TimeLimit"), Is.False, "Missing colon should be ignored.");
+    }
+
+    [Test]
+    // Testing for invalid format for legend entries
+    public void ParseLevel_HandleInvalidFormat4() {
+        string content = @"
+            Legend:
+            * red.png       
+            #) blue.png     
+            %) green.png
+            Legend/
+        ";
+
+        var level = LevelParser.ParseLevelContent(content);
+
+        Assert.That(level.Legend.Count, Is.EqualTo(2), "Only valid legend line should be parsed.");
+        Assert.That(level.Legend.ContainsKey('%'), Is.True);
+        Assert.That(level.Legend.ContainsKey('#'), Is.True);
     }
 }
 

@@ -99,7 +99,7 @@ public static class LevelParser
             var parts = line.Split(")", 2);
             if (parts.Length == 2)
             {
-                char symbol = parts[0][0];
+                char symbol = parts[0].Trim()[0];
                 string imagePath = parts[1].Trim();
                 legend[symbol] = imagePath;
             }
