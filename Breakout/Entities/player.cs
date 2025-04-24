@@ -28,12 +28,12 @@ public class Player : Entity {
         }
     }
 
-    public void SetmoveLeft(bool val) {
+    public void SetMoveLeft(bool val) {
         moveLeft = val ? -MOVEMENT_SPEED : 0.0f;
         UpdateVelocity();
     }
 
-    public void SetmoveRight(bool val) {
+    public void SetMoveRight(bool val) {
         moveRight = val ? MOVEMENT_SPEED : 0.0f;
         UpdateVelocity();
     }
@@ -52,19 +52,19 @@ public class Player : Entity {
         if (action == KeyboardAction.KeyPress) {
             switch (key) {
                 case KeyboardKey.Left:
-                    SetmoveLeft(true);
+                    SetMoveLeft(true);
                     break;
                 case KeyboardKey.Right:
-                    SetmoveRight(true);
+                    SetMoveRight(true);
                     break;
             }
         } else if (action == KeyboardAction.KeyRelease) {
             switch (key) {
                 case KeyboardKey.Left:
-                    SetmoveLeft(false);
+                    SetMoveLeft(false);
                     break;
                 case KeyboardKey.Right:
-                    SetmoveRight(false);
+                    SetMoveRight(false);
                     break;
             }
         }
