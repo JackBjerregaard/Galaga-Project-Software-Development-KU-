@@ -9,7 +9,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_MetaDataDifference() {
-        var level = LevelParser.LoadLevel("test_Level_MetaDataDifference");
+        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference.txt");
 
         Assert.That(level.Metadata.ContainsKey("Name"));
         Assert.That(level.Metadata.ContainsKey("TimeLimit"));
@@ -19,7 +19,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_MetaDataDifference2() {
-        var level2 = LevelParser.LoadLevel("test_Level_MetaDataDifference2");
+        var level2 = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference2.txt");
 
         Assert.That(level2.Metadata.ContainsKey("Name"));
         Assert.That(level2.Metadata.ContainsKey("TimeLimit"), Is.False);
@@ -28,7 +28,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_MetaDataDifference3() {
-        var level3 = LevelParser.LoadLevel("test_Level_MetaDataDifference3");
+        var level3 = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference3.txt");
 
         Assert.That(level3.Metadata.ContainsKey("Name"));
         Assert.That(level3.Metadata.ContainsKey("TimeLimit"));
@@ -38,7 +38,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_StoringDataCorrectly() {
-        var level4 = LevelParser.LoadLevel("test_Level_StoringDataCorrectly");
+        var level4 = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_StoringDataCorrectly.txt");
 
         Assert.That(level4.Map, Is.Not.Null);
         Assert.That(level4.Map.Length, Is.EqualTo(6));
@@ -60,8 +60,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleEmptyFile() {
-        string content = File.ReadAllText("test_Level_Empty.txt");
-        var level = LevelParser.LoadLevel(content);
+        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_Empty.txt");
 
         Assert.That(level, Is.Not.Null);
         Assert.That(level.Metadata, Is.Empty);
@@ -71,8 +70,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat() {
-        string content = File.ReadAllText("test_Level_InvalidFormat.txt");
-        var level = LevelParser.LoadLevel(content);
+        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat.txt");
 
         Assert.That(level.Map.Length, Is.EqualTo(0));
         Assert.That(level.Metadata, Is.Empty);
@@ -81,8 +79,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat2() {
-        string content = File.ReadAllText("test_Level_InvalidFormat2.txt");
-        var level = LevelParser.LoadLevel(content);
+        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat2.txt");
 
         Assert.That(level.Metadata, Is.Empty);
         Assert.That(level.Legend, Is.Empty);
@@ -91,8 +88,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat3() {
-        string content = File.ReadAllText("test_Level_InvalidFormat3.txt");
-        var level = LevelParser.LoadLevel(content);
+        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat3.txt");
 
         Assert.That(level.Metadata.ContainsKey("Author"), Is.True);
         Assert.That(level.Metadata.ContainsKey("Name"), Is.False);
@@ -101,8 +97,7 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat4() {
-        string content = File.ReadAllText("test_Level_InvalidFormat4.txt");
-        var level = LevelParser.LoadLevel(content);
+        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat4.txt");
 
         Assert.That(level.Legend.Count, Is.EqualTo(2));
         Assert.That(level.Legend.ContainsKey('%'));

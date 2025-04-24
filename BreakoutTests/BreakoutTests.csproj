@@ -22,7 +22,7 @@
   </ItemGroup>
 
    <ItemGroup>
-    <EmbeddedResource Include=" ..\Breakout\Assets\**\*.png" />
-    <EmbeddedResource Include="..\Breakout\Assets\**\*.txt"/>
+    <EmbeddedResource Include=" ..\BreakoutTests\Assets\**\*.txt" />
+    <EmbeddedResource Include="..\Breakout\Assets\**\*.png"/>
   </ItemGroup>
 </Project>

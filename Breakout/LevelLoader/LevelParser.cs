@@ -5,13 +5,12 @@ using System.Reflection;
 
 
 public static class LevelParser {
-    public static Level LoadLevel(string levelName) {
-        string resourcePath = $"Breakout.Assets.Levels.{levelName}.txt";
+    public static Level LoadLevel(string levelFile) {
 
-        var stream = Assembly.GetCallingAssembly().GetManifestResourceStream(resourcePath);
+        var stream = Assembly.GetCallingAssembly().GetManifestResourceStream(levelFile);
 
         if (stream == null) {
-            throw new FileNotFoundException($"Level file not found: {resourcePath}");
+            throw new FileNotFoundException($"Level file not found: {levelFile}");
         }
 
         string content;

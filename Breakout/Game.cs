@@ -29,7 +29,7 @@ public class Game : DIKUGame {
             new Image("Breakout.Assets.Images.player.png")
         );
 
-        LoadLevel("central-mass");
+        LoadLevel("Breakout.Assets.Levels.central-mass.txt");
     }
     private void LoadLevel(string levelName) {
         var level = LevelParser.LoadLevel(levelName);
