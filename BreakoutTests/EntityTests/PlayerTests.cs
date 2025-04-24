@@ -36,7 +36,7 @@ public class TestsPlayer {
     [Test]
     // Testing for moving left should be possible
     public void MoveLeftTest() {
-        testPlayer.SetmoveLeft(true);
+        testPlayer.SetMoveLeft(true);
         testPlayer.Move();
 
         Assert.That(testPlayer.GetPosition().X, Is.LessThan(0.435f));
@@ -44,7 +44,7 @@ public class TestsPlayer {
     [Test]
     // Testing for moving right should be possible
     public void MoveRightTest() {
-        testPlayer.SetmoveRight(true);
+        testPlayer.SetMoveRight(true);
         testPlayer.Move();
 
         Assert.That(testPlayer.GetPosition().X, Is.GreaterThan(0.435f));
@@ -54,7 +54,7 @@ public class TestsPlayer {
     // Testing for moving left at boundary
     public void LeftBoundaryTest() {
         var startX = testPlayer3.GetPosition().X;
-        testPlayer3.SetmoveLeft(true);
+        testPlayer3.SetMoveLeft(true);
         testPlayer3.Move();
 
         Assert.That(testPlayer3.GetPosition().X, Is.EqualTo(startX));
@@ -64,7 +64,7 @@ public class TestsPlayer {
     // Testing for moving right at boundary
     public void RightBoundaryTest() {
         var startX = testPlayer2.GetPosition().X;
-        testPlayer2.SetmoveRight(true);
+        testPlayer2.SetMoveRight(true);
         testPlayer2.Move();
 
         Assert.That(testPlayer2.GetPosition().X, Is.EqualTo(startX));
@@ -75,7 +75,7 @@ public class TestsPlayer {
     public void NoStutterLeftEdge(){
         var startX = testPlayer3.GetPosition().X;
 
-        testPlayer3.SetmoveLeft(true);
+        testPlayer3.SetMoveLeft(true);
 
         for (int i = 0; i < 10; i++) {
             testPlayer3.Move();
@@ -89,7 +89,7 @@ public class TestsPlayer {
     public void NoStutterRightEdge(){
         var startX = testPlayer2.GetPosition().X;
 
-        testPlayer2.SetmoveRight(true);
+        testPlayer2.SetMoveRight(true);
 
         for (int i = 0; i < 10; i++) {
             testPlayer2.Move();
