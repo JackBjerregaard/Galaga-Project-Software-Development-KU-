@@ -1,0 +1,11 @@
+Map:
+---#---
+---#---
+
+Meta:
+Name: Test Level
+TimeLimit: 60
+
+Legend:
+#) block.png
+Legend/

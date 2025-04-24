@@ -1,0 +1,5 @@
+Legend:
+* red.png       
+#) blue.png     
+%) green.png
+Legend/

@@ -1,0 +1,17 @@
+Map:
+------------
+------------
+----#%#%----
+----#%#%----
+------------
+------------
+Map/
+Meta:
+Name: Central Mass
+TimeLimit: 60
+Author: Olafur
+Meta/
+Legend:
+#) red-block.png
+%) orange-block.png
+Legend/
