@@ -1,15 +1,15 @@
 namespace Breakout;
 
 using System.Numerics;
+using Breakout.Blocks;
+using Breakout.Entities;
+using Breakout.LevelLoader;
 using DIKUArcade;
 using DIKUArcade.Entities;
-using Breakout.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout.Blocks;
-using Breakout.LevelLoader;
 
 public class Game : DIKUGame {
     private GameEventBus gameEventBus;
@@ -32,7 +32,7 @@ public class Game : DIKUGame {
         LoadLevel("central-mass");
     }
     private void LoadLevel(string levelName) {
-        var level = LevelParser.loadLevel(levelName);
+        var level = LevelParser.LoadLevel(levelName);
         blocks = BlocksPlacer.Place(level);
     }
 

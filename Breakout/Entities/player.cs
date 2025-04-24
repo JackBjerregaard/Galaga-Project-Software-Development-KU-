@@ -44,7 +44,7 @@ public class Player : Entity {
         }
     }
 
-    public Vector2 GetPosition(){
+    public Vector2 GetPosition() {
         return Shape.Position;
     }
 

@@ -1,8 +1,8 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using NUnit.Framework;
-using Breakout.LevelLoader;
 using System.Collections.Generic;
+using Breakout.LevelLoader;
+using NUnit.Framework;
 
 [TestFixture]
 public class LevelLoadingTests {
@@ -55,7 +55,7 @@ public class LevelLoadingTests {
         #) red-block.png
         %) orange-block.png
         Legend/";
-        
+
         var level2 = LevelParser.ParseLevelContent(levelContent2);
 
         Assert.That(level2.Metadata.ContainsKey("Name"));
@@ -135,12 +135,12 @@ public class LevelLoadingTests {
         Assert.That(level4.Metadata["TimeLimit"], Is.EqualTo("60"));
         Assert.That(level4.Metadata.ContainsKey("Author"));
         Assert.That(level4.Metadata["Author"], Is.EqualTo("Sven"));
-        
+
         // Check the Legend structure
         Assert.That(level4.Legend, Is.Not.Null);
         Assert.That(level4.Legend.ContainsKey('#'));
         Assert.That(level4.Legend['#'], Is.EqualTo("red-block.png"));
-        Assert.That(level4.Legend.ContainsKey('%')); 
+        Assert.That(level4.Legend.ContainsKey('%'));
         Assert.That(level4.Legend['%'], Is.EqualTo("orange-block.png"));
     }
 
@@ -185,7 +185,7 @@ public class LevelLoadingTests {
     // Testing for invalid format with just a string
     public void ParseLevel_HandleInvalidFormat2() {
         string content = "This is just a normal text string.";
-        
+
         var level = LevelParser.ParseLevelContent(content);
 
         Assert.That(level.Metadata, Is.Empty);
