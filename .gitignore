@@ -406,5 +406,3 @@ FodyWeavers.xsd
 # Ignore macOS system files
 .DS_Store
 
-# Ignore UML Diagram files for Deliverables
-*.dot

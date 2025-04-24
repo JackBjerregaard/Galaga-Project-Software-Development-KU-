@@ -1,0 +1,41 @@
+digraph BreakoutGame {
+    // Graph settings
+    rankdir=BT;
+    node [shape=record, fontname="Arial", fontsize=10];
+    edge [fontname="Arial", fontsize=9];
+    
+    // Classes
+    DIKUGame [label="{DIKUGame\n<<abstract>>|+ Render(context: WindowContext)\n+ Update()\n+ KeyHandler(action: KeyboardAction, key: KeyboardKey)}"];
+    
+    Game [label="{Game|− gameEventBus: GameEventBus\n− blocks: EntityContainer~Block~\n− player: Player|+ Game(windowArgs: WindowArgs)\n− LoadLevel(levelName: string)\n+ Render(context: WindowContext)\n+ Update()\n+ KeyHandler(action: KeyboardAction, key: KeyboardKey)}"];
+    
+    BreakoutBus [label="{BreakoutBus|− instance: GameEventBus|− BreakoutBus()\n+ GetBus(): GameEventBus\n+ ReadEmbeddedResource(resourceName: string): string}"];
+    
+    Player [label="{Player||+ Move()\n+ KeyHandler(action: KeyboardAction, key: KeyboardKey)\n+ RenderEntity(context: WindowContext)}"];
+    
+    Block [label="{Block|+ Health: int\n+ Value: int|+ Block(shape: Shape, image: IBaseImage, health: int, value: int)\n+ Hit()}"];
+    
+    Entity [label="{Entity\n<<abstract>>||+ RenderEntity(context: WindowContext)}"];
+    
+    LevelParser [label="{LevelParser||+ loadLevel(levelName: string): Level\n+ ParseLevelContent(content: string): Level\n− ExtractSection(content: string, startMarker: string, endMarker: string): string\n− ParseMapSection(mapSection: string): char[][]\n− ParseMetadataSection(metaSection: string): Dictionary~string,string~\n− ParseLegendSection(legendSection: string): Dictionary~char,string~}"];
+    
+    Level [label="{Level|+ Map: char[][]\n+ Metadata: Dictionary~string,string~\n+ Legend: Dictionary~char,string~|+ Level(map: char[][], metadata: Dictionary~string,string~, legend: Dictionary~char,string~)}"];
+    
+    BlocksPlacer [label="{BlocksPlacer||+ Place(level: Level): EntityContainer~Block~}"];
+    
+    // Inheritance relationships
+    Game -> DIKUGame [label="inherits", arrowhead=empty];
+    Block -> Entity [label="inherits", arrowhead=empty];
+    Player -> Entity [label="inherits", arrowhead=empty];
+    
+    // Composition/aggregation relationships
+    Game -> Player [label="1", arrowhead=diamond];
+    Game -> Block [label="0..*", arrowhead=odiamond, style=solid, dir=forward];
+    
+    // Dependencies
+    Game -> BreakoutBus [label="uses 1", style=dashed];
+    Game -> LevelParser [label="uses 1", style=dashed];
+    Game -> BlocksPlacer [label="uses 1", style=dashed];
+    BlocksPlacer -> Block [label="creates 0..*", style=dashed];
+    LevelParser -> Level [label="creates 1", style=dashed];
+}
