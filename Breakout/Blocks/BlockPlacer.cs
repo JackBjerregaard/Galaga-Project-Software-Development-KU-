@@ -1,11 +1,6 @@
 namespace Breakout.Blocks;
 
-using System.Collections.Generic;
-using System.IO;
 using System.Numerics;
-using System.Reflection;
-using Breakout.Blocks;
-using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using LevelLoader;
