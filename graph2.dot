@@ -1,6 +1,6 @@
 digraph BreakoutGame {
     // Graph settings
-    rankdir=BT;
+    rankdir=BT;  // Bottom to top for standard UML layout
     node [shape=record, fontname="Arial", fontsize=10];
     edge [fontname="Arial", fontsize=9];
     
@@ -23,16 +23,18 @@ digraph BreakoutGame {
     
     BlocksPlacer [label="{BlocksPlacer||+ Place(level: Level): EntityContainer~Block~}"];
     
-    // Inheritance relationships
+    // Inheritance relationships - CORRECT
+    // Arrow points from subclass to superclass
     Game -> DIKUGame [label="inherits", arrowhead=empty];
     Block -> Entity [label="inherits", arrowhead=empty];
     Player -> Entity [label="inherits", arrowhead=empty];
     
     // Composition/aggregation relationships
-    Game -> Player [label="1", arrowhead=diamond];
-    Game -> Block [label="0..*", arrowhead=odiamond, style=solid, dir=forward];
+    // Diamond on the container side (Game), arrow pointing to contained element
+    Game -> Player [label="1", dir=both, arrowtail=diamond, arrowhead=none];
+    Game -> Block [label="0..*", dir=both, arrowtail=odiamond, arrowhead=none];
     
-    // Dependencies
+    // Dependencies - arrow points from the dependent to the dependency
     Game -> BreakoutBus [label="uses 1", style=dashed];
     Game -> LevelParser [label="uses 1", style=dashed];
     Game -> BlocksPlacer [label="uses 1", style=dashed];
