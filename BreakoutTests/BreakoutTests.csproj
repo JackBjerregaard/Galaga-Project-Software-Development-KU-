@@ -21,4 +21,8 @@
     <ProjectReference Include="..\Breakout\Breakout.csproj" />
   </ItemGroup>
 
+   <ItemGroup>
+    <EmbeddedResource Include=" ..\Breakout\Assets\**\*.png" />
+    <EmbeddedResource Include="..\Breakout\Assets\**\*.txt"/>
+  </ItemGroup>
 </Project>
