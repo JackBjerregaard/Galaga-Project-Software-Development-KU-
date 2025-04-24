@@ -19,16 +19,16 @@ public static class LevelParser {
             content = reader.ReadToEnd();
         }
 
-        return ParseLevelContent(content);
+        return parseLevelContent(content);
     }
-    public static Level ParseLevelContent(string content) {
-        char[][] map = ParseMapSection(ExtractSection(content, "Map:", "Map/"));
-        Dictionary<string, string> metadata = ParseMetadataSection(ExtractSection(content, "Meta:", "Meta/"));
-        Dictionary<char, string> legend = ParseLegendSection(ExtractSection(content, "Legend:", "Legend/"));
+    private static Level parseLevelContent(string content) {
+        char[][] map = ParseMapSection(extractSection(content, "Map:", "Map/"));
+        Dictionary<string, string> metadata = ParseMetadataSection(extractSection(content, "Meta:", "Meta/"));
+        Dictionary<char, string> legend = ParseLegendSection(extractSection(content, "Legend:", "Legend/"));
         return new Level(map, metadata, legend);
     }
 
-    private static string ExtractSection(string content, string startMarker, string endMarker) {
+    private static string extractSection(string content, string startMarker, string endMarker) {
 
         if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(startMarker) || string.IsNullOrEmpty(endMarker)) {
             return string.Empty;

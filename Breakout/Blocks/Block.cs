@@ -1,4 +1,6 @@
 namespace Breakout.Blocks;
+
+using System.Security.Cryptography.X509Certificates;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
@@ -10,8 +12,6 @@ public class Block : Entity {
         get;
     }
 
-    public bool IsDead = false;
-
     public Block(Shape shape, IBaseImage image, int health, int value) : base(shape, image) {
         Health = health;
         Value = value;
@@ -21,7 +21,7 @@ public class Block : Entity {
         if (Health > 0) {
             Health--;
         } else if (Health <= 0) {
-            IsDead = true;
+            DeleteEntity();
         }
     }
 }
