@@ -1,6 +1,5 @@
 namespace Breakout.LevelLoader;
 
-
 public class Level {
         public char[][] Map { get; }
         public Dictionary<string, string> Metadata { get; }

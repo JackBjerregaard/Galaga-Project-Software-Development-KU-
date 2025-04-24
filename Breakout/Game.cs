@@ -36,6 +36,15 @@ public class Game : DIKUGame {
         blocks = BlocksPlacer.Place(level);
     }
 
+    private void IterateBlocks() {
+        blocks.Iterate(block => {
+            if (block.IsDead) {
+                block.DeleteEntity();
+            }
+        }
+        );
+    }
+
     public override void Render(WindowContext context) {
         player.RenderEntity(context);
         blocks.RenderEntities(context);
@@ -43,6 +52,7 @@ public class Game : DIKUGame {
 
     public override void Update() {
         player.Move();
+        IterateBlocks();
     }
 
     public override void KeyHandler(KeyboardAction action, KeyboardKey key) {
