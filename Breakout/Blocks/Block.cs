@@ -20,8 +20,9 @@ public class Block : Entity {
     public void Hit() {
         if (Health > 0) {
             Health--;
-        } else if (Health <= 0) {
-            DeleteEntity();
+            if (Health == 0) {
+                DeleteEntity();
+            }
         }
     }
 }
