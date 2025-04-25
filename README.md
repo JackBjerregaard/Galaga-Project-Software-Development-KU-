@@ -5,7 +5,7 @@
 - Giacomo Bjerregaard, ldh587
 - Thor Winther, lst124
 - Adrian Timothy Chandler wbt340
-- **GitHub Repository:** [https://github.com/DIKU-SU/exam-team-6-group-1-brekaout](https://github.com/DIKU-SU/exam-team-6-group-1-breakout) 
+- **GitHub Repository:** [https://github.com/DIKU-SU/exam-team-6-group-1-breakout](https://github.com/DIKU-SU/exam-team-6-group-1-breakout) 
 
 ## Instructions to Run the Program and Tests
 
