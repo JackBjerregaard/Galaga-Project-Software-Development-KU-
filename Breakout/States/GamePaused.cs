@@ -53,16 +53,16 @@ public class GamePaused : IGameState {
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
             stateMachine.ActiveState = stateMachine.PreviousState; }
 
-     const int maxIndex = 2;
- 
+    const int MAX_INDEX = 2;
+        
         if (action == KeyboardAction.KeyPress) {
             switch (key) {
                 case KeyboardKey.Up:
-                    active = (active - 1 + maxIndex) % maxIndex; // Wrap around
+                    active = (active - 1 + MAX_INDEX) % MAX_INDEX; 
                     break;
 
                 case KeyboardKey.Down:
-                    active = (active + 1) % maxIndex;
+                    active = (active + 1) % MAX_INDEX;
                     break;
 
                 case KeyboardKey.Enter:
