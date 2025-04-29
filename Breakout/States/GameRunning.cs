@@ -16,8 +16,11 @@ public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
+    private StateMachine stateMachine;
 
-    public Game(WindowArgs windowArgs) : base(windowArgs) {
+    public GameRunning(StateMachine stateMachine) /* : base(windowArgs)  */{
+        this.stateMachine = stateMachine;
+
         gameEventBus = BreakoutBus.GetBus();
 
         float playerWidth = 0.13f;
@@ -31,6 +34,7 @@ public class GameRunning : IGameState {
         );
 
         LoadLevel("Breakout.Assets.Levels.central-mass.txt");
+        this.stateMachine = stateMachine;
     }
     private void LoadLevel(string levelName) {
         var level = LevelParser.LoadLevel(levelName);
@@ -39,16 +43,16 @@ public class GameRunning : IGameState {
 
 
 
-    public override void Render(WindowContext context) {
+    public void Render(WindowContext context) {
         player.RenderEntity(context);
         blocks.RenderEntities(context);
     }
 
-    public override void Update() {
+    public void Update() {
         player.Move();
     }
 
-    public override void KeyHandler(KeyboardAction action, KeyboardKey key) {
-        player.KeyHandler(action, key);
-    }
+    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
+    player.KeyHandler(action, key);
+}
 }

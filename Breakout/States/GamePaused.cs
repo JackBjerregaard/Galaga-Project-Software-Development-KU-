@@ -8,6 +8,7 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
+using Breakout;
 
 
 public class GamePaused : IGameState {
