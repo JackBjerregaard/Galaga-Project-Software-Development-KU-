@@ -33,11 +33,15 @@ public class GameRunning : IGameState {
             new Image("Breakout.Assets.Images.player.png")
         );
 
-        LoadLevel("Breakout.Assets.Levels.central-mass.txt");
-        this.stateMachine = stateMachine;
+        LoadLevel(LevelManager.GetCurrentLevel());;
     }
-    private void LoadLevel(string levelName) {
-        var level = LevelParser.LoadLevel(levelName);
+    private void LoadLevel(string? levelPath) {
+        if (levelPath == null) {
+            LevelManager.ResetLevels();
+            stateMachine.ActiveState = new MainMenu(stateMachine);
+            return;
+        }
+        var level = LevelParser.LoadLevel(levelPath);
         blocks = BlocksPlacer.Place(level);
     }
 
@@ -54,5 +58,11 @@ public class GameRunning : IGameState {
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
     player.KeyHandler(action, key);
-}
+    if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
+        stateMachine.ActiveState = new GamePaused(stateMachine);
+    }
+    if (action == KeyboardAction.KeyPress && key == KeyboardKey.N) {
+        LoadLevel(LevelManager.LoadNextLevel());
+    }
+    }
 }

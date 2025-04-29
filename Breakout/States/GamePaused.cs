@@ -1,4 +1,4 @@
-/* namespace Breakout.States;
+namespace Breakout.States;
 
 using System;
 using System.Collections.Generic;
@@ -19,12 +19,11 @@ public class GamePaused : IGameState {
     private StationaryShape backGroundShape;
     private int active = 0;
 
-}   
-   /* public GamePaused (StateMachine stateMachine) {
+    public GamePaused (StateMachine stateMachine) {
         this.stateMachine = stateMachine;
         continueGame = new Text("Continue", new Vector2(0.3f, 0.8f), 0.7f);
         mainMenu = new Text("Main menu", new Vector2(0.3f, 0.5f), 0.7f);
-        backGroundImage = new Image("Breakout.Assets.Images.BreakoutTitleScreen.png");
+        backGroundImage = new Image("Breakout.Assets.Images.SpaceBackground.png");
         backGroundShape = new StationaryShape(
             new Vector2(0.0f, 0.0f),
             new Vector2(1.0f, 1f)
@@ -51,11 +50,11 @@ public class GamePaused : IGameState {
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
-/*         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
-            stateMachine.ActiveState = stateMachine.PreviousState; }*/
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
+            stateMachine.ActiveState = stateMachine.PreviousState; }
 
-/*     const int maxIndex = 2;
-/*
+     const int maxIndex = 2;
+ 
         if (action == KeyboardAction.KeyPress) {
             switch (key) {
                 case KeyboardKey.Up:
@@ -75,5 +74,5 @@ public class GamePaused : IGameState {
                     break;
             }
         }
-    }/*
-} */
+    }
+}
