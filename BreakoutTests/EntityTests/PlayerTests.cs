@@ -36,6 +36,8 @@ public class TestsPlayer {
     [Test]
     // Testing for moving left should be possible
     public void MoveLeftTest() {
+        Assert.That(testPlayer.GetPosition().X, Is.EqualTo(0.435f));
+
         testPlayer.SetMoveLeft(true);
         testPlayer.Move();
 
@@ -44,6 +46,8 @@ public class TestsPlayer {
     [Test]
     // Testing for moving right should be possible
     public void MoveRightTest() {
+        Assert.That(testPlayer.GetPosition().X, Is.EqualTo(0.435f));
+
         testPlayer.SetMoveRight(true);
         testPlayer.Move();
 

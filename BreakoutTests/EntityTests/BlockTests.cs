@@ -40,6 +40,8 @@ public class TestsBlock {
     [Test]
     // Testing for getting hit and losing health
     public void TestDecreasesHealth() {
+
+        Assert.That(testBlock.Health, Is.EqualTo(1));
         testBlock.Hit();
 
         Assert.That(testBlock.Health, Is.EqualTo(0));
@@ -60,6 +62,8 @@ public class TestsBlock {
     public void TestBlockDestroyed() {
         var blockContainer = new EntityContainer<Block>();
         blockContainer.AddEntity(testBlock);
+
+        Assert.That(testBlock.IsDeleted, Is.False);
 
         testBlock.Hit();
 
