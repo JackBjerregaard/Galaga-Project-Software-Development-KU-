@@ -1,5 +1,6 @@
 namespace Breakout.Blocks;
 
+using System.Linq.Expressions;
 using System.Numerics;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
@@ -8,10 +9,15 @@ using LevelLoader;
 public static class BlocksPlacer {
     public static EntityContainer<Block> Place(Level level) {
         var placedBlocks = new EntityContainer<Block>();
+        IBlockFactory blockFactory = new BlockFactory();
+
         char[][] map = level.Map;
         var legend = level.Legend;
+        var metadata = level.Metadata;
+
         int rows = map.Length;
         int cols = map[0].Length;
+
         float blockWidth = 1.0f / cols;
         float blockHeight = 1.0f / rows;
 
@@ -21,20 +27,25 @@ public static class BlocksPlacer {
                 if (!legend.ContainsKey(symbol))
                     continue;
 
-
-                string imagePath = $"Breakout.Assets.Images.{legend[symbol]}";
-
-
-                var image = new Image(imagePath);
-
                 Vector2 position = new Vector2(col * blockWidth, 1.0f - (row + 1) * blockHeight);
                 Vector2 extent = new Vector2(blockWidth, blockHeight);
-
                 var shape = new StationaryShape(position, extent);
-                var block = new Block(shape, image, health: 1, value: 100);
+
+                string blockType = getBlockTypeFromMetadata(symbol, metadata);
+                Block block = blockFactory.CreateBlock(shape, legend[symbol], blockType);
                 placedBlocks.AddEntity(block);
             }
         }
         return placedBlocks;
     }
+
+    private static string getBlockTypeFromMetadata(char symbol, Dictionary<string, string> metadata) {
+        foreach (var entry in metadata) {
+            if (entry.Value.Length > 0 && entry.Value[0] == symbol) {
+                return entry.Key;
+            }
+        }
+    return "Normal";
+    }
 }
+

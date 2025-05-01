@@ -5,7 +5,7 @@ using DIKUArcade.Graphics;
 
 public class Block : Entity {
     public int Health {
-        get; private set;
+        get; protected set;
     }
     public int Value {
         get;
@@ -16,7 +16,7 @@ public class Block : Entity {
         Value = value;
     }
 
-    public void Hit() {
+    public virtual void Hit() {
         if (Health > 0) {
             Health--;
             if (Health <= 0) {
