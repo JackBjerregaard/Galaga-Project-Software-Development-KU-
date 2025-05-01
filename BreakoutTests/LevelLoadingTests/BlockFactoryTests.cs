@@ -1,25 +1,44 @@
 namespace BreakoutTests.LevelLoadingTests;
 
 using System.IO;
-using Breakout.Blocks.Types;
-using Breakout.Blocks;
-using NUnit.Framework;
-using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
+using System.Linq;
 using System.Numerics;
+using Breakout.Blocks;
+using Breakout.Blocks.Types;
+using DIKUArcade.Entities;
+using NUnit.Framework;
 
 [TestFixture]
 public class BlockFactoryTests {
+    private IBlockFactory factory;
+    private StationaryShape shape;
+    private string imagePath;
+
+    [SetUp]
+    public void SetUp() {
+        factory = new BlockFactory();
+        shape = new StationaryShape(new Vector2(0, 0), new Vector2(0.1f, 0.1f));
+
+        var assembly = typeof(BlockFactoryTests).Assembly;
+
+        imagePath = "BreakoutTests.Assets.teal-block.png";
+    }
 
     [Test]
-    public void BlockFactory_CreatesIndestructibleBlock() {
-        var factory = new BlockFactory();
-        var shape = new StationaryShape(new Vector2(0,0), new Vector2(0.1f, 0.1f));
-        string imagePath = "BreakoutTests.Assets.Images.teal-block.png";
+    public void BlockFactory_CreatesUnbreakableBlock() {
         var block = factory.CreateBlock(shape, imagePath, "Unbreakable");
-
         Assert.That(block, Is.TypeOf<UnbreakableBlock>());
     }
 
+    [Test]
+    public void BlockFactory_CreatesHardenedBlock() {
+        var block = factory.CreateBlock(shape, imagePath, "Hardened");
+        Assert.That(block, Is.TypeOf<HardenedBlock>());
+    }
 
+    [Test]
+    public void BlockFactory_CreatesNormalBlock_AsFallback() {
+        var block = factory.CreateBlock(shape, imagePath, "UnknownType");
+        Assert.That(block, Is.TypeOf<Block>());
+    }
 }
