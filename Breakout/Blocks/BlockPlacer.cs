@@ -30,9 +30,10 @@ public static class BlocksPlacer {
                 Vector2 position = new Vector2(col * blockWidth, 1.0f - (row + 1) * blockHeight);
                 Vector2 extent = new Vector2(blockWidth, blockHeight);
                 var shape = new StationaryShape(position, extent);
+                string imagePath = $"Breakout.Assets.Images.{legend[symbol]}";
 
                 string blockType = getBlockTypeFromMetadata(symbol, metadata);
-                Block block = blockFactory.CreateBlock(shape, legend[symbol], blockType);
+                Block block = blockFactory.CreateBlock(shape, imagePath, blockType);
                 placedBlocks.AddEntity(block);
             }
         }

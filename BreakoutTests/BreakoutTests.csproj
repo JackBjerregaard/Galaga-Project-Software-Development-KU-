@@ -23,6 +23,6 @@
 
    <ItemGroup>
     <EmbeddedResource Include=" ..\BreakoutTests\Assets\**\*.txt" />
-    <EmbeddedResource Include="..\Breakout\Assets\**\*.png"/>
+    <EmbeddedResource Include=" ..\BreakoutTests\Assets\**\*.png"/>
   </ItemGroup>
 </Project>

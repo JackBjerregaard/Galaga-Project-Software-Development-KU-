@@ -9,7 +9,8 @@ using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.GUI;
 using NUnit.Framework.Internal;
-using Breakout.States
+using Breakout.States;
+using Breakout;
 
 [TestFixture]
 public class StateMachineTesting {
@@ -27,7 +28,7 @@ public class StateMachineTesting {
     [Test]
     public void TestEventGameRunning() {
         // Starting state is Main Menu
-         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());   
+         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
 
         // Simulate pressing enter
         ((MainMenu)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
@@ -38,8 +39,8 @@ public class StateMachineTesting {
     [Test]
     public void TestEventGamePaused() {
         // Starting state is Main Menu
-         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>()); 
-        
+         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
         // Simulate pressing enter
         ((MainMenu)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());

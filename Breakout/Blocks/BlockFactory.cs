@@ -5,14 +5,13 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
 public class BlockFactory : IBlockFactory {
-    public Block CreateBlock(Shape shape, string imageName, string type) {
-        string imagePath = $"Breakout.Assets.Images.{imageName}";
+    public Block CreateBlock(Shape shape, string imagePath, string type) {
         var image = new Image(imagePath);
-        var damagedImage = new Image($"Breakout.Assets.Images.{imageName.Replace(".png", "-damaged.png")}");
+        var damagedImage = new Image(imagePath.Replace(".png", "-damaged.png"));
 
         switch (type) {
             case "Unbreakable":
-                return new IndestructibleBlock(shape, image);
+                return new UnbreakableBlock(shape, image);
             case "Hardened":
                 return new HardenedBlock(shape, image, damagedImage);
             case "Damaged":
