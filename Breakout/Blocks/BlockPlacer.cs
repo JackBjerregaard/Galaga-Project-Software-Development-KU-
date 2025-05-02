@@ -31,9 +31,12 @@ public static class BlocksPlacer {
                 Vector2 extent = new Vector2(blockWidth, blockHeight);
                 var shape = new StationaryShape(position, extent);
                 string imagePath = $"Breakout.Assets.Images.{legend[symbol]}";
+                string damagedImagePath = imagePath.Replace(".png", "-damaged.png");
+                Image damagedImage = new Image(damagedImagePath);
+                Image image = new Image(imagePath);
 
                 string blockType = getBlockTypeFromMetadata(symbol, metadata);
-                Block block = blockFactory.CreateBlock(shape, imagePath, blockType);
+                Block block = blockFactory.CreateBlock(shape, image, damagedImage, blockType);
                 placedBlocks.AddEntity(block);
             }
         }

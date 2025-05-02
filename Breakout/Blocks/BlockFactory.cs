@@ -5,9 +5,7 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
 public class BlockFactory : IBlockFactory {
-    public Block CreateBlock(Shape shape, string imagePath, string type) {
-        var image = new Image(imagePath);
-        var damagedImage = new Image(imagePath.Replace(".png", "-damaged.png"));
+    public Block CreateBlock(Shape shape, Image image, Image damagedImage, string type) {
 
         switch (type) {
             case "Unbreakable":

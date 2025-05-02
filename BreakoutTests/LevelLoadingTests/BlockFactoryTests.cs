@@ -13,7 +13,8 @@ using NUnit.Framework;
 public class BlockFactoryTests {
     private IBlockFactory factory;
     private StationaryShape shape;
-    private string imagePath;
+    private Image image;
+    private Image damagedImage;
 
     [SetUp]
     public void SetUp() {
@@ -22,36 +23,34 @@ public class BlockFactoryTests {
 
         var assembly = typeof(BlockFactoryTests).Assembly;
 
-        imagePath = "BreakoutTests.Assets.teal-block.png";
+        var imagePath = assembly.GetManifestResourceNames()
+            .FirstOrDefault(name => name.EndsWith("teal-block.png"))
+            ?? throw new FileNotFoundException("teal-block.png not found");
+
+        image = new Image(imagePath);
+        string damagedImagePath = imagePath.Replace(".png", "-damaged.png");
+        damagedImage = new Image(damagedImagePath);
     }
 
-/*     [Test]
+    [Test]
     public void BlockFactory_CreatesUnbreakableBlock() {
-        var block = factory.CreateBlock(shape, imagePath, "Unbreakable");
+        var block = factory.CreateBlock(shape, image, damagedImage, "Unbreakable");
         Assert.That(block, Is.TypeOf<UnbreakableBlock>());
     }
 
     [Test]
     public void BlockFactory_CreatesHardenedBlock() {
-        var block = factory.CreateBlock(shape, imagePath, "Hardened");
+        var block = factory.CreateBlock(shape, image, damagedImage, "Hardened");
         Assert.That(block, Is.TypeOf<HardenedBlock>());
     }
 
     [Test]
     public void BlockFactory_CreatesNormalBlock_AsFallback() {
-        var block = factory.CreateBlock(shape, imagePath, "UnknownType");
+        var block = factory.CreateBlock(shape, image, damagedImage, "UnknownType");
         Assert.That(block, Is.TypeOf<Block>());
-    } */
+    }
 [Test]
 public void Image_CreatesSuccessfully_FromEmbeddedResource() {
-    var assembly = typeof(BlockFactoryTests).Assembly;
-
-    var resourceName = assembly.GetManifestResourceNames()
-        .FirstOrDefault(name => name.EndsWith("teal-block.png"))
-        ?? throw new FileNotFoundException("teal-block.png not found");
-
-    var image = new Image(resourceName);
-
     Assert.That(image, Is.TypeOf<Image>());
-}
+    }
 }
