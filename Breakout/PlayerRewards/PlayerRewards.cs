@@ -12,7 +12,7 @@ public class PointsManager{
     }
 
     public void AddPoints(int value){
-        if (value > 0){
+        if (value >= 0){
             totalPoints += value;
         } else {
             throw new ArgumentException("Points value must be positive");
