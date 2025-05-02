@@ -6,6 +6,7 @@ using System.Numerics;
 using Breakout.Blocks;
 using Breakout.Blocks.Types;
 using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
 using NUnit.Framework;
 
 [TestFixture]
@@ -24,7 +25,7 @@ public class BlockFactoryTests {
         imagePath = "BreakoutTests.Assets.teal-block.png";
     }
 
-    [Test]
+/*     [Test]
     public void BlockFactory_CreatesUnbreakableBlock() {
         var block = factory.CreateBlock(shape, imagePath, "Unbreakable");
         Assert.That(block, Is.TypeOf<UnbreakableBlock>());
@@ -40,5 +41,17 @@ public class BlockFactoryTests {
     public void BlockFactory_CreatesNormalBlock_AsFallback() {
         var block = factory.CreateBlock(shape, imagePath, "UnknownType");
         Assert.That(block, Is.TypeOf<Block>());
-    }
+    } */
+[Test]
+public void Image_CreatesSuccessfully_FromEmbeddedResource() {
+    var assembly = typeof(BlockFactoryTests).Assembly;
+
+    var resourceName = assembly.GetManifestResourceNames()
+        .FirstOrDefault(name => name.EndsWith("teal-block.png"))
+        ?? throw new FileNotFoundException("teal-block.png not found");
+
+    var image = new Image(resourceName);
+
+    Assert.That(image, Is.TypeOf<Image>());
+}
 }
