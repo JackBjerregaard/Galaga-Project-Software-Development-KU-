@@ -4,6 +4,7 @@ using System.Numerics;
 using Breakout.Blocks;
 using Breakout.Entities;
 using Breakout.LevelLoader;
+using Breakout.PlayerRewards;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
@@ -17,6 +18,8 @@ public class GameRunning : IGameState {
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
     private StateMachine stateMachine;
+    private PointsManager pointsManager;
+    private PointsDisplay pointsDisplay;
 
     public GameRunning(StateMachine stateMachine) /* : base(windowArgs)  */{
         this.stateMachine = stateMachine;
@@ -32,6 +35,13 @@ public class GameRunning : IGameState {
             new Vector2(0.13f, 0.02f)),
             new Image("Breakout.Assets.Images.player.png")
         );
+
+        pointsManager = new PointsManager();
+
+        var shape = new StationaryShape(new Vector2(0.31f, 0.92f), new Vector2(0.40f, 0.08f));
+        var backgroundImage = new Image("Breakout.Assets.Images.emptyPoint.png");
+        pointsDisplay = new PointsDisplay(pointsManager, backgroundImage, shape);
+
 
         LoadLevel(LevelManager.GetCurrentLevel());;
     }
@@ -50,10 +60,12 @@ public class GameRunning : IGameState {
     public void Render(WindowContext context) {
         player.RenderEntity(context);
         blocks.RenderEntities(context);
+        pointsDisplay.Render(context);
     }
 
     public void Update() {
         player.Move();
+        pointsDisplay.Update();
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
