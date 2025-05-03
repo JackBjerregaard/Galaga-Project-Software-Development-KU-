@@ -20,6 +20,7 @@ public class GameRunning : IGameState {
     private StateMachine stateMachine;
     private PointsManager pointsManager;
     private PointsDisplay pointsDisplay;
+    private Ball ball; 
 
     public GameRunning(StateMachine stateMachine) /* : base(windowArgs)  */{
         this.stateMachine = stateMachine;
@@ -35,6 +36,11 @@ public class GameRunning : IGameState {
             new Vector2(0.13f, 0.02f)),
             new Image("Breakout.Assets.Images.player.png")
         );
+
+        float ballSize = 0.03f; //TODO: Refactor to rely on player position instead of hardcoded to center
+        Vector2 ballposition = new Vector2(0.5f - ballSize/2, 0.15f); 
+        var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize)); 
+        ball = new Ball(ballshape, new Image("Breakout.Assets.Images.ball2.png"));
 
         pointsManager = new PointsManager();
 
@@ -61,11 +67,13 @@ public class GameRunning : IGameState {
         player.RenderEntity(context);
         blocks.RenderEntities(context);
         pointsDisplay.Render(context);
+        ball.RenderEntity(context);
     }
 
     public void Update() {
         player.Move();
         pointsDisplay.Update();
+        pointsDisplay.Update(); 
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
