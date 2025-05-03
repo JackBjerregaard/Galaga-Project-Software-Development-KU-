@@ -7,9 +7,11 @@ using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Physics;
 using Breakout.Blocks;
+using System;
+
 
 public class Ball : Entity {
-    private const float BALL_SPEED = 0.03f;
+    private const float BALL_SPEED = 0.02f;
     private bool isActive;
     private Vector2 velocity;
     private Vector2 startPosition;
@@ -24,20 +26,34 @@ public class Ball : Entity {
         if (!isActive)
             return;
         if (Shape is DynamicShape dynamicshape) {
+
+            dynamicshape.Velocity = velocity; 
+
             dynamicshape.Position += velocity;
             HandleBoundaries(dynamicshape);
         }
+    }
+    public void FollowPaddle(Player player) {
+        if (!isActive && player != null && Shape is DynamicShape ballshape) {
+            float paddleCentre = player.Shape.Position.X + player.Shape.Extent.X / 2; 
+            float ballX = paddleCentre - ballshape.Extent.X / 2; 
 
+            float ballY = player.Shape.Position.Y + player.Shape.Extent.Y + 0.018f; 
+
+            ballshape.Position = new Vector2(ballX, ballY);
+        }
     }
 
     public void HandleBoundaries(DynamicShape shape) {
         if (shape is DynamicShape dynamicShape) {
-            if (dynamicShape.Position.X <= 0.0f || dynamicShape.Position.X - dynamicShape.Extent.X >= 1.0f) {
+            if (dynamicShape.Position.X <= 0.0f || dynamicShape.Position.X + dynamicShape.Extent.X >= 1.0f) {
                 velocity.X = -velocity.X;
+                dynamicShape.Velocity = velocity;
             }
 
             if (dynamicShape.Position.Y + dynamicShape.Extent.Y >= 1.0f) {
                 velocity.Y = -velocity.Y;
+                dynamicShape.Velocity = velocity;
             }
             if (dynamicShape.Position.Y + dynamicShape.Extent.Y <= 0.0f) {
                 isActive = false;
@@ -50,6 +66,7 @@ public class Ball : Entity {
             dynamicShape.Position = startPosition;
             isActive = false;
             velocity = new Vector2(0.0f, 0.0f);
+            dynamicShape.Velocity = velocity;
         }
     }
 
@@ -81,6 +98,7 @@ public class Ball : Entity {
 
                 reflection = Vector2.Normalize(reflection) * BALL_SPEED;
                 velocity = reflection;
+                ballshape.Velocity = velocity;
 
                 ballshape.Position = new Vector2(
                     ballshape.Position.X,
@@ -89,9 +107,101 @@ public class Ball : Entity {
             }
         }
     }
+
+    public void Launch() {
+        if (!isActive) {
+            isActive = true;
+
+            Random random = new Random();
+            float horizontalFactor = (float) (random.NextDouble() * 0.4 - 0.2);
+            float verticalFactor = 0.8f;
+
+            Vector2 direction = new Vector2(horizontalFactor, verticalFactor);
+            direction = Vector2.Normalize(direction);
+
+            velocity = direction * BALL_SPEED;
+            if (Shape is DynamicShape dynamicShape) {
+                dynamicShape.Velocity = velocity;
+            }
+        }
+    }
+
+    public void BlockCollision(EntityContainer<Block> blocks, PlayerRewards.PointsManager? pointsManager = null) {
+        if (!isActive)
+            return;
+
+        if (Shape is DynamicShape ballShape) {
+            bool collision = false;
+            blocks.Iterate(block => {
+                if (collision || block == null || block.IsDeleted())
+                    return;
+
+                CollisionData data = CollisionDetection.Aabb(ballShape, block.Shape);
+                if (data.Collision) {
+                    Vector2 normal;
+
+                    switch (data.CollisionDir) {
+                        case CollisionDirection.CollisionDirUp:
+                            normal = new Vector2(0.0f, 1.0f);
+                            break;
+                        case CollisionDirection.CollisionDirDown:
+                            normal = new Vector2(0.0f, -1.0f);
+                            break;
+                        case CollisionDirection.CollisionDirLeft:
+                            normal = new Vector2(-1.0f, 0.0f);
+                            break;
+                        case CollisionDirection.CollisionDirRight:
+                            normal = new Vector2(1.0f, 0.0f);
+                            break;
+                        default:
+                            normal = new Vector2(0.0f, -1.0f);
+                            break;
+                    }
+
+                    float dotProduct = velocity.X * normal.X + velocity.Y * normal.Y;
+                    Vector2 reflection = velocity - 2 * dotProduct * normal;
+
+                    reflection = Vector2.Normalize(reflection) * BALL_SPEED;
+                    velocity = reflection;
+                    ballShape.Velocity = velocity;
+                    
+
+                    switch (data.CollisionDir) {
+                        case CollisionDirection.CollisionDirUp:
+                            ballShape.Position = new Vector2(
+                                ballShape.Position.X,
+                                block.Shape.Position.Y - ballShape.Extent.Y - 0.005f
+                            );
+                            break;
+                        case CollisionDirection.CollisionDirDown:
+                            ballShape.Position = new Vector2(
+                                ballShape.Position.X,
+                                block.Shape.Position.Y + block.Shape.Extent.Y + 0.005f
+                            );
+                            break;
+                        case CollisionDirection.CollisionDirLeft:
+                            ballShape.Position = new Vector2(
+                                block.Shape.Position.X - ballShape.Extent.X - 0.005f,
+                                ballShape.Position.Y
+                            );
+                            break;
+                        case CollisionDirection.CollisionDirRight:
+                            ballShape.Position = new Vector2(
+                                block.Shape.Position.X + block.Shape.Extent.X + 0.005f,
+                                ballShape.Position.Y
+                            );
+                            break;
+                    }
+                    if (pointsManager != null) {
+                    block.Hit(pointsManager);
+                }
+                collision = true;
+            }
+            });
+    }
 }
 
-
+}
 
 
 

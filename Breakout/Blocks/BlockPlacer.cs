@@ -5,7 +5,6 @@ using System.Numerics;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using LevelLoader;
-
 public static class BlocksPlacer {
     public static EntityContainer<Block> Place(Level level) {
         var placedBlocks = new EntityContainer<Block>();

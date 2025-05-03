@@ -20,7 +20,8 @@ public class GameRunning : IGameState {
     private StateMachine stateMachine;
     private PointsManager pointsManager;
     private PointsDisplay pointsDisplay;
-    private Ball ball; 
+    private Ball ball;
+    private bool debugging = true; 
 
     public GameRunning(StateMachine stateMachine) /* : base(windowArgs)  */{
         this.stateMachine = stateMachine;
@@ -38,8 +39,8 @@ public class GameRunning : IGameState {
         );
 
         float ballSize = 0.03f; //TODO: Refactor to rely on player position instead of hardcoded to center
-        Vector2 ballposition = new Vector2(0.5f - ballSize/2, 0.15f); 
-        var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize)); 
+        Vector2 ballposition = new Vector2(0.5f - ballSize / 2, 0.15f);
+        var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize));
         ball = new Ball(ballshape, new Image("Breakout.Assets.Images.ball2.png"));
 
         pointsManager = new PointsManager();
@@ -49,7 +50,8 @@ public class GameRunning : IGameState {
         pointsDisplay = new PointsDisplay(pointsManager, backgroundImage, shape);
 
 
-        LoadLevel(LevelManager.GetCurrentLevel());;
+        LoadLevel(LevelManager.GetCurrentLevel());
+        ;
     }
     private void LoadLevel(string? levelPath) {
         if (levelPath == null) {
@@ -73,16 +75,25 @@ public class GameRunning : IGameState {
     public void Update() {
         player.Move();
         pointsDisplay.Update();
-        pointsDisplay.Update(); 
+
+        ball.FollowPaddle(player); 
+
+        ball.Move();
+        ball.PlayerCollision(player); 
+        ball.BlockCollision(blocks, pointsManager);
+
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
-    player.KeyHandler(action, key);
-    if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
-        stateMachine.ActiveState = new GamePaused(stateMachine);
-    }
-    if (action == KeyboardAction.KeyPress && key == KeyboardKey.N) {
-        LoadLevel(LevelManager.LoadNextLevel());
-    }
+        player.KeyHandler(action, key);
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
+            stateMachine.ActiveState = new GamePaused(stateMachine);
+        }
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.N) {
+            LoadLevel(LevelManager.LoadNextLevel());
+        }
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Space) {
+            ball.Launch(); 
+        }
     }
 }
