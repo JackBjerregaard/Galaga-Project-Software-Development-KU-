@@ -10,5 +10,5 @@ public class UnbreakableBlock : Block {
     }
 
     public override void Hit(PointsManager points) {
-    
-}}
+    }
+}

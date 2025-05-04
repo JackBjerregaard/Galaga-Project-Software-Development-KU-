@@ -6,19 +6,26 @@ using System.Reflection;
 
 public static class LevelParser {
     public static Level LoadLevel(string levelFile) {
+        try {
+            var stream = Assembly.GetCallingAssembly().GetManifestResourceStream(levelFile);
 
-        var stream = Assembly.GetCallingAssembly().GetManifestResourceStream(levelFile);
+            if (stream == null) {
+                throw new FileNotFoundException($"Embedded level file not found: {levelFile}");
+            }
 
-        if (stream == null) {
-            throw new FileNotFoundException($"Level file not found: {levelFile}");
+            string content;
+            using (StreamReader reader = new StreamReader(stream)) {
+                content = reader.ReadToEnd();
+            }
+
+            return parseLevelContent(content);
+        } catch (FileNotFoundException fnfEx) {
+            Console.WriteLine($"[ERROR] {fnfEx.Message}");
+            throw;
+        } catch (Exception ex) {
+            Console.WriteLine($"[ERROR] Failed to load or parse level file '{levelFile}': {ex.Message}");
+            throw;
         }
-
-        string content;
-        using (StreamReader reader = new StreamReader(stream)) {
-            content = reader.ReadToEnd();
-        }
-
-        return parseLevelContent(content);
     }
     private static Level parseLevelContent(string content) {
         char[][] map = ParseMapSection(extractSection(content, "Map:", "Map/"));

@@ -5,15 +5,12 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
 public class BlockFactory : IBlockFactory {
-    public Block CreateBlock(Shape shape, Image image, Image damagedImage, string type) {
-
+    public Block CreateBlock(Shape shape, Image image, Image damagedImage, string? type) {
         switch (type) {
             case "Unbreakable":
                 return new UnbreakableBlock(shape, image);
             case "Hardened":
                 return new HardenedBlock(shape, image, damagedImage);
-            case "Damaged":
-                return new DamagedBlock(shape, damagedImage);
             default:
                 return new Block(shape, image, 1, 100);
         }

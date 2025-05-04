@@ -29,14 +29,23 @@ public static class BlocksPlacer {
                 Vector2 position = new Vector2(col * blockWidth, 1.0f - (row + 1) * blockHeight);
                 Vector2 extent = new Vector2(blockWidth, blockHeight);
                 var shape = new StationaryShape(position, extent);
+
                 string imagePath = $"Breakout.Assets.Images.{legend[symbol]}";
                 string damagedImagePath = imagePath.Replace(".png", "-damaged.png");
-                Image damagedImage = new Image(damagedImagePath);
-                Image image = new Image(imagePath);
 
-                string blockType = getBlockTypeFromMetadata(symbol, metadata);
-                Block block = blockFactory.CreateBlock(shape, image, damagedImage, blockType);
-                placedBlocks.AddEntity(block);
+                try {
+                    Image image = new Image(imagePath);
+                    Image damagedImage = new Image(damagedImagePath);
+
+                    string blockType = getBlockTypeFromMetadata(symbol, metadata);
+                    Block block = blockFactory.CreateBlock(shape, image, damagedImage, blockType);
+
+                    placedBlocks.AddEntity(block);
+                }
+                catch (Exception e) {
+                    Console.WriteLine($"Failed to load image(s) for symbol '{symbol}' at ({row},{col}): {e.Message}");
+                }
+
             }
         }
         return placedBlocks;

@@ -2,71 +2,110 @@ namespace BreakoutTests.EntityTests;
 
 using System.Numerics;
 using Breakout.Blocks;
+using Breakout.Blocks.Types;
 using Breakout.Entities;
+using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
 
-public class TestsBlock {
-    private Block testBlock;
+public class BlockTests {
+    private Block normalBlock;
+    private HardenedBlock hardenedBlock;
+    private UnbreakableBlock unbreakableBlock;
+    private Image image;
+    private Image damagedImage;
+    private PointsManager pointsManager = new PointsManager();
 
     [SetUp]
     public void SetUp() {
         var shape = new StationaryShape(new Vector2(0.0f, 0.0f), new Vector2(0.1f, 0.1f));
-        var image = new NoImage();
-        testBlock = new Block(shape, image, health: 1, value: 100);
+        //var image = new NoImage();
+
+        string imagePath = "BreakoutTests.Assets.Images.teal-block.png";
+        string damagedImagePath = imagePath.Replace(".png", "-damaged.png");
+        image = new Image(imagePath);
+        damagedImage = new Image(damagedImagePath);
+
+        normalBlock = new Block(shape, image, health: 1, value: 100);
+        hardenedBlock = new HardenedBlock(shape, image, damagedImage);
+        unbreakableBlock = new UnbreakableBlock(shape, image);
     }
 
     [Test]
     // Testing that block is a DIKUArcade entity
-    public void TestBlockIsEntity() {
-        Assert.That(testBlock, Is.InstanceOf<Entity>(), "Block should be a DIKUArcade entity");
+    public void normalBlockIsEntity() {
+        Assert.That(normalBlock, Is.InstanceOf<Entity>(), "Block should be a DIKUArcade entity");
     }
 
     [Test]
     // Testing for initial health
     public void TestInitialHealth() {
 
-        Assert.That(testBlock.Health, Is.EqualTo(1));
+        Assert.That(normalBlock.Health, Is.EqualTo(1));
     }
 
     [Test]
     // Testing for initial value
     public void TestInitialValue() {
 
-        Assert.That(testBlock.Value, Is.EqualTo(100));
+        Assert.That(normalBlock.Value, Is.EqualTo(100));
     }
 
     [Test]
     // Testing for getting hit and losing health
     public void TestDecreasesHealth() {
 
-        Assert.That(testBlock.Health, Is.EqualTo(1));
-        testBlock.Hit();
+        Assert.That(normalBlock.Health, Is.EqualTo(1));
+        normalBlock.Hit(pointsManager);
 
-        Assert.That(testBlock.Health, Is.EqualTo(0));
+        Assert.That(normalBlock.Health, Is.EqualTo(0));
     }
 
     [Test]
     // Testing for getting hit but not going negative
     public void TestHealthDoesGoNegative() {
-        testBlock.Hit();
-        testBlock.Hit();
-        testBlock.Hit();
+        normalBlock.Hit(pointsManager);
+        normalBlock.Hit(pointsManager);
+        normalBlock.Hit(pointsManager);
 
-        Assert.GreaterOrEqual(testBlock.Health, 0);
+        Assert.GreaterOrEqual(normalBlock.Health, 0);
     }
 
     [Test]
     // Testing for getting for its destroyed when reaching 0 health
-    public void TestBlockDestroyed() {
+    public void normalBlockDestroyed() {
         var blockContainer = new EntityContainer<Block>();
-        blockContainer.AddEntity(testBlock);
+        blockContainer.AddEntity(normalBlock);
 
-        Assert.That(testBlock.IsDeleted, Is.False);
+        Assert.That(normalBlock.IsDeleted, Is.False);
 
-        testBlock.Hit();
+        normalBlock.Hit(pointsManager);
 
-        Assert.That(testBlock.IsDeleted, Is.True);
+        Assert.That(normalBlock.IsDeleted, Is.True);
+    }
+
+    [Test]
+    public void HardenedBlock_ChangesImageAfterFirstHit() {
+        Assert.That(hardenedBlock.Image, Is.EqualTo(image));
+        hardenedBlock.Hit(pointsManager);
+        Assert.That(hardenedBlock.Image, Is.EqualTo(damagedImage));
+    }
+
+    [Test]
+    public void HardenedBlock_DeletesAfterSecondHit() {
+        Assert.That(hardenedBlock.IsDeleted(), Is.False);
+
+        hardenedBlock.Hit(pointsManager);
+        Assert.That(hardenedBlock.IsDeleted(), Is.False);
+
+        hardenedBlock.Hit(pointsManager);
+        Assert.That(hardenedBlock.IsDeleted(), Is.True);
+    }
+
+    [Test]
+    public void UnbreakableBlock_HealthStaysMax() {
+        unbreakableBlock.Hit(pointsManager);
+        Assert.That(unbreakableBlock.Health, Is.EqualTo(int.MaxValue));
     }
 }
