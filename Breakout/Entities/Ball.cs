@@ -11,7 +11,7 @@ using System;
 
 
 public class Ball : Entity {
-    private const float BALL_SPEED = 0.02f;
+    private const float BALL_SPEED = 0.015f;
     private bool isActive;
     private Vector2 velocity;
     private Vector2 startPosition;
@@ -195,7 +195,7 @@ public class Ball : Entity {
     }
 }
 
-//TODO: Extract collision stuff to improve ochesion, implement state pattern for ball, hide exposed details for vel and position handling, 
+//TODO: Extract collision stuff to improve ochesion, implement state pattern for ball, hide exposed details for vel and position handling,
 
 }
 
