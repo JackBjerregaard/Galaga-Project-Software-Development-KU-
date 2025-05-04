@@ -57,7 +57,7 @@ public class Ball : Entity {
             }
             if (dynamicShape.Position.Y + dynamicShape.Extent.Y <= 0.0f) {
                 isActive = false;
-                ResetPosition(); //* Ambiguity: Instead of deleting the ball as in the requirements R.1 the ball is reset -> can lead us to implement losing lives instead of just deleting the entity
+                ResetPosition(); //* Ambiguity: Instead of deleting the ball as in the requirements R.1 the ball is reset -> can lead us to implement losing lives instead of just deleting the entity, also makes it easier to debug
             }
         }
     }
@@ -158,39 +158,33 @@ public class Ball : Entity {
                             break;
                     }
 
-                    float dotProduct = velocity.X * normal.X + velocity.Y * normal.Y;
-                    Vector2 reflection = velocity - 2 * dotProduct * normal;
-
+                    float dOtProduct = velocity.X * normal.X + velocity.Y * normal.Y;
+                    Vector2 reflection = velocity - 2 * dOtProduct * normal;
                     reflection = Vector2.Normalize(reflection) * BALL_SPEED;
                     velocity = reflection;
                     ballShape.Velocity = velocity;
-                    
 
-                    switch (data.CollisionDir) {
-                        case CollisionDirection.CollisionDirUp:
-                            ballShape.Position = new Vector2(
-                                ballShape.Position.X,
-                                block.Shape.Position.Y - ballShape.Extent.Y - 0.005f
-                            );
-                            break;
-                        case CollisionDirection.CollisionDirDown:
-                            ballShape.Position = new Vector2(
-                                ballShape.Position.X,
-                                block.Shape.Position.Y + block.Shape.Extent.Y + 0.005f
-                            );
-                            break;
-                        case CollisionDirection.CollisionDirLeft:
-                            ballShape.Position = new Vector2(
-                                block.Shape.Position.X - ballShape.Extent.X - 0.005f,
-                                ballShape.Position.Y
-                            );
-                            break;
-                        case CollisionDirection.CollisionDirRight:
-                            ballShape.Position = new Vector2(
-                                block.Shape.Position.X + block.Shape.Extent.X + 0.005f,
-                                ballShape.Position.Y
-                            );
-                            break;
+                    Vector2 balllCentre= new Vector2(
+                        ballShape.Position.X + ballShape.Extent.X / 2,
+                        ballShape.Position.Y + ballShape.Extent.Y / 2);
+                    Vector2 blockCentre = new Vector2(
+                        block.Shape.Position.X + block.Shape.Extent.X / 2,
+                        block.Shape.Position.Y + block.Shape.Extent.Y / 2);
+
+                    if (normal.X != 0) {
+                        float overlap = ballShape.Extent.X/2 + block.Shape.Extent.X/2 -
+                                        Math.Abs(balllCentre.X - blockCentre.X);
+                        ballShape.Position = new Vector2(
+                            ballShape.Position.X + (overlap + 0.001f) * normal.X,
+                            ballShape.Position.Y
+                        );
+                    } else {
+                        float overlap = ballShape.Extent.Y/2 + block.Shape.Extent.Y/2 -
+                                        Math.Abs(balllCentre.Y - blockCentre.Y);
+                        ballShape.Position = new Vector2(
+                            ballShape.Position.X,
+                            ballShape.Position.Y + (overlap + 0.001f) * normal.Y
+                        );
                     }
                     if (pointsManager != null) {
                     block.Hit(pointsManager);
@@ -200,6 +194,8 @@ public class Ball : Entity {
             });
     }
 }
+
+//TODO: Extract collision stuff to improve ochesion, implement state pattern for ball, hide exposed details for vel and position handling, 
 
 }
 
