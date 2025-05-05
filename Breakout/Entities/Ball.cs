@@ -16,6 +16,14 @@ public class Ball : Entity {
     private Vector2 velocity;
     private Vector2 startPosition;
 
+    public bool IsActive {
+        get { return isActive; }
+    }
+    
+    public void Activate() {
+        isActive = true;
+    }
+
     public Ball(DynamicShape shape, IBaseImage image) : base(shape, image) {
         isActive = false;
         this.velocity = new Vector2(0.0f, 0.0f);
