@@ -11,7 +11,7 @@ using DIKUArcade.Physics;
 
 
 public class Ball : Entity {
-    private const float BALL_SPEED = 0.015f;
+    private const float BALL_SPEED = 0.025f; //0.015f default speed
     private bool isActive;
     private Vector2 velocity;
     private Vector2 startPosition;
@@ -65,7 +65,7 @@ public class Ball : Entity {
                 velocity.Y = -velocity.Y;
                 dynamicShape.Velocity = velocity;
             }
-            if (dynamicShape.Position.Y + dynamicShape.Extent.Y <= 0.0f) {
+            if (dynamicShape.Position.Y <= 0.0f) {
                 isActive = false;
                 ResetPosition(); //* Ambiguity: Instead of deleting the ball as in the requirements R.1 the ball is reset -> can lead us to implement losing lives instead of just deleting the entity, also makes it easier to debug
             }
@@ -141,9 +141,9 @@ public class Ball : Entity {
             return;
 
         if (Shape is DynamicShape ballShape) {
-            bool collision = false;
+/*             bool collision = false; */
             blocks.Iterate(block => {
-                if (collision || block == null || block.IsDeleted())
+                if (/* collision */ /* || */ block == null || block.IsDeleted())
                     return;
 
                 CollisionData data = CollisionDetection.Aabb(ballShape, block.Shape);
@@ -199,7 +199,7 @@ public class Ball : Entity {
                     if (pointsManager != null) {
                         block.Hit(pointsManager);
                     }
-                    collision = true;
+/*                     collision = true; */
                 }
             });
         }
