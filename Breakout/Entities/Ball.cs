@@ -11,7 +11,7 @@ using DIKUArcade.Physics;
 
 
 public class Ball : Entity {
-    private const float BALL_SPEED = 0.025f; //0.015f default speed
+    private const float BALL_SPEED = 0.015f; //0.015f default speed
     private bool isActive;
     private Vector2 velocity;
     private Vector2 startPosition;
@@ -56,18 +56,30 @@ public class Ball : Entity {
 
     public void HandleBoundaries(DynamicShape shape) {
         if (shape is DynamicShape dynamicShape) {
-            if (dynamicShape.Position.X <= 0.0f || dynamicShape.Position.X + dynamicShape.Extent.X >= 1.0f) {
-                velocity.X = -velocity.X;
+            if (dynamicShape.Position.X <= 0.0f) {
+                velocity.X = Math.Abs(velocity.X);
+                dynamicShape.Position = new Vector2(0.001f, dynamicShape.Position.Y);
+                dynamicShape.Velocity = velocity;
+            }
+            else if (dynamicShape.Position.X + dynamicShape.Extent.X >= 1.0f) {
+                velocity.X = -Math.Abs(velocity.X);
+                dynamicShape.Position = new Vector2(1.0f - dynamicShape.Extent.X - 0.001f, dynamicShape.Position.Y);
                 dynamicShape.Velocity = velocity;
             }
 
             if (dynamicShape.Position.Y + dynamicShape.Extent.Y >= 1.0f) {
-                velocity.Y = -velocity.Y;
+                velocity.Y = -Math.Abs(velocity.Y);
+                dynamicShape.Position = new Vector2(
+                    dynamicShape.Position.X,
+                    1.0f - dynamicShape.Extent.Y - 0.001f
+                );
                 dynamicShape.Velocity = velocity;
             }
+
             if (dynamicShape.Position.Y <= 0.0f) {
+                
                 isActive = false;
-                ResetPosition(); //* Ambiguity: Instead of deleting the ball as in the requirements R.1 the ball is reset -> can lead us to implement losing lives instead of just deleting the entity, also makes it easier to debug
+                ResetPosition(); // Ambiguity: Instead of deleting the ball as in the requirements R.1 the ball is reset -> can lead us to implement losing lives instead of just deleting the entity, also makes it easier to debug
             }
         }
     }
