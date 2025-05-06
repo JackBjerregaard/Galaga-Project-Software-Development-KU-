@@ -9,13 +9,13 @@ using DIKUArcade.Input;
 
 public class Player : Entity {
 
-    private const float MOVEMENT_SPEED = 0.01f;
+    private const float MOVEMENT_SPEED = 0.015f;
 
     private float moveLeft = 0.0f;
     private float moveRight = 0.0f;
 
     public Player(DynamicShape shape, IBaseImage image) : base(shape, image) {
-        //base entity 
+        //base entity
     }
 
     public void Move() {
