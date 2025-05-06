@@ -1,10 +1,10 @@
 namespace Breakout;
 
 using System;
+using Breakout.States;
 using DIKUArcade;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout.States;
 
 public class Game : DIKUGame {
     private StateMachine stateMachine;

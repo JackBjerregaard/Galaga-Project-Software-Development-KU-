@@ -37,11 +37,11 @@ public class MainMenu : IGameState {
     public void Render(WindowContext context) {
         backGroundImage.Render(context, backGroundShape);
 
-        RenderMenuButton(newGame, 0 , context);
-        RenderMenuButton(quit, 1 , context);
+        RenderMenuButton(newGame, 0, context);
+        RenderMenuButton(quit, 1, context);
 
     }
-    private void RenderMenuButton(Text button, int index, WindowContext context){
+    private void RenderMenuButton(Text button, int index, WindowContext context) {
         if (index == active) {
             button.SetColor(255, 0, 0); // Red
         } else {
@@ -50,7 +50,7 @@ public class MainMenu : IGameState {
         button.Render(context);
     }
 
-    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key){
+    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         const int MAX_INDEX = 2;
 
         if (action == KeyboardAction.KeyPress) {

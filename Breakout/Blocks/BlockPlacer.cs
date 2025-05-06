@@ -57,7 +57,7 @@ public static class BlocksPlacer {
                 return entry.Key;
             }
         }
-    return "Normal";
+        return "Normal";
     }
 }
 

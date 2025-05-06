@@ -1,7 +1,7 @@
 namespace Breakout.States;
 
-using DIKUArcade.Input;
 using DIKUArcade.GUI;
+using DIKUArcade.Input;
 
 public interface IGameState {
     void Update();
