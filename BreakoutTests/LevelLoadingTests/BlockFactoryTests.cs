@@ -21,14 +21,9 @@ public class BlockFactoryTests {
         factory = new BlockFactory();
         shape = new StationaryShape(new Vector2(0, 0), new Vector2(0.1f, 0.1f));
 
-        var assembly = typeof(BlockFactoryTests).Assembly;
-
-        var imagePath = assembly.GetManifestResourceNames()
-            .FirstOrDefault(name => name.EndsWith("teal-block.png"))
-            ?? throw new FileNotFoundException("teal-block.png not found");
-
-        image = new Image(imagePath);
+        string imagePath = "BreakoutTests.Assets.Images.teal-block.png";
         string damagedImagePath = imagePath.Replace(".png", "-damaged.png");
+        image = new Image(imagePath);
         damagedImage = new Image(damagedImagePath);
     }
 
@@ -49,8 +44,10 @@ public class BlockFactoryTests {
         var block = factory.CreateBlock(shape, image, damagedImage, "UnknownType");
         Assert.That(block, Is.TypeOf<Block>());
     }
-[Test]
-public void Image_CreatesSuccessfully_FromEmbeddedResource() {
-    Assert.That(image, Is.TypeOf<Image>());
+
+    [Test]
+    public void BlockFactory_HandlesNullTypeAsFallback() {
+        var block = factory.CreateBlock(shape, image, damagedImage, null);
+        Assert.That(block, Is.TypeOf<Block>());
     }
 }

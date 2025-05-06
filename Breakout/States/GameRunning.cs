@@ -4,6 +4,7 @@ using System.Numerics;
 using Breakout.Blocks;
 using Breakout.Entities;
 using Breakout.LevelLoader;
+using Breakout.PlayerRewards;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
@@ -17,6 +18,10 @@ public class GameRunning : IGameState {
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
     private StateMachine stateMachine;
+    private PointsManager pointsManager;
+    private PointsDisplay pointsDisplay;
+    private Ball ball;
+    private bool debugging = true; 
 
     public GameRunning(StateMachine stateMachine) /* : base(windowArgs)  */{
         this.stateMachine = stateMachine;
@@ -33,7 +38,20 @@ public class GameRunning : IGameState {
             new Image("Breakout.Assets.Images.player.png")
         );
 
-        LoadLevel(LevelManager.GetCurrentLevel());;
+        float ballSize = 0.03f; //TODO: Refactor to rely on player position instead of hardcoded to center
+        Vector2 ballposition = new Vector2(0.5f - ballSize / 2, 0.15f);
+        var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize));
+        ball = new Ball(ballshape, new Image("Breakout.Assets.Images.ball2.png"));
+
+        pointsManager = new PointsManager();
+
+        var shape = new StationaryShape(new Vector2(0.31f, 0.92f), new Vector2(0.40f, 0.08f));
+        var backgroundImage = new Image("Breakout.Assets.Images.emptyPoint.png");
+        pointsDisplay = new PointsDisplay(pointsManager, backgroundImage, shape);
+
+
+        LoadLevel(LevelManager.GetCurrentLevel());
+        ;
     }
     private void LoadLevel(string? levelPath) {
         if (levelPath == null) {
@@ -50,19 +68,32 @@ public class GameRunning : IGameState {
     public void Render(WindowContext context) {
         player.RenderEntity(context);
         blocks.RenderEntities(context);
+        pointsDisplay.Render(context);
+        ball.RenderEntity(context);
     }
 
     public void Update() {
         player.Move();
+        pointsDisplay.Update();
+
+        ball.FollowPaddle(player); 
+
+        ball.Move();
+        ball.PlayerCollision(player); 
+        ball.BlockCollision(blocks, pointsManager);
+
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
-    player.KeyHandler(action, key);
-    if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
-        stateMachine.ActiveState = new GamePaused(stateMachine);
-    }
-    if (action == KeyboardAction.KeyPress && key == KeyboardKey.N) {
-        LoadLevel(LevelManager.LoadNextLevel());
-    }
+        player.KeyHandler(action, key);
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
+            stateMachine.ActiveState = new GamePaused(stateMachine);
+        }
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.N) {
+            LoadLevel(LevelManager.LoadNextLevel());
+        }
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Space) {
+            ball.Launch(); 
+        }
     }
 }
