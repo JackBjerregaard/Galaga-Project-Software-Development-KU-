@@ -45,7 +45,6 @@ public static class BlocksPlacer {
                 catch (Exception e) {
                     Console.WriteLine($"Failed to load image(s) for symbol '{symbol}' at ({row},{col}): {e.Message}");
                 }
-
             }
         }
         return placedBlocks;
@@ -57,7 +56,7 @@ public static class BlocksPlacer {
                 return entry.Key;
             }
         }
-        return "Normal";
+    return "Normal";
     }
 }
 

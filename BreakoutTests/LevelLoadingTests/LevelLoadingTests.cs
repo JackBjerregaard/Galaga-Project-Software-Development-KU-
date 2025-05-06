@@ -2,6 +2,7 @@ namespace BreakoutTests.LevelLoadingTests;
 
 using System.IO;
 using Breakout.LevelLoader;
+using Breakout.Blocks;
 using NUnit.Framework;
 
 [TestFixture]
@@ -102,5 +103,11 @@ public class LevelLoadingTests {
         Assert.That(level.Legend.Count, Is.EqualTo(2));
         Assert.That(level.Legend.ContainsKey('%'));
         Assert.That(level.Legend.ContainsKey('#'));
+    }
+    [Test]
+    public void LoadLevel_ThrowsFileNotFoundException_ForMissingFile() {
+        Assert.Throws<FileNotFoundException>(() => {
+            LevelParser.LoadLevel("BreakoutTests.Assets.Levels.non_existent.txt");
+        });
     }
 }
