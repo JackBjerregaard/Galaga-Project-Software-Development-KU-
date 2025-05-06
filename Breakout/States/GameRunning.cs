@@ -45,7 +45,7 @@ public class GameRunning : IGameState {
 
         pointsManager = new PointsManager();
 
-        var shape = new StationaryShape(new Vector2(0.31f, 0.92f), new Vector2(0.40f, 0.08f));
+        var shape = new StationaryShape(new Vector2(0.31f, 0.935f), new Vector2(0.40f, 0.04f));
         var backgroundImage = new Image("Breakout.Assets.Images.emptyPoint.png");
         pointsDisplay = new PointsDisplay(pointsManager, backgroundImage, shape);
 
