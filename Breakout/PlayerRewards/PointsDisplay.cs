@@ -15,7 +15,7 @@ public class PointsDisplay : Entity {
         : base(shape, backgroundImage) {
         pointsManager = manager;
 
-        text = new Text($"Points: {pointsManager.TotalPoints}", new Vector2(0.40f, 0.95f), 0.70f);
+        text = new Text($"Points: {pointsManager.TotalPoints}", new Vector2(0.40f, 0.95f), 0.40f);
         text.SetColor(255, 255, 255); // Set color to white
     }
 
