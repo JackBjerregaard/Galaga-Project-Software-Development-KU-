@@ -16,10 +16,10 @@ public class PointsManagerTests {
     [SetUp]
     public void SetUp() {
         pointsManager = new PointsManager();
-        
+
         var shape = new StationaryShape(new Vector2(0.0f, 0.0f), new Vector2(0.1f, 0.1f));
         var image = new NoImage();
-        pointsDisplay = new PointsDisplay(pointsManager,  image, shape);
+        pointsDisplay = new PointsDisplay(pointsManager, image, shape);
         testBlock = new Block(shape, image, health: 1, value: 100);
     }
 
@@ -89,7 +89,7 @@ public class PointsManagerTests {
         Assert.That(pointsManager.TotalPoints, Is.EqualTo(0));
 
         pointsManager.AddPoints(int.MaxValue);
-        
+
         Assert.That(pointsManager.TotalPoints, Is.EqualTo(int.MaxValue));
     }
 }

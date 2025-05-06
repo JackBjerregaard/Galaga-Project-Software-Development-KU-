@@ -1,6 +1,7 @@
 namespace Breakout.States;
 
 using System.Numerics;
+using Breakout;
 using Breakout.Blocks;
 using Breakout.Entities;
 using Breakout.LevelLoader;
@@ -11,7 +12,6 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout;
 
 public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
@@ -21,7 +21,7 @@ public class GameRunning : IGameState {
     private PointsManager pointsManager;
     private PointsDisplay pointsDisplay;
     private Ball ball;
-    private bool debugging = true; 
+    private bool debugging = true;
 
     public GameRunning(StateMachine stateMachine) /* : base(windowArgs)  */{
         this.stateMachine = stateMachine;
@@ -76,10 +76,10 @@ public class GameRunning : IGameState {
         player.Move();
         pointsDisplay.Update();
 
-        ball.FollowPaddle(player); 
+        ball.FollowPaddle(player);
 
         ball.Move();
-        ball.PlayerCollision(player); 
+        ball.PlayerCollision(player);
         ball.BlockCollision(blocks, pointsManager);
 
     }
@@ -93,7 +93,7 @@ public class GameRunning : IGameState {
             LoadLevel(LevelManager.LoadNextLevel());
         }
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Space) {
-            ball.Launch(); 
+            ball.Launch();
         }
     }
 }

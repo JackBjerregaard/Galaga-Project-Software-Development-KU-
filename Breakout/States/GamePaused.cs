@@ -3,12 +3,12 @@ namespace Breakout.States;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using Breakout;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout;
 
 
 public class GamePaused : IGameState {
@@ -19,7 +19,7 @@ public class GamePaused : IGameState {
     private StationaryShape backGroundShape;
     private int active = 0;
 
-    public GamePaused (StateMachine stateMachine) {
+    public GamePaused(StateMachine stateMachine) {
         this.stateMachine = stateMachine;
         continueGame = new Text("Continue", new Vector2(0.3f, 0.8f), 0.7f);
         mainMenu = new Text("Main menu", new Vector2(0.3f, 0.5f), 0.7f);
@@ -36,11 +36,11 @@ public class GamePaused : IGameState {
 
     public void Render(WindowContext context) {
         backGroundImage.Render(context, backGroundShape);
-        RenderMenuButton(continueGame, 0 , context);
-        RenderMenuButton(mainMenu, 1 , context);
+        RenderMenuButton(continueGame, 0, context);
+        RenderMenuButton(mainMenu, 1, context);
     }
 
-    private void RenderMenuButton(Text button, int index, WindowContext context){
+    private void RenderMenuButton(Text button, int index, WindowContext context) {
         if (index == active) {
             button.SetColor(255, 0, 0); // Red
         } else {
@@ -51,14 +51,15 @@ public class GamePaused : IGameState {
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
-            stateMachine.ActiveState = stateMachine.PreviousState; }
+            stateMachine.ActiveState = stateMachine.PreviousState;
+        }
 
-    const int MAX_INDEX = 2;
-        
+        const int MAX_INDEX = 2;
+
         if (action == KeyboardAction.KeyPress) {
             switch (key) {
                 case KeyboardKey.Up:
-                    active = (active - 1 + MAX_INDEX) % MAX_INDEX; 
+                    active = (active - 1 + MAX_INDEX) % MAX_INDEX;
                     break;
 
                 case KeyboardKey.Down:

@@ -1,11 +1,11 @@
 namespace Breakout.PlayerRewards;
 
 using System;
-using DIKUArcade.Graphics;
+using System.Numerics;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
+using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
-using System.Numerics;
 
 public class PointsDisplay : Entity {
     private Text text;
@@ -24,7 +24,7 @@ public class PointsDisplay : Entity {
         text.Render(context);
     }
 
-    public void Update(){
+    public void Update() {
         text.SetText($"Points: {pointsManager.TotalPoints}");
     }
 }

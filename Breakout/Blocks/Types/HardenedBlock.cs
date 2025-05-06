@@ -1,8 +1,8 @@
 namespace Breakout.Blocks.Types;
 
+using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using Breakout.PlayerRewards;
 
 public class HardenedBlock : Block {
 
@@ -25,7 +25,7 @@ public class HardenedBlock : Block {
             }
 
             if (Health <= 0) {
-                 if (pointsManager != null && Value > 0) {
+                if (pointsManager != null && Value > 0) {
                     pointsManager.AddPoints(Value);
                 }
                 DeleteEntity();

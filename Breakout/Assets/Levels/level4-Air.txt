@@ -1,0 +1,38 @@
+Map:
+------------
+----bbbb----
+--bbggg%bb--
+-bgg%gggg%b-
+-bbbgg%%bbb-
+-b##bbbb##b-
+-b####b###b-
+-b####b###b-
+-b####b###b-
+-b####b###b-
+-b####b###b-
+-b####b###b-
+--bb##b#bb--
+----bbbb----
+------------
+------------
+------------
+------------
+------------
+------------
+------------
+------------
+Map/
+
+Meta:
+Name: Grass Block
+Time: 300
+Hardened: b
+Damaged: %
+Meta/
+
+Legend:
+g) green-block.png
+%) green-block.png
+#) brown-block.png
+b) grey-block.png
+Legend/

@@ -1,8 +1,8 @@
 namespace Breakout.Blocks;
 
+using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using Breakout.PlayerRewards;
 
 public class Block : Entity {
     public int Health {
@@ -21,7 +21,7 @@ public class Block : Entity {
         if (Health > 0) {
             Health--;
             if (Health <= 0) {
-                if (pointsManager != null){
+                if (pointsManager != null) {
                     pointsManager.AddPoints(Value);
                 }
                 DeleteEntity();

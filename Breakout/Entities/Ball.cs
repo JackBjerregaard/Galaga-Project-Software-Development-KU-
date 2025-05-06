@@ -1,13 +1,13 @@
 namespace Breakout.Entities;
 
+using System;
 using System.Numerics;
 using System.Security.Cryptography.X509Certificates;
+using Breakout.Blocks;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Physics;
-using Breakout.Blocks;
-using System;
 
 
 public class Ball : Entity {
@@ -17,9 +17,11 @@ public class Ball : Entity {
     private Vector2 startPosition;
 
     public bool IsActive {
-        get { return isActive; }
+        get {
+            return isActive;
+        }
     }
-    
+
     public void Activate() {
         isActive = true;
     }
@@ -35,7 +37,7 @@ public class Ball : Entity {
             return;
         if (Shape is DynamicShape dynamicshape) {
 
-            dynamicshape.Velocity = velocity; 
+            dynamicshape.Velocity = velocity;
 
             dynamicshape.Position += velocity;
             HandleBoundaries(dynamicshape);
@@ -43,10 +45,10 @@ public class Ball : Entity {
     }
     public void FollowPaddle(Player player) {
         if (!isActive && player != null && Shape is DynamicShape ballshape) {
-            float paddleCentre = player.Shape.Position.X + player.Shape.Extent.X / 2; 
-            float ballX = paddleCentre - ballshape.Extent.X / 2; 
+            float paddleCentre = player.Shape.Position.X + player.Shape.Extent.X / 2;
+            float ballX = paddleCentre - ballshape.Extent.X / 2;
 
-            float ballY = player.Shape.Position.Y + player.Shape.Extent.Y + 0.018f; 
+            float ballY = player.Shape.Position.Y + player.Shape.Extent.Y + 0.018f;
 
             ballshape.Position = new Vector2(ballX, ballY);
         }
@@ -172,7 +174,7 @@ public class Ball : Entity {
                     velocity = reflection;
                     ballShape.Velocity = velocity;
 
-                    Vector2 balllCentre= new Vector2(
+                    Vector2 balllCentre = new Vector2(
                         ballShape.Position.X + ballShape.Extent.X / 2,
                         ballShape.Position.Y + ballShape.Extent.Y / 2);
                     Vector2 blockCentre = new Vector2(
@@ -180,14 +182,14 @@ public class Ball : Entity {
                         block.Shape.Position.Y + block.Shape.Extent.Y / 2);
 
                     if (normal.X != 0) {
-                        float overlap = ballShape.Extent.X/2 + block.Shape.Extent.X/2 -
+                        float overlap = ballShape.Extent.X / 2 + block.Shape.Extent.X / 2 -
                                         Math.Abs(balllCentre.X - blockCentre.X);
                         ballShape.Position = new Vector2(
                             ballShape.Position.X + (overlap + 0.001f) * normal.X,
                             ballShape.Position.Y
                         );
                     } else {
-                        float overlap = ballShape.Extent.Y/2 + block.Shape.Extent.Y/2 -
+                        float overlap = ballShape.Extent.Y / 2 + block.Shape.Extent.Y / 2 -
                                         Math.Abs(balllCentre.Y - blockCentre.Y);
                         ballShape.Position = new Vector2(
                             ballShape.Position.X,
@@ -195,15 +197,15 @@ public class Ball : Entity {
                         );
                     }
                     if (pointsManager != null) {
-                    block.Hit(pointsManager);
+                        block.Hit(pointsManager);
+                    }
+                    collision = true;
                 }
-                collision = true;
-            }
             });
+        }
     }
-}
 
-//TODO: Extract collision stuff to improve ochesion, implement state pattern for ball, hide exposed details for vel and position handling,
+    //TODO: Extract collision stuff to improve ochesion, implement state pattern for ball, hide exposed details for vel and position handling,
 
 }
 
