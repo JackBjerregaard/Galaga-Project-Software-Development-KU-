@@ -1,0 +1,83 @@
+digraph BreakoutGame {
+    // Graph settings
+    rankdir=BT;  // Bottom to top for standard UML layout
+    node [shape=record, fontname="Arial", fontsize=10];
+    edge [fontname="Arial", fontsize=9];
+    
+    // Classes
+    DIKUGame [label="{DIKUGame\n<<abstract>>|+ Render(context: WindowContext)\n+ Update()\n+ KeyHandler(action: KeyboardAction, key: KeyboardKey)}"];
+    
+    Game [label="{Game|− gameEventBus: GameEventBus\n− blocks: EntityContainer~Block~\n− player: Player|+ Game(windowArgs: WindowArgs)\n− LoadLevel(levelName: string)\n+ Render(context: WindowContext)\n+ Update()\n+ KeyHandler(action: KeyboardAction, key: KeyboardKey)}"];
+    
+    BreakoutBus [label="{BreakoutBus|− instance: GameEventBus|− BreakoutBus()\n+ GetBus(): GameEventBus\n+ ReadEmbeddedResource(resourceName: string): string}"];
+    
+    Player [label="{Player||+ Move()\n+ KeyHandler(action: KeyboardAction, key: KeyboardKey)\n+ RenderEntity(context: WindowContext)}"];
+    
+    Block [label="{Block|+ Health: int\n+ Value: int|+ Block(shape: Shape, image: IBaseImage, health: int, value: int)\n+ Hit()}"];
+    
+    Entity [label="{Entity\n<<abstract>>||+ RenderEntity(context: WindowContext)}"];
+    
+    LevelParser [label="{LevelParser||+ loadLevel(levelName: string): Level\n+ ParseLevelContent(content: string): Level\n− ExtractSection(content: string, startMarker: string, endMarker: string): string\n− ParseMapSection(mapSection: string): char[][]\n− ParseMetadataSection(metaSection: string): Dictionary~string,string~\n− ParseLegendSection(legendSection: string): Dictionary~char,string~}"];
+    
+    Level [label="{Level|+ Map: char[][]\n+ Metadata: Dictionary~string,string~\n+ Legend: Dictionary~char,string~|+ Level(map: char[][], metadata: Dictionary~string,string~, legend: Dictionary~char,string~)}"];
+    
+    BlocksPlacer [label="{BlocksPlacer||+ Place(level: Level): EntityContainer~Block~}"];
+    
+    // Add IBlockFactory interface
+    IBlockFactory [label="{IBlockFactory\n<<interface>>||+ CreateBlock(shape: Shape, image: Image, damagedImage: Image, type: string?): Block}"];
+    
+    // Add BlockFactory class
+    BlockFactory [label="{BlockFactory||+ CreateBlock(shape: Shape, image: Image, damagedImage: Image, type: string?): Block}"];
+    
+    // Add HardenedBlock class
+    HardenedBlock [label="{HardenedBlock|− originalImage: IBaseImage\n− damagedImage: IBaseImage|+ HardenedBlock(shape: Shape, image: IBaseImage, damagedImage: IBaseImage)\n+ Hit(pointsManager: PointsManager)}"];
+    
+    // Add UnbreakableBlock class
+    UnbreakableBlock [label="{UnbreakableBlock||+ UnbreakableBlock(shape: Shape, image: IBaseImage)\n+ Hit(points: PointsManager)}"];
+    
+    // Add PointsManager class
+    PointsManager [label="{PointsManager|− totalPoints: int\n+ TotalPoints: int|+ AddPoints(value: int)\n+ Reset()}"];
+    
+    // Add PointsDisplay class
+    PointsDisplay [label="{PointsDisplay|− text: Text\n− pointsManager: PointsManager|+ PointsDisplay(manager: PointsManager, backgroundImage: IBaseImage, shape: Shape)\n+ Render(context: WindowContext)\n+ Update()}"];
+    
+    // Add Ball class
+    Ball [label="{Ball|− BALL_SPEED: float\n− isActive: bool\n− velocity: Vector2\n− startPosition: Vector2\n+ IsActive: bool|+ Ball(shape: DynamicShape, image: IBaseImage)\n+ Activate()\n+ Move()\n+ FollowPaddle(player: Player)\n+ HandleBoundaries(shape: DynamicShape)\n+ ResetPosition()\n+ PlayerCollision(player: Player)\n+ Launch()\n+ BlockCollision(blocks: EntityContainer~Block~, pointsManager: PointsManager?)}"];
+    
+    // Inheritance relationships - CORRECT
+    // Arrow points from subclass to superclass
+    Game -> DIKUGame [label="inherits", arrowhead=empty];
+    Block -> Entity [label="inherits", arrowhead=empty];
+    Player -> Entity [label="inherits", arrowhead=empty];
+    BlockFactory -> IBlockFactory [label="implements", arrowhead=empty, style=dashed];
+    HardenedBlock -> Block [label="inherits", arrowhead=empty];
+    UnbreakableBlock -> Block [label="inherits", arrowhead=empty];
+    PointsDisplay -> Entity [label="inherits", arrowhead=empty];
+    Ball -> Entity [label="inherits", arrowhead=empty];
+    
+    // Composition/aggregation relationships
+    // Diamond on the container side (Game), arrow pointing to contained element
+    Game -> Player [label="1", dir=both, arrowtail=diamond, arrowhead=none];
+    Game -> Block [label="0..*", dir=both, arrowtail=odiamond, arrowhead=none];
+    Game -> Ball [label="1", dir=both, arrowtail=diamond, arrowhead=none];
+    
+    // Dependencies - arrow points from the dependent to the dependency
+    Game -> BreakoutBus [label="uses 1", style=dashed];
+    Game -> LevelParser [label="uses 1", style=dashed];
+    Game -> BlocksPlacer [label="uses 1", style=dashed];
+    Game -> PointsManager [label="uses 1", style=dashed];
+    Game -> PointsDisplay [label="uses 1", style=dashed];
+    PointsDisplay -> PointsManager [label="uses 1", style=dashed];
+    BlocksPlacer -> Block [label="creates 0..*", style=dashed];
+    BlocksPlacer -> BlockFactory [label="uses 1", style=dashed];
+    BlockFactory -> Block [label="creates", style=dashed];
+    BlockFactory -> HardenedBlock [label="creates", style=dashed];
+    BlockFactory -> UnbreakableBlock [label="creates", style=dashed];
+    HardenedBlock -> PointsManager [label="uses as parameter", style=dashed];
+    UnbreakableBlock -> PointsManager [label="uses as parameter", style=dashed];
+    Block -> PointsManager [label="uses as parameter", style=dashed];
+    LevelParser -> Level [label="creates 1", style=dashed];
+    Ball -> Player [label="uses", style=dashed];
+    Ball -> Block [label="collides with", style=dashed];
+    Ball -> PointsManager [label="uses", style=dashed];
+}
