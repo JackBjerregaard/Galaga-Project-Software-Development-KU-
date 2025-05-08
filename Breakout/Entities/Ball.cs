@@ -217,9 +217,14 @@ public class Ball : Entity {
         }
     }
 
+    public void SetVelocity(Vector2 newVelocity) {
+        velocity = newVelocity;
+        if (Shape is DynamicShape dynamicShape) {
+            dynamicShape.Velocity = velocity;
+        }
+    }
+
     //TODO: Extract collision stuff to improve ochesion, implement state pattern for ball, hide exposed details for vel and position handling,
 
 }
-
-
 
