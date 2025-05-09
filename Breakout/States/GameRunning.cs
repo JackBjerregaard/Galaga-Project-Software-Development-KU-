@@ -23,7 +23,7 @@ public class GameRunning : IGameState {
     private Ball ball;
     private bool debugging = true;
 
-    public GameRunning(StateMachine stateMachine) /* : base(windowArgs)  */{
+    public GameRunning(StateMachine stateMachine){
         this.stateMachine = stateMachine;
 
         gameEventBus = BreakoutBus.GetBus();
@@ -38,7 +38,7 @@ public class GameRunning : IGameState {
             new Image("Breakout.Assets.Images.player.png")
         );
 
-        float ballSize = 0.03f; //TODO: Refactor to rely on player position instead of hardcoded to center
+        float ballSize = 0.03f; 
         Vector2 ballposition = new Vector2(0.5f - ballSize / 2, 0.15f);
         var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize));
         ball = new Ball(ballshape, new Image("Breakout.Assets.Images.ball2.png"));

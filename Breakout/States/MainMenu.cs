@@ -43,9 +43,9 @@ public class MainMenu : IGameState {
     }
     private void RenderMenuButton(Text button, int index, WindowContext context) {
         if (index == active) {
-            button.SetColor(255, 0, 0); // Red
+            button.SetColor(255, 0, 0); 
         } else {
-            button.SetColor(255, 255, 255); // White
+            button.SetColor(255, 255, 255); 
         }
         button.Render(context);
     }
@@ -56,7 +56,7 @@ public class MainMenu : IGameState {
         if (action == KeyboardAction.KeyPress) {
             switch (key) {
                 case KeyboardKey.Up:
-                    active = (active - 1 + MAX_INDEX) % MAX_INDEX; // Wrap around
+                    active = (active - 1 + MAX_INDEX) % MAX_INDEX; 
                     break;
 
                 case KeyboardKey.Down:

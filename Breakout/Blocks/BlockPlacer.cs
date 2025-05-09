@@ -41,8 +41,7 @@ public static class BlocksPlacer {
                     Block block = blockFactory.CreateBlock(shape, image, damagedImage, blockType);
 
                     placedBlocks.AddEntity(block);
-                }
-                catch (Exception e) {
+                } catch (Exception e) {
                     Console.WriteLine($"Failed to load image(s) for symbol '{symbol}' at ({row},{col}): {e.Message}");
                 }
             }
@@ -56,7 +55,7 @@ public static class BlocksPlacer {
                 return entry.Key;
             }
         }
-    return "Normal";
+        return "Normal";
     }
 }
 

@@ -1,8 +1,8 @@
 namespace BreakoutTests.LevelLoadingTests;
 
 using System.IO;
-using Breakout.LevelLoader;
 using Breakout.Blocks;
+using Breakout.LevelLoader;
 using NUnit.Framework;
 
 [TestFixture]

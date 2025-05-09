@@ -20,7 +20,7 @@ git clone https://github.com/DIKU-SU/exam-team-6-group-1-breakout.git
 ```bash
 cd .\Breakout\
 ```
-### 3. Build and run the `Brekaout` game 
+### 3. Build and run the `Breakout` game 
 
 ```bash
 dotnet build 

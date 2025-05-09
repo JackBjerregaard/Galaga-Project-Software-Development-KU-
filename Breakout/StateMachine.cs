@@ -22,7 +22,6 @@ public class StateMachine {
     }
 
     public StateMachine() {
-        // Initialize with MainMenu as the first state
         activeState = new MainMenu(this);
         PreviousState = activeState;
     }
