@@ -68,6 +68,9 @@ public class GamePaused : IGameState {
 
                 case KeyboardKey.Enter:
                     if (active == 0) {
+                        if (stateMachine.PreviousState is GameRunning running) {
+                            running.ResumeTimer();
+                        }
                         stateMachine.ActiveState = stateMachine.PreviousState;
                     } else if (active == 1) {
                         stateMachine.ActiveState = new MainMenu(stateMachine);

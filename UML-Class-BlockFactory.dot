@@ -1,0 +1,23 @@
+digraph BlockFactoryDiagram {
+    rankdir=BT;
+    node [shape=record, fontname="Arial", fontsize=10];
+    edge [fontname="Arial", fontsize=9];
+
+    // Interfaces and Classes
+    IBlockFactory [label="{IBlockFactory\n<<interface>>|+ CreateBlock(shape, image, damagedImage, type): Block}"];
+    BlockFactory [label="{BlockFactory|+ CreateBlock(shape, image, damagedImage, type): Block}"];
+    Block [label="{Block|+ Health: int\n+ Value: int|+ Hit()}"];
+    HardenedBlock [label="{HardenedBlock|− originalImage\n− damagedImage|+ Hit(pointsManager)}"];
+    UnbreakableBlock [label="{UnbreakableBlock|+ Hit(pointsManager)}"];
+    BlocksPlacer [label="{BlocksPlacer|+ Place(level): EntityContainer<Block>}"];
+
+    // Relationships
+    BlockFactory -> IBlockFactory [label="implements", arrowhead=empty, style=dashed];
+    HardenedBlock -> Block [label="inherits", arrowhead=empty];
+    UnbreakableBlock -> Block [label="inherits", arrowhead=empty];
+    BlockFactory -> Block [label="creates", style=dashed];
+    BlockFactory -> HardenedBlock [label="creates", style=dashed];
+    BlockFactory -> UnbreakableBlock [label="creates", style=dashed];
+    BlocksPlacer -> BlockFactory [label="uses", style=dashed];
+    BlocksPlacer -> Block [label="creates", style=dashed];
+}
