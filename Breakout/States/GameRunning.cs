@@ -82,12 +82,13 @@ public class GameRunning : IGameState {
         ball.PlayerCollision(player);
         ball.BlockCollision(blocks, pointsManager);
 
+        gameEventBus.ProcessEvents();
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         player.KeyHandler(action, key);
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
-            stateMachine.ActiveState = new GamePaused(stateMachine);
+            stateMachine.SwitchState(GameStateType.GamePaused);
         }
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.N) {
             LoadLevel(LevelManager.LoadNextLevel());

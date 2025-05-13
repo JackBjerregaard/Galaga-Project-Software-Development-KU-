@@ -206,7 +206,7 @@ public class Ball : Entity {
                         );
                     }
                     if (pointsManager != null) {
-                        block.Hit(pointsManager);
+                        block.Hit();
                     }
                 }
             });
