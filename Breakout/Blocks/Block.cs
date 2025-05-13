@@ -3,6 +3,7 @@ namespace Breakout.Blocks;
 using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
+using Breakout.Events;
 
 public class Block : Entity {
     public int Health {
@@ -17,15 +18,14 @@ public class Block : Entity {
         Value = value;
     }
 
-    public virtual void Hit(PointsManager pointsManager) {
+    public virtual void Hit() {
         if (Health > 0) {
             Health--;
             if (Health <= 0) {
-                if (pointsManager != null) {
-                    pointsManager.AddPoints(Value);
-                }
-                DeleteEntity();
+                BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(Value));
             }
+                DeleteEntity();
+            
         }
     }
 }
