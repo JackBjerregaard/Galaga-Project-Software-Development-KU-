@@ -14,6 +14,7 @@ using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
 using Breakout.Timers;
+using Breakout.GameComponents;
 
 public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
@@ -28,10 +29,11 @@ public class GameRunning : IGameState {
     private bool debugging = true;
     private Text timerText;
     private long elapsedTime;
-    private int lives = 3;
     private Text livesText;
+    private Lives livesHandler;
     private LevelTimer? timer;
-    private bool justLostLife = false;
+    private bool gameStarted = false;
+    private bool previousBallState = true;
 
     public GameRunning(StateMachine stateMachine){
         this.stateMachine = stateMachine;
@@ -64,7 +66,8 @@ public class GameRunning : IGameState {
         timerText = new Text($"Time: {0}", new Vector2(0.05F, 0.95F), 0.40f);
         timerText.SetColor(255, 255, 255);
 
-        livesText = new Text($"Lives: {lives}", new Vector2(0.80F, 0.95F), 0.40f);
+        livesHandler = new Lives(3);
+        livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
     }
     private void LoadLevel(string? levelPath) {
@@ -92,19 +95,20 @@ public class GameRunning : IGameState {
     }
 
 
-    private void CheckLives(){
-        if(!ball.IsActive && !justLostLife){
-            if(lives > 0){
-                lives--;
-                livesText.SetText($"Lives: {lives}");
-                ball.ResetPosition();
-                justLostLife = true;
-            }  else {
-                LevelManager.ResetLevels();
-                stateMachine.SwitchState(GameStateType.MainMenu);
-            }
+    private void CheckLives() {
+    if (!gameStarted) return;
+    if (!ball.IsActive && !livesHandler.IsPlayerDead()) {
+        if (!livesHandler.HandleLivesLost(ball.IsActive)) {
+            LevelManager.ResetLevels();
+            stateMachine.SwitchState(GameStateType.MainMenu);
+        } else {
+            livesHandler.ResetLife();
+            livesText.SetText($"Lives: {livesHandler.GetLives()}");
+            ball.ResetPosition();
         }
     }
+}
+
 
 
     public void Render(WindowContext context) {
@@ -136,7 +140,10 @@ public class GameRunning : IGameState {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
         }
 
-        CheckLives();
+        if(previousBallState && !ball.IsActive){
+            CheckLives();
+        }
+        previousBallState = ball.IsActive;
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
@@ -151,7 +158,7 @@ public class GameRunning : IGameState {
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Space) {
             if (!ball.IsActive) {
                 ball.Launch();
-                justLostLife = false;
+                gameStarted = true;
             }
         }
     }
