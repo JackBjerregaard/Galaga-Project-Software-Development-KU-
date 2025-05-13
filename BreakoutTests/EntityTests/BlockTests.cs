@@ -4,7 +4,7 @@ using System.Numerics;
 using Breakout.Blocks;
 using Breakout.Blocks.Types;
 using Breakout.Entities;
-using Breakout.PlayerRewards;
+using Breakout;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
@@ -15,7 +15,6 @@ public class BlockTests {
     private UnbreakableBlock unbreakableBlock;
     private Image image;
     private Image damagedImage;
-    private PointsManager pointsManager = new PointsManager();
 
     [SetUp]
     public void SetUp() {
@@ -57,7 +56,8 @@ public class BlockTests {
     public void TestDecreasesHealth() {
 
         Assert.That(normalBlock.Health, Is.EqualTo(1));
-        normalBlock.Hit(pointsManager);
+        normalBlock.Hit();
+        
 
         Assert.That(normalBlock.Health, Is.EqualTo(0));
     }
@@ -65,9 +65,9 @@ public class BlockTests {
     [Test]
     // Testing for getting hit but not going negative
     public void TestHealthDoesGoNegative() {
-        normalBlock.Hit(pointsManager);
-        normalBlock.Hit(pointsManager);
-        normalBlock.Hit(pointsManager);
+        normalBlock.Hit();
+        normalBlock.Hit();
+        normalBlock.Hit();
 
         Assert.GreaterOrEqual(normalBlock.Health, 0);
     }
@@ -80,7 +80,7 @@ public class BlockTests {
 
         Assert.That(normalBlock.IsDeleted, Is.False);
 
-        normalBlock.Hit(pointsManager);
+        normalBlock.Hit();
 
         Assert.That(normalBlock.IsDeleted, Is.True);
     }
@@ -88,7 +88,7 @@ public class BlockTests {
     [Test]
     public void HardenedBlock_ChangesImageAfterFirstHit() {
         Assert.That(hardenedBlock.Image, Is.EqualTo(image));
-        hardenedBlock.Hit(pointsManager);
+        hardenedBlock.Hit();
         Assert.That(hardenedBlock.Image, Is.EqualTo(damagedImage));
     }
 
@@ -96,16 +96,16 @@ public class BlockTests {
     public void HardenedBlock_DeletesAfterSecondHit() {
         Assert.That(hardenedBlock.IsDeleted(), Is.False);
 
-        hardenedBlock.Hit(pointsManager);
+        hardenedBlock.Hit();
         Assert.That(hardenedBlock.IsDeleted(), Is.False);
 
-        hardenedBlock.Hit(pointsManager);
+        hardenedBlock.Hit();
         Assert.That(hardenedBlock.IsDeleted(), Is.True);
     }
 
     [Test]
     public void UnbreakableBlock_HealthStaysMax() {
-        unbreakableBlock.Hit(pointsManager);
+        unbreakableBlock.Hit();
         Assert.That(unbreakableBlock.Health, Is.EqualTo(int.MaxValue));
     }
 }
