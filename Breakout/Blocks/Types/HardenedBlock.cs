@@ -3,6 +3,7 @@ namespace Breakout.Blocks.Types;
 using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
+using Breakout.Events;
 
 public class HardenedBlock : Block {
 
@@ -16,7 +17,7 @@ public class HardenedBlock : Block {
         this.damagedImage = damagedImage;
     }
 
-    public override void Hit(PointsManager pointsManager) {
+    public override void Hit() {
         if (Health > 0) {
             Health--;
 
@@ -25,9 +26,7 @@ public class HardenedBlock : Block {
             }
 
             if (Health <= 0) {
-                if (pointsManager != null && Value > 0) {
-                    pointsManager.AddPoints(Value);
-                }
+                BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(Value));
                 DeleteEntity();
             }
         }
