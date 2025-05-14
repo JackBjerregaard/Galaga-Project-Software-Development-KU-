@@ -14,6 +14,7 @@ using DIKUArcade.Input;
 using Breakout.Timers;
 using Breakout.GameComponents;
 
+
 public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
@@ -31,6 +32,7 @@ public class GameRunning : IGameState {
     private LevelTimer? timer;
     private bool gameStarted = false;
     private bool previousBallState = true;
+    private PowerUpManager powerUpManager;
 
     public GameRunning(StateMachine stateMachine){
         this.stateMachine = stateMachine;
@@ -66,6 +68,8 @@ public class GameRunning : IGameState {
         livesHandler = new Lives(3);
         livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
+
+        powerUpManager = new PowerUpManager();
     }
     private void LoadLevel(string? levelPath) {
         if (levelPath == null) {
@@ -115,6 +119,7 @@ public class GameRunning : IGameState {
         ball.RenderEntity(context);
         timerText.Render(context);
         livesText.Render(context);
+        powerUpManager.Render(context);
     }
 
     public void Update() {
@@ -141,6 +146,8 @@ public class GameRunning : IGameState {
             CheckLives();
         }
         previousBallState = ball.IsActive;
+
+        powerUpManager.Update(player);
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
