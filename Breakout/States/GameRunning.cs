@@ -6,8 +6,6 @@ using Breakout.Blocks;
 using Breakout.Entities;
 using Breakout.LevelLoader;
 using Breakout.PlayerRewards;
-using DIKUArcade.Timers;
-using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
@@ -28,7 +26,6 @@ public class GameRunning : IGameState {
 
     private bool debugging = true;
     private Text timerText;
-    private long elapsedTime;
     private Text livesText;
     private Lives livesHandler;
     private LevelTimer? timer;

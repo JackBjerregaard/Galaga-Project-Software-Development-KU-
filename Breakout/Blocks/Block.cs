@@ -25,7 +25,6 @@ public class Block : Entity {
                 BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(Value));
             }
                 DeleteEntity();
-            
         }
     }
 }
