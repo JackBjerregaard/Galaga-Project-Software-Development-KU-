@@ -24,8 +24,6 @@ public class GameRunning : IGameState {
     private PointsDisplay pointsDisplay;
     private EntityContainer<Ball> balls;
     private int levelTime;
-
-    private bool debugging = true;
     private Text timerText;
     private Text livesText;
     private Lives livesHandler;
