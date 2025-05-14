@@ -28,6 +28,7 @@ Name: Grass Block
 Time: 300
 Hardened: b
 Damaged: %
+PowerUp: #
 Meta/
 
 Legend:

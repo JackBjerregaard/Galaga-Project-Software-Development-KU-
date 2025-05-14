@@ -6,8 +6,6 @@ using Breakout.Blocks;
 using Breakout.Entities;
 using Breakout.LevelLoader;
 using Breakout.PlayerRewards;
-using DIKUArcade.Timers;
-using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
@@ -16,6 +14,7 @@ using DIKUArcade.Input;
 using Breakout.Timers;
 using Breakout.GameComponents;
 
+
 public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
@@ -23,16 +22,16 @@ public class GameRunning : IGameState {
     private StateMachine stateMachine;
     private PointsManager pointsManager;
     private PointsDisplay pointsDisplay;
-    private EntityContainer<Ball> balls; 
+    private EntityContainer<Ball> balls;
     private int levelTime;
 
     private bool debugging = true;
     private Text timerText;
-    private long elapsedTime;
     private Text livesText;
     private Lives livesHandler;
     private LevelTimer? timer;
     private bool gameStarted = false;
+    private PowerUpManager powerUpManager;
 
     public GameRunning(StateMachine stateMachine){
         this.stateMachine = stateMachine;
@@ -50,7 +49,7 @@ public class GameRunning : IGameState {
         );
 
         balls = new EntityContainer<Ball>();
-        
+
         CreateBall();
 
         pointsManager = new PointsManager();
@@ -67,6 +66,8 @@ public class GameRunning : IGameState {
         livesHandler = new Lives(3);
         livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
+
+        powerUpManager = new PowerUpManager();
     }
 
     private void CreateBall() {
@@ -105,7 +106,7 @@ public class GameRunning : IGameState {
 
     private void CheckLives() {
         if (!gameStarted) return;
-        
+
         bool anyActiveBall = false;
         balls.Iterate(ball => {
             if (ball.IsActive) {
@@ -120,7 +121,7 @@ public class GameRunning : IGameState {
             } else {
                 livesHandler.ResetLife();
                 livesText.SetText($"Lives: {livesHandler.GetLives()}");
-                
+
                 balls.ClearContainer();
                 CreateBall();
                 gameStarted = false;
@@ -135,6 +136,7 @@ public class GameRunning : IGameState {
         balls.RenderEntities(context);
         timerText.Render(context);
         livesText.Render(context);
+        powerUpManager.Render(context);
     }
 
     public void Update() {
@@ -159,6 +161,7 @@ public class GameRunning : IGameState {
         }
 
         CheckLives();
+        powerUpManager.Update(player);
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {

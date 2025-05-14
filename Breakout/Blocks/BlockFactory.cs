@@ -11,6 +11,8 @@ public class BlockFactory : IBlockFactory {
                 return new UnbreakableBlock(shape, image);
             case "Hardened":
                 return new HardenedBlock(shape, image, damagedImage);
+            case "PowerUp":
+                return new PowerUpBlock(shape, image);
             default:
                 return new Block(shape, image, 1, 100);
         }
