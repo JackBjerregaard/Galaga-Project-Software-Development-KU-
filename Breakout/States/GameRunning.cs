@@ -6,6 +6,8 @@ using Breakout.Blocks;
 using Breakout.Entities;
 using Breakout.LevelLoader;
 using Breakout.PlayerRewards;
+using DIKUArcade.Timers;
+using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
@@ -21,16 +23,16 @@ public class GameRunning : IGameState {
     private StateMachine stateMachine;
     private PointsManager pointsManager;
     private PointsDisplay pointsDisplay;
-    private Ball ball;
+    private EntityContainer<Ball> balls; 
     private int levelTime;
 
     private bool debugging = true;
     private Text timerText;
+    private long elapsedTime;
     private Text livesText;
     private Lives livesHandler;
     private LevelTimer? timer;
     private bool gameStarted = false;
-    private bool previousBallState = true;
 
     public GameRunning(StateMachine stateMachine){
         this.stateMachine = stateMachine;
@@ -47,10 +49,9 @@ public class GameRunning : IGameState {
             new Image("Breakout.Assets.Images.player.png")
         );
 
-        float ballSize = 0.03f;
-        Vector2 ballposition = new Vector2(0.5f - ballSize / 2, 0.15f);
-        var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize));
-        ball = new Ball(ballshape, new Image("Breakout.Assets.Images.ball2.png"));
+        balls = new EntityContainer<Ball>();
+        
+        CreateBall();
 
         pointsManager = new PointsManager();
 
@@ -67,6 +68,15 @@ public class GameRunning : IGameState {
         livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
     }
+
+    private void CreateBall() {
+        float ballSize = 0.03f;
+        Vector2 ballposition = new Vector2(0.5f - ballSize / 2, 0.15f);
+        var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize));
+        var ball = new Ball(ballshape, new Image("Breakout.Assets.Images.ball2.png"));
+        balls.AddEntity(ball);
+    }
+
     private void LoadLevel(string? levelPath) {
         if (levelPath == null) {
             LevelManager.ResetLevels();
@@ -84,35 +94,45 @@ public class GameRunning : IGameState {
             timer = null;
         }
     }
+
     public void ResumeTimer() {
         timer?.Resume();
     }
+
     public void PauseTimer() {
         timer?.Pause();
     }
 
-
     private void CheckLives() {
-    if (!gameStarted) return;
-    if (!ball.IsActive && !livesHandler.IsPlayerDead()) {
-        if (!livesHandler.HandleLivesLost(ball.IsActive)) {
-            LevelManager.ResetLevels();
-            stateMachine.SwitchState(GameStateType.MainMenu);
-        } else {
-            livesHandler.ResetLife();
-            livesText.SetText($"Lives: {livesHandler.GetLives()}");
-            ball.ResetPosition();
+        if (!gameStarted) return;
+        
+        bool anyActiveBall = false;
+        balls.Iterate(ball => {
+            if (ball.IsActive) {
+                anyActiveBall = true;
+            }
+        });
+
+        if (!anyActiveBall && !livesHandler.IsPlayerDead()) {
+            if (!livesHandler.HandleLivesLost(false)) {
+                LevelManager.ResetLevels();
+                stateMachine.SwitchState(GameStateType.MainMenu);
+            } else {
+                livesHandler.ResetLife();
+                livesText.SetText($"Lives: {livesHandler.GetLives()}");
+                
+                balls.ClearContainer();
+                CreateBall();
+                gameStarted = false;
+            }
         }
     }
-}
-
-
 
     public void Render(WindowContext context) {
         player.RenderEntity(context);
         blocks.RenderEntities(context);
         pointsDisplay.Render(context);
-        ball.RenderEntity(context);
+        balls.RenderEntities(context);
         timerText.Render(context);
         livesText.Render(context);
     }
@@ -121,11 +141,12 @@ public class GameRunning : IGameState {
         player.Move();
         pointsDisplay.Update();
 
-        ball.FollowPaddle(player);
-
-        ball.Move();
-        ball.PlayerCollision(player);
-        ball.BlockCollision(blocks, pointsManager);
+        balls.Iterate(ball => {
+            ball.FollowPaddle(player);
+            ball.Move();
+            ball.PlayerCollision(player);
+            ball.BlockCollision(blocks, pointsManager);
+        });
 
         gameEventBus.ProcessEvents();
 
@@ -137,10 +158,7 @@ public class GameRunning : IGameState {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
         }
 
-        if(previousBallState && !ball.IsActive){
-            CheckLives();
-        }
-        previousBallState = ball.IsActive;
+        CheckLives();
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
@@ -153,10 +171,15 @@ public class GameRunning : IGameState {
             LoadLevel(LevelManager.LoadNextLevel());
         }
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Space) {
-            if (!ball.IsActive) {
-                ball.Launch();
-                gameStarted = true;
-            }
+            balls.Iterate(ball => {
+                if (!ball.IsActive) {
+                    ball.Launch();
+                    gameStarted = true;
+                }
+            });
+        }
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.B) {
+            CreateBall();
         }
     }
 }
