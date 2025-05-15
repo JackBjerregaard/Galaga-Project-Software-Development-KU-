@@ -51,5 +51,8 @@ public class LevelTimer {
         return Math.Max(0, (int)((timeLimitSeconds * 1000 - elapsed) / 1000));
     }
 
+    public void ReduceTime(int seconds) {
+        timeLimitSeconds = Math.Max(0, timeLimitSeconds - seconds);
+    }
 
 }
