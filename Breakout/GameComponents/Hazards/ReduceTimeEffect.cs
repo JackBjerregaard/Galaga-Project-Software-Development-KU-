@@ -13,7 +13,8 @@ public class ReduceTimeEffect : IHazardEffect {
     }
 
     public void Apply(Player player, GameTimer timer) {
-        var reduceEvent = new ReduceTimeEvent(amountToReduce);
+        int reduction = Math.Max(0, amountToReduce);
+        var reduceEvent = new ReduceTimeEvent(reduction);
         BreakoutBus.GetBus().RegisterEvent(reduceEvent);
     }
 }
