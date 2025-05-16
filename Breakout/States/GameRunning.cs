@@ -14,6 +14,8 @@ using DIKUArcade.Input;
 using Breakout.Timers;
 using Breakout.GameComponents;
 using Breakout.Handlers;
+using Breakout.GameComponents.Hazards;
+using Breakout.Events;
 
 public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
@@ -35,6 +37,9 @@ public class GameRunning : IGameState {
         this.stateMachine = stateMachine;
 
         gameEventBus = BreakoutBus.GetBus();
+
+        // Subscribe to LoseLifeEvent
+        gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLife);
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -124,6 +129,20 @@ public class GameRunning : IGameState {
                 CreateBall();
                 gameStarted = false;
             }
+        }
+    }
+    private void OnLoseLife(LoseLifeEvent evt) {
+        if (livesHandler.IsPlayerDead()) {
+            return;
+        }
+
+        livesHandler.LoseLife();
+        livesText.SetText($"Lives: {livesHandler.GetLives()}");
+        Console.WriteLine($"Player lost {evt.LivesLost} life, now has {livesHandler.GetLives()} left.");
+
+        if (livesHandler.IsPlayerDead()) {
+            LevelManager.ResetLevels();
+            stateMachine.SwitchState(GameStateType.MainMenu);
         }
     }
 
