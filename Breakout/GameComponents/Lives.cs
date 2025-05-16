@@ -10,7 +10,7 @@ public class Lives {
         this.justLostLife = false;
     }
 
-    private int InitialLives(int value){
+    private int InitialLives(int value) {
         if (value > 0) {
             return value;
         } else {
@@ -18,14 +18,14 @@ public class Lives {
         }
     }
 
-    public bool HandleLivesLost(bool isBallActive){
-        if(!isBallActive && !justLostLife){
-            if(lives > 1){
-                lives--;
+    public bool HandleLivesLost(bool isBallActive) {
+        if (!isBallActive && !justLostLife) {
+            if (lives > 1) {
+                LoseLife();
                 justLostLife = true;
                 return true;
-            }  else if(lives == 1) {
-                lives--;
+            } else if (lives == 1) {
+                LoseLife();
                 justLostLife = true;
                 return false;
             }
@@ -33,25 +33,27 @@ public class Lives {
         return true;
     }
 
-    public void ResetLife(){
+    public void ResetLife() {
         justLostLife = false;
     }
 
-    public bool IsPlayerDead(){
-        if(lives <= 0){
+    public bool IsPlayerDead() {
+        if (lives <= 0) {
             return true;
-        } else{
+        } else {
             return false;
         }
     }
     public void LoseLife() {
+        if (justLostLife) return;
+
         lives -= 1;
         if (lives < 0) {
             lives = 0;
         }
         justLostLife = true;
     }
-    public int GetLives(){
+    public int GetLives() {
         return lives;
     }
 }
