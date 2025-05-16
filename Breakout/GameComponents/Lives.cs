@@ -44,7 +44,13 @@ public class Lives {
             return false;
         }
     }
-
+    public void LoseLife() {
+        lives -= 1;
+        if (lives < 0) {
+            lives = 0;
+        }
+        justLostLife = true;
+    }
     public int GetLives(){
         return lives;
     }
