@@ -182,4 +182,89 @@ public class HazardEffectsTests {
         var ex = Assert.Throws<ArgumentException>(() => new LoseLifeEffect(negativeLives));
         Assert.That(ex.Message, Is.EqualTo("livesToLose cannot be negative"));
     }
+    [Test]
+    // This test verifies that HazardFactory creates valid entity for Slowness
+    public void HazardFactory_CreatesValidSlownessHazard() {
+        IHazardFactory factory = new HazardFactory();
+        var hazard = factory.CreateHazard("Slowness", new Vector2(0.3f, 0.3f));
+
+        Assert.That(hazard, Is.Not.Null);
+        Assert.That(hazard.Effect, Is.TypeOf<SlownessEffect>());
+        Assert.That(hazard.Shape.Position.X, Is.EqualTo(0.3f).Within(0.001));
+        Assert.That(hazard.Shape.Position.Y, Is.EqualTo(0.3f).Within(0.001));
+    }
+
+    [Test]
+    // This test verifies that HazardFactory creates valid entity for ReduceTime
+    public void HazardFactory_CreatesValidReduceTimeHazard() {
+        IHazardFactory factory = new HazardFactory();
+        var hazard = factory.CreateHazard("ReduceTime", new Vector2(0.3f, 0.3f));
+
+        Assert.That(hazard, Is.Not.Null);
+        Assert.That(hazard.Effect, Is.TypeOf<ReduceTimeEffect>());
+        Assert.That(hazard.Shape.Position.X, Is.EqualTo(0.3f).Within(0.001));
+        Assert.That(hazard.Shape.Position.Y, Is.EqualTo(0.3f).Within(0.001));
+    }
+
+    [Test]
+    // This test verifies that HazardFactory creates valid entity for LoseLife
+    public void HazardFactory_CreatesValidLoseLifeHazard() {
+        IHazardFactory factory = new HazardFactory();
+        var hazard = factory.CreateHazard("LoseLife", new Vector2(0.3f, 0.3f));
+
+        Assert.That(hazard, Is.Not.Null);
+        Assert.That(hazard.Effect, Is.TypeOf<LoseLifeEffect>());
+        Assert.That(hazard.Shape.Position.X, Is.EqualTo(0.3f).Within(0.001));
+        Assert.That(hazard.Shape.Position.Y, Is.EqualTo(0.3f).Within(0.001));
+    }
+
+    [Test]
+    // This test verifies that a hazard created from the factory correctly applies ReduceTimeEvent
+    public void HazardEntity_TriggersReduceTimeEvent_WhenApplied() {
+        IHazardFactory factory = new HazardFactory();
+        var hazard = factory.CreateHazard("ReduceTime", new Vector2(0.5f, 0.5f));
+
+        ReduceTimeEvent? eventCaptured = null;
+        BreakoutBus.GetBus().Subscribe<ReduceTimeEvent>(evt => eventCaptured = evt);
+
+        hazard.Effect.Apply(player, gameTimer);
+        BreakoutBus.GetBus().ProcessEvents();
+
+        Assert.That(eventCaptured, Is.Not.Null);
+        Assert.That(eventCaptured!.SecondsToReduce, Is.EqualTo(10));
+    }
+
+    [Test]
+    // This test verifies that factory throws an expection on invalid input
+    public void HazardFactory_ThrowsExceptionOnUnknownType() {
+        IHazardFactory factory = new HazardFactory();
+
+        var ex = Assert.Throws<ArgumentException>(() =>
+            factory.CreateHazard("InvalidType", new Vector2(0, 0)));
+
+        Assert.That(ex.Message, Is.EqualTo("Unknown hazard effect type"));
+    }
+
+    [Test]
+    // This test verifies that HazardEntity has a valid image
+    public void HazardFactory_CreatesHazardWithImage() {
+        IHazardFactory factory = new HazardFactory();
+        var hazard = factory.CreateHazard("Slowness", new Vector2(0.2f, 0.2f));
+
+        Assert.That(hazard.Image, Is.Not.Null);
+    }
+    [Test]
+    // This test verifies that effect.Apply does not depend on HazardEntity
+    public void EffectApply_WorksIndependentlyOfHazardEntity() {
+        var velocityBefore = new Vector2(6f, 0f);
+        player.Shape.AsDynamicShape().Velocity = velocityBefore;
+
+        var effect = new SlownessEffect(0.5f, 1f);
+
+        // Apply directly, without being wrapped in a HazardEntity
+        effect.Apply(player, gameTimer);
+
+        var expectedVelocity = velocityBefore.X * 0.5f;
+        Assert.That(player.Shape.AsDynamicShape().Velocity.X, Is.EqualTo(expectedVelocity).Within(0.001f));
+    }
 }
