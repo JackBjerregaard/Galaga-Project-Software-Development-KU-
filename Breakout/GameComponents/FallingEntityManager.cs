@@ -1,0 +1,76 @@
+namespace Breakout.GameComponents;
+
+using Breakout.Entities;
+using Breakout.Events;
+using DIKUArcade;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
+using DIKUArcade.GUI;
+using System.Numerics;
+using Breakout.Handlers;
+
+public class FallingEntityManager
+{
+    private EntityContainer<FallingEntity> fallingEntities = new EntityContainer<FallingEntity>();
+
+    public FallingEntityManager() {
+        BreakoutBus.GetBus().Subscribe<PowerUpSpawnEvent>(OnPowerUpSpawn);
+        BreakoutBus.GetBus().Subscribe<HazardSpawnEvent>(OnHazardSpawn);
+
+        BreakoutBus.GetBus().Subscribe<PowerUpCollectedEvent>(OnPowerUpCollected);
+        BreakoutBus.GetBus().Subscribe<HazardCollectedEvent>(OnHazardCollected);
+    }
+
+    private void OnPowerUpSpawn(PowerUpSpawnEvent evt) {
+        var image = new Image($"Breakout.Assets.Images.{evt.Type}.png");
+        var entity = new FallingPowerUpEntity(
+            new Vector2(evt.X, evt.Y),
+            new Vector2(0.05f, 0.05f),
+            image,
+            evt.Type
+        );
+        fallingEntities.AddEntity(entity);
+    }
+
+    private void OnHazardSpawn(HazardSpawnEvent evt) {
+        var image = new Image($"Breakout.Assets.Images.{evt.Type}.png");
+        var entity = new FallingHazardEntity(
+            new Vector2(evt.X, evt.Y),
+            new Vector2(0.05f, 0.05f),
+            image,
+            evt.Type
+        );
+        fallingEntities.AddEntity(entity);
+    }
+
+    private void OnPowerUpCollected(PowerUpCollectedEvent evt) {
+        PowerUpHandler.HandlePowerUpCollected(evt);
+    }
+    private void OnHazardCollected(HazardCollectedEvent evt) {
+        HazardHandler.HandleHazardCollected(evt);
+    }
+
+    public void Update(Player player) {
+        fallingEntities.Iterate(entity => {
+            entity.Move();
+            if (entity.Shape.Position.Y + entity.Shape.Extent.Y < 0.0f) {
+                entity.DeleteEntity();
+                return;
+            }
+            if (entity.CollidesWith(player)) {
+                entity.OnCollect();
+                entity.DeleteEntity();
+            }
+        });
+    }
+
+    public void Render(WindowContext context)
+    {
+        fallingEntities.RenderEntities(context);
+    }
+
+    public void Reset()
+    {
+        fallingEntities.ClearContainer();
+    }
+}

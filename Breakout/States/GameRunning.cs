@@ -13,7 +13,7 @@ using DIKUArcade.GUI;
 using DIKUArcade.Input;
 using Breakout.Timers;
 using Breakout.GameComponents;
-
+using Breakout.Handlers;
 
 public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
@@ -29,9 +29,9 @@ public class GameRunning : IGameState {
     private Lives livesHandler;
     private LevelTimer? timer;
     private bool gameStarted = false;
-    private PowerUpManager powerUpManager;
+    private FallingEntityManager fallingEntityManager;
 
-    public GameRunning(StateMachine stateMachine){
+    public GameRunning(StateMachine stateMachine) {
         this.stateMachine = stateMachine;
 
         gameEventBus = BreakoutBus.GetBus();
@@ -65,7 +65,7 @@ public class GameRunning : IGameState {
         livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
 
-        powerUpManager = new PowerUpManager();
+        fallingEntityManager = new FallingEntityManager();
     }
 
     private void CreateBall() {
@@ -134,7 +134,7 @@ public class GameRunning : IGameState {
         balls.RenderEntities(context);
         timerText.Render(context);
         livesText.Render(context);
-        powerUpManager.Render(context);
+        fallingEntityManager.Render(context);
     }
 
     public void Update() {
@@ -159,7 +159,7 @@ public class GameRunning : IGameState {
         }
 
         CheckLives();
-        powerUpManager.Update(player);
+        fallingEntityManager.Update(player);
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {

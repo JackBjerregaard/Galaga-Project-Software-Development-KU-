@@ -1,10 +1,9 @@
 namespace Breakout.Blocks;
 
-using Breakout.PlayerRewards;
+using Breakout.Handlers;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using Breakout.Events;
-
 public class Block : Entity {
     public int Health {
         get; protected set;
@@ -19,12 +18,17 @@ public class Block : Entity {
     }
 
     public virtual void Hit() {
+        Random rng = new Random();
         if (Health > 0) {
             Health--;
             if (Health <= 0) {
                 BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(Value));
-            }
+                int chance = rng.Next(100);
+                if (chance < 30) {
+                    BreakoutBus.GetBus().RegisterEvent(new HazardSpawnEvent(Shape.Position, "LoseLife"));
+                }
                 DeleteEntity();
+            }
         }
     }
 }
