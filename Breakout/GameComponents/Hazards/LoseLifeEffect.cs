@@ -8,6 +8,9 @@ public class LoseLifeEffect : IHazardEffect {
     private int livesToLose;
 
     public LoseLifeEffect(int livesToLose = 1) {
+        if (livesToLose < 0) {
+            throw new ArgumentException("livesToLose cannot be negative");
+        }
         this.livesToLose = livesToLose;
     }
 
