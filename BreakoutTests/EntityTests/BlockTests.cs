@@ -8,6 +8,7 @@ using Breakout;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
+using Breakout.Events;
 
 public class BlockTests {
     private Block normalBlock;
@@ -57,7 +58,7 @@ public class BlockTests {
 
         Assert.That(normalBlock.Health, Is.EqualTo(1));
         normalBlock.Hit();
-        
+
 
         Assert.That(normalBlock.Health, Is.EqualTo(0));
     }
@@ -107,5 +108,43 @@ public class BlockTests {
     public void UnbreakableBlock_HealthStaysMax() {
         unbreakableBlock.Hit();
         Assert.That(unbreakableBlock.Health, Is.EqualTo(int.MaxValue));
+    }
+
+    [Test]
+    public void Block_SpawnsHazard_OnDestruction() {
+        // Arrange
+        var shape = new StationaryShape(new Vector2(0.0f, 0.0f), new Vector2(0.1f, 0.1f));
+        var block = new Block(shape, image, health: 1, value: 100);
+
+        HazardSpawnEvent? receivedEvent = null;
+        BreakoutBus.GetBus().Subscribe<HazardSpawnEvent>(evt => {
+            receivedEvent = evt;
+        });
+
+        // Act
+        for (int i = 0; i < 50 && receivedEvent == null; i++) {
+            block = new Block(shape, image, health: 1, value: 100); // reset block
+            block.Hit();
+        }
+        BreakoutBus.GetBus().ProcessEvents();
+
+        // Assert
+        Assert.That(receivedEvent, Is.Not.Null, "Expected a HazardSpawnEvent to be fired");
+    }
+    [Test]
+    public void PowerUpBlock_SpawnsPowerUp_OnDestruction() {
+        var shape = new StationaryShape(new Vector2(0.0f, 0.0f), new Vector2(0.1f, 0.1f));
+        var block = new PowerUpBlock(shape, image);
+
+        PowerUpSpawnEvent? receivedEvent = null;
+        BreakoutBus.GetBus().Subscribe<PowerUpSpawnEvent>(evt => {
+            receivedEvent = evt;
+        });
+
+        block.Hit(); // Registers event
+
+        BreakoutBus.GetBus().ProcessEvents(); // Delivers event
+
+        Assert.That(receivedEvent, Is.Not.Null, "Expected a PowerUpSpawnEvent to be fired");
     }
 }

@@ -9,8 +9,7 @@ using DIKUArcade.GUI;
 using System.Numerics;
 using Breakout.Handlers;
 
-public class FallingEntityManager
-{
+public class FallingEntityManager {
     private EntityContainer<FallingEntity> fallingEntities = new EntityContainer<FallingEntity>();
 
     public FallingEntityManager() {
@@ -71,13 +70,21 @@ public class FallingEntityManager
         });
     }
 
-    public void Render(WindowContext context)
-    {
+    public void Render(WindowContext context) {
         fallingEntities.RenderEntities(context);
     }
 
-    public void Reset()
-    {
+    public void Reset() {
         fallingEntities.ClearContainer();
+    }
+    public int CountActiveEntities() {
+        return fallingEntities.CountEntities();
+    }
+
+    public float GetFirstEntityY() {
+        foreach (Entity entity in fallingEntities) {
+            return entity.Shape.Position.Y;
+        }
+        return 0f;
     }
 }
