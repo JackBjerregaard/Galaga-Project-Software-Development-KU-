@@ -20,6 +20,6 @@ public class HazardHandler {
         var hazardEntity = hazardFactory.CreateHazard(evt.Type, dummyPosition);
 
         hazardEntity.Effect.Apply(Player, Timer);
-        
+
     }
 }

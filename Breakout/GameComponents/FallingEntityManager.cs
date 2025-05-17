@@ -22,25 +22,32 @@ public class FallingEntityManager
     }
 
     private void OnPowerUpSpawn(PowerUpSpawnEvent evt) {
-        var image = new Image($"Breakout.Assets.Images.{evt.Type}.png");
-        var entity = new FallingPowerUpEntity(
+        try {
+            var image = new Image($"Breakout.Assets.Images.{evt.Type}.png");
+            var entity = new FallingPowerUpEntity(
             new Vector2(evt.X, evt.Y),
             new Vector2(0.05f, 0.05f),
             image,
-            evt.Type
-        );
-        fallingEntities.AddEntity(entity);
+            evt.Type);
+            fallingEntities.AddEntity(entity);
+        } catch (Exception e) {
+            Console.WriteLine($"[ERROR] Could not load power-up image '{evt.Type}': {e.Message}");
+        }
+
     }
 
     private void OnHazardSpawn(HazardSpawnEvent evt) {
-        var image = new Image($"Breakout.Assets.Images.{evt.Type}.png");
-        var entity = new FallingHazardEntity(
-            new Vector2(evt.X, evt.Y),
-            new Vector2(0.05f, 0.05f),
-            image,
-            evt.Type
-        );
-        fallingEntities.AddEntity(entity);
+        try {
+            var image = new Image($"Breakout.Assets.Images.{evt.Type}.png");
+            var entity = new FallingHazardEntity(
+                new Vector2(evt.X, evt.Y),
+                new Vector2(0.05f, 0.05f),
+                image,
+                evt.Type);
+            fallingEntities.AddEntity(entity);
+        } catch (Exception e) {
+            Console.WriteLine($"[ERROR] Could not load hazard image '{evt.Type}': {e.Message}");
+        }
     }
 
     private void OnPowerUpCollected(PowerUpCollectedEvent evt) {
