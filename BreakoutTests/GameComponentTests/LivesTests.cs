@@ -1,0 +1,143 @@
+namespace BreakoutTests.GameComponentTests;
+
+using Breakout.GameComponents;
+using NUnit.Framework;
+
+[TestFixture]
+public class LivesTest {
+
+    [Test]
+    // Tests that the constructor sets correct number of lives when a positive value is provided
+    public void Constructor_WithPositveValue_SetsLivesCorrectly() {
+
+        var lives = new Lives(3);
+        Assert.That(lives.GetLives(), Is.EqualTo(3));
+    }
+
+    [Test]
+    // Tests that the constructor defaults to 1 life if a non-positive value is provided
+    public void Constructor_WithNonPositiveValue_DefaultToOne() {
+
+        var lives = new Lives(0);
+        Assert.That(lives.GetLives(), Is.EqualTo(1));
+    }
+
+    [Test]
+    // Tests that the constructor defaults to 1 life when a negative value is provided
+    public void Constructor_WithNegativeValue_DefaultToOne() {
+        var lives = new Lives(-5);
+        Assert.That(lives.GetLives(), Is.EqualTo(1));
+    }
+
+    [Test]
+    // Tests that if the ball is still active, no life is lost and the method returns true.
+    public void HandleLivesLost_WhenBallIsActive_DoesNotLoseLife() {
+
+        var lives = new Lives(3);
+        var result = lives.HandleLivesLost(true);
+        Assert.IsTrue(result);
+        Assert.That(lives.GetLives(), Is.EqualTo(3));
+    }
+
+    [Test]
+    // Tests that if the ball is inactive and player has more than 1 life one life is lost
+    public void HandleLivesLost_WhenBallIsInactive_MoreThanOneLifeLeft() {
+
+        var lives = new Lives(3);
+        var result = lives.HandleLivesLost(false);
+        Assert.IsTrue(result);
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+    }
+
+    [Test]
+    // Tests that if the ball is inactive and player has only 1 life, life is lost
+    public void HandleLivesLost_WhenBallIsInactive_OnlyOneLifeLeft() {
+
+        var lives = new Lives(1);
+        var result = lives.HandleLivesLost(false);
+        Assert.IsFalse(result);
+        Assert.That(lives.GetLives(), Is.EqualTo(0));
+    }
+
+    [Test]
+    // Tests that HandleLivesLost only reduces lives once when called multiple times without resetting
+    public void HandleLivesLost_CalledTwiceWithoutReset_OnlyLosesLifeOnce() {
+        var lives = new Lives(3);
+        var result1 = lives.HandleLivesLost(false);
+        var result2 = lives.HandleLivesLost(false);  // second call should not reduce lives again
+        Assert.IsTrue(result1);
+        Assert.IsTrue(result2);
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+    }
+
+    [Test]
+    // Tests that calling LoseLife multiple times without resetting only reduces lives once
+    public void LoseLife_OnlyLosesLifeOnceUntilReset() {
+        var lives = new Lives(3);
+        lives.LoseLife();
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+
+        // This call should be ignored because justLostLife is true
+        lives.LoseLife();
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+    }
+
+    [Test]
+    // Tests that after calling ResetLife, the player can lose a life again
+    public void ResetLife_AllowsLifeToBeLostAgain() {
+        var lives = new Lives(3);
+        lives.LoseLife();
+        lives.ResetLife();
+        lives.LoseLife();
+
+        Assert.That(lives.GetLives(), Is.EqualTo(1));
+    }
+
+    [Test]
+    // Tests that ResetLife does not increase lives, it only resets the ability to lose a life again
+    public void ResetLife_DoesNotIncreaseLives() {
+        var lives = new Lives(2);
+        lives.LoseLife();
+        lives.ResetLife();
+        Assert.That(lives.GetLives(), Is.EqualTo(1));
+    }
+
+    [Test]
+    // Tests that IsPlayerDead returns true when lives are 0 or less
+    public void IsPlayerDead_ReturnsTrueWhenLivesZero() {
+        var lives = new Lives(1);
+        lives.LoseLife();
+
+        Assert.IsTrue(lives.IsPlayerDead());
+    }
+
+    [Test]
+    // Tests that IsPlayerDead returns false when player still has lives remaining
+    public void IsPlayerDead_ReturnsFalseWhenLivesAboveZero() {
+        var lives = new Lives(2);
+
+        Assert.IsFalse(lives.IsPlayerDead());
+    }
+    
+    [Test]
+    // Tests a typical gameplay with losing lives, resetting, and handling ball active state
+    public void GameplaySimulation_LoseLife_ResetLife_HandleLivesLost() {
+        var lives = new Lives(3);
+
+        // Ball inactive, lose life
+        Assert.IsTrue(lives.HandleLivesLost(false));
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+
+        // Ball active, no life lost
+        Assert.IsTrue(lives.HandleLivesLost(true));
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+
+        // Reset to allow losing life again
+        lives.ResetLife();
+
+        // Ball inactive, lose life again
+        Assert.IsTrue(lives.HandleLivesLost(false));
+        Assert.That(lives.GetLives(), Is.EqualTo(1));
+    }
+}
+
