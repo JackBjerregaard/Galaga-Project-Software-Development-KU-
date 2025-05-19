@@ -32,13 +32,13 @@ public class GameRunning : IGameState {
     private LevelTimer? timer;
     private bool gameStarted = false;
     private FallingEntityManager fallingEntityManager;
+    private float timeSinceLastLifeLoss = 0f;
 
     public GameRunning(StateMachine stateMachine) {
         this.stateMachine = stateMachine;
 
         gameEventBus = BreakoutBus.GetBus();
 
-        // Subscribe to LoseLifeEvent
         gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLife);
 
         float playerWidth = 0.13f;
@@ -135,10 +135,13 @@ public class GameRunning : IGameState {
         if (livesHandler.IsPlayerDead()) {
             return;
         }
+        for (int i = 0; i < evt.LivesLost; i++) {
+            if (livesHandler.IsPlayerDead())
+                break;
+            livesHandler.LoseLife();
+        }
 
-        livesHandler.LoseLife();
         livesText.SetText($"Lives: {livesHandler.GetLives()}");
-        Console.WriteLine($"Player lost {evt.LivesLost} life, now has {livesHandler.GetLives()} left.");
 
         if (livesHandler.IsPlayerDead()) {
             LevelManager.ResetLevels();
@@ -172,9 +175,15 @@ public class GameRunning : IGameState {
         if (timer != null && timer.IsExpired()) {
             stateMachine.SwitchState(GameStateType.MainMenu);
         }
-
         if (timer != null) {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
+        }
+         float deltaTime = 0.016f;
+        timeSinceLastLifeLoss += deltaTime;
+
+        if (timeSinceLastLifeLoss > 0.2f) {
+            livesHandler.ResetLife();
+            timeSinceLastLifeLoss = 0f; // reset timer after clearing justLostLife
         }
 
         CheckLives();
