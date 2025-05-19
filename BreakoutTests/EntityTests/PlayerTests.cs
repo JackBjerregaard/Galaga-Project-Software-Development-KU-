@@ -4,6 +4,7 @@ using System.Numerics;
 using Breakout.Entities;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
+using DIKUArcade.Input;
 using NUnit.Framework;
 
 
@@ -128,5 +129,74 @@ public class TestsPlayer {
                                     "Player Y position is below the screen");
         Assert.That(positionY, Is.LessThanOrEqualTo(0.5f),
                                 "Player Y position is above the bottom half of screen");
+    }
+    [Test]
+    // Testing to verify that speedMultiplier increases movement speed
+    public void SpeedMultiplierAffectsVelocity() {
+        testPlayer.SetMoveRight(true);
+        testPlayer.SetSpeedMultiplier(2.0f);
+        var initialX = testPlayer.GetPosition().X;
+
+        testPlayer.Move();
+        var movedX = testPlayer.GetPosition().X;
+
+        Assert.That(movedX, Is.GreaterThan(initialX + 0.015f - 0.001f), "Speed multiplier not applied properly");
+    }
+    [Test]
+    // Testing that calling ResetSpeedMultiplier resets the multiplier to 1.0
+    public void ResetSpeedMultiplierWorks() {
+        testPlayer.SetSpeedMultiplier(3.0f);
+        testPlayer.ResetSpeedMultiplier();
+
+        Assert.That(testPlayer.GetSpeedMultiplier(), Is.EqualTo(1.0f), "Speed multiplier not reset properly");
+    }
+
+    [Test]
+    // Testing that moving left and right at the same time results in no movement
+    public void SimultaneousLeftAndRight() {
+        var startX = testPlayer.GetPosition().X;
+
+        testPlayer.SetMoveLeft(true);
+        testPlayer.SetMoveRight(true);
+        testPlayer.Move();
+
+        Assert.That(testPlayer.GetPosition().X, Is.EqualTo(startX), "Player should not move when both directions are active");
+    }
+
+    [Test]
+    // Testing that KeyHandler responds to Right key press and moves the player
+    public void KeyHandlerMovesPlayerRight() {
+        var startX = testPlayer.GetPosition().X;
+        testPlayer.KeyHandler(KeyboardAction.KeyPress, KeyboardKey.Right);
+        testPlayer.Move();
+
+        Assert.That(testPlayer.GetPosition().X, Is.GreaterThan(startX));
+    }
+
+    [Test]
+    // Testing that KeyHandler responds to Left key press and moves the player
+    public void KeyHandlerMovesPlayerLeft() {
+        var startX = testPlayer.GetPosition().X;
+        testPlayer.KeyHandler(KeyboardAction.KeyPress, KeyboardKey.Left);
+        testPlayer.Move();
+
+        Assert.That(testPlayer.GetPosition().X, Is.LessThan(startX));
+    }
+
+    [Test]
+    // Testing that releasing a movement key stops the player's movement
+    public void KeyReleaseStopsMovement() {
+        var initialX = testPlayer.GetPosition().X;
+        testPlayer.SetMoveRight(true);
+        testPlayer.Move();
+        var afterMoveX = testPlayer.GetPosition().X;
+
+        Assert.That(afterMoveX, Is.GreaterThan(initialX), "Player did not move after pressing right");
+
+        testPlayer.SetMoveRight(false);
+        testPlayer.Move();
+        var afterReleaseX = testPlayer.GetPosition().X;
+
+        Assert.That(afterMoveX, Is.EqualTo(afterReleaseX), "Player continued moving after key release");
     }
 }
