@@ -41,6 +41,10 @@ public class GameRunning : IGameState {
 
         gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLife);
 
+        gameEventBus.Subscribe<SlownessEvent>(OnSlownessEvent);
+
+        //gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
+
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
         float bottomY = 0.1f;
@@ -71,6 +75,12 @@ public class GameRunning : IGameState {
         livesText.SetColor(255, 255, 255);
 
         fallingEntityManager = new FallingEntityManager();
+        HazardHandler.Player = player;
+        if (timer != null) {
+            HazardHandler.Timer = timer;
+        } else {
+            Console.WriteLine("[GameRunning] Warning: Timer not initialized. Hazard effects may fail.");
+        }
     }
 
     private void CreateBall() {
@@ -93,8 +103,8 @@ public class GameRunning : IGameState {
         if (level.Metadata.ContainsKey("Time")) {
             levelTime = int.Parse(level.Metadata["Time"]);
             timer = new LevelTimer(levelTime);
-        }
-        else {
+            HazardHandler.Timer = timer;
+        } else {
             timer = null;
         }
     }
@@ -146,6 +156,13 @@ public class GameRunning : IGameState {
         if (livesHandler.IsPlayerDead()) {
             LevelManager.ResetLevels();
             stateMachine.SwitchState(GameStateType.MainMenu);
+        }
+    }
+
+    private void OnSlownessEvent(SlownessEvent evt) {
+        if (evt.Player.Shape is DynamicShape shape) {
+            evt.Player.ResetSpeedMultiplier();
+            Console.WriteLine($"[SlownessEvent] Speed multiplier reset to normal");
         }
     }
 
