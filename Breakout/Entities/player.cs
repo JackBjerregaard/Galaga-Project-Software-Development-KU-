@@ -54,6 +54,9 @@ public class Player : Entity {
         SetSpeedMultiplier(1.0f);
     }
 
+    public float GetSpeedMultiplier() {
+        return speedMultiplier;
+    }
     public Vector2 GetPosition() {
         return Shape.Position;
     }
