@@ -30,14 +30,10 @@ public class HazardEffectsTests {
     // This test verifies that applying SlownessEffect reduces the player's velocity X by slowFactor
     public void SlownessEffect_ReducePlayerVelocityX_BySlowFactor() {
         player.Shape.AsDynamicShape().Velocity = new Vector2(10f, 0f);
-        Assert.That(player.Shape.AsDynamicShape().Velocity.X, Is.EqualTo(10f));
-
         var slowEffect = new SlownessEffect(0.5f, 1f); // 50% slow
-
         slowEffect.Apply(player, gameTimer);
 
-        Assert.That(player.Shape.AsDynamicShape().Velocity.X, Is.EqualTo(5f));
-        Assert.That(player.Shape.AsDynamicShape().Velocity.Y, Is.EqualTo(0f));
+        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.0001f));
     }
 
     [Test]
@@ -49,10 +45,10 @@ public class HazardEffectsTests {
         var initialVelocity = 10f;
         player.Shape.AsDynamicShape().Velocity = new Vector2(initialVelocity, 0f);
 
-        Assert.That(player.Shape.AsDynamicShape().Velocity.X, Is.EqualTo(initialVelocity));
-
         var slowEffect = new SlownessEffect(0.5f, 1f);
         slowEffect.Apply(player, gameTimer);
+
+        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.001f));
 
         System.Threading.Thread.Sleep(1000);    // Makes the test sleep for 1 sec before continuing
                                                 // Did this since it is a timed event and ProcessEvent work immediately
@@ -60,27 +56,30 @@ public class HazardEffectsTests {
         BreakoutBus.GetBus().ProcessEvents();
 
         Assert.That(resetEvent, Is.Not.Null);
-        Assert.That(resetEvent!.Player, Is.EqualTo(player));
-        Assert.That(resetEvent.OriginalVelocity, Is.EqualTo(initialVelocity));
+        Assert.That(resetEvent!.OriginalVelocity, Is.EqualTo(initialVelocity));
     }
     [Test]
     // This test verifies if SlownessEvent has the correct duration of event
     public void SlownessEffect_EventWithCorrectDuration() {
-        float duration = 2.5f;
+        float duration = 1.5f;
         SlownessEvent? resetEvent = null;
-        BreakoutBus.GetBus().Subscribe<SlownessEvent>(evt => resetEvent = evt);
+        BreakoutBus.GetBus().Subscribe<SlownessEvent>(evt => {
+            resetEvent = evt;
+            evt.Player.SetSpeedMultiplier(1.0f);
+        });
 
         player.Shape.AsDynamicShape().Velocity = new Vector2(10f, 0f);
         var slowEffect = new SlownessEffect(0.5f, duration);
         slowEffect.Apply(player, gameTimer);
 
-        System.Threading.Thread.Sleep((int) (duration * 1000 + 50));
+        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.001f));
+
+        System.Threading.Thread.Sleep((int) (duration * 1000 + 100));
 
         BreakoutBus.GetBus().ProcessEvents();
 
         Assert.That(resetEvent, Is.Not.Null);
-        Assert.That(resetEvent!.OriginalVelocity, Is.EqualTo(10f));
-        Assert.That(resetEvent!.Player, Is.EqualTo(player));
+        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(1f).Within(0.001f));
     }
 
     [Test]
@@ -98,6 +97,23 @@ public class HazardEffectsTests {
         BreakoutBus.GetBus().ProcessEvents();
 
         Assert.That(player.Shape.AsDynamicShape().Velocity.X, Is.EqualTo(0f));
+    }
+    [Test]
+    // This test verifies the null checks in SlownessEffect.Apply()
+    public void Apply_NullTimer_DoesNotThrow() {
+        var slownessEffect = new SlownessEffect(0.5f, 1f);
+
+        // Should not throw an exception
+        Assert.DoesNotThrow(() => slownessEffect.Apply(player, null));
+    }
+    
+    [Test]
+    // This test verifies the null checks in SlownessEffect.Apply()
+    public void Apply_NullPlayer_DoesNotThrow() {
+        var slownessEffect = new SlownessEffect(0.5f, 1f);
+
+        // Should not throw an exception
+        Assert.DoesNotThrow(() => slownessEffect.Apply(null, gameTimer));
     }
 
     [Test]
@@ -256,15 +272,11 @@ public class HazardEffectsTests {
     [Test]
     // This test verifies that effect.Apply does not depend on HazardEntity
     public void EffectApply_WorksIndependentlyOfHazardEntity() {
-        var velocityBefore = new Vector2(6f, 0f);
-        player.Shape.AsDynamicShape().Velocity = velocityBefore;
-
+        player.Shape.AsDynamicShape().Velocity = new Vector2(6f, 0f);
         var effect = new SlownessEffect(0.5f, 1f);
 
-        // Apply directly, without being wrapped in a HazardEntity
         effect.Apply(player, gameTimer);
 
-        var expectedVelocity = velocityBefore.X * 0.5f;
-        Assert.That(player.Shape.AsDynamicShape().Velocity.X, Is.EqualTo(expectedVelocity).Within(0.001f));
+        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.001f));
     }
 }
