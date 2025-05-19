@@ -39,11 +39,11 @@ public class GameRunning : IGameState {
 
         gameEventBus = BreakoutBus.GetBus();
 
-        gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLife);
+        gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLifeEvent);
 
         gameEventBus.Subscribe<SlownessEvent>(OnSlownessEvent);
 
-        //gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
+        gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -116,9 +116,20 @@ public class GameRunning : IGameState {
     public void PauseTimer() {
         timer?.Pause();
     }
+    public void ReduceTime(int seconds) {
+        if (timer != null) {
+            timer.ReduceTime(seconds);
+            Console.WriteLine($"[GameRunning] Time reduced by {seconds} seconds. New time: {timer.GetRemainingSeconds()}s");
+        }
+    }
+    private void OnReduceTimeEvent(ReduceTimeEvent evt) {
+        timer?.ReduceTime(evt.SecondsToReduce);
+        Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
+    }
 
     private void CheckLives() {
-        if (!gameStarted) return;
+        if (!gameStarted)
+            return;
 
         bool anyActiveBall = false;
         balls.Iterate(ball => {
@@ -141,7 +152,7 @@ public class GameRunning : IGameState {
             }
         }
     }
-    private void OnLoseLife(LoseLifeEvent evt) {
+    private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
             return;
         }
@@ -198,7 +209,7 @@ public class GameRunning : IGameState {
          float deltaTime = 0.016f;
         timeSinceLastLifeLoss += deltaTime;
 
-        if (timeSinceLastLifeLoss > 0.2f) {
+        if (timeSinceLastLifeLoss > 0.1f) {
             livesHandler.ResetLife();
             timeSinceLastLifeLoss = 0f; // reset timer after clearing justLostLife
         }
