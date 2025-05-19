@@ -23,9 +23,13 @@ public class Block : Entity {
             Health--;
             if (Health <= 0) {
                 BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(Value));
+
                 int chance = rng.Next(100);
                 if (chance < 30) {
-                    BreakoutBus.GetBus().RegisterEvent(new HazardSpawnEvent(Shape.Position, "LoseLife"));
+                    string[] hazardTypes = { "LoseLife", "Slowness", "ReduceTime", };
+                    string chosenHazard = hazardTypes[rng.Next(hazardTypes.Length)];
+
+                    BreakoutBus.GetBus().RegisterEvent(new HazardSpawnEvent(Shape.Position, chosenHazard));
                 }
                 DeleteEntity();
             }
