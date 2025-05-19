@@ -7,6 +7,7 @@ using Breakout.Events;
 
 public class FallingHazardEntity : FallingEntity {
     public string Type { get; }
+    private bool collected = false;
 
     public FallingHazardEntity(Vector2 position, Vector2 extent, IBaseImage image, string type)
         : base(new DynamicShape(position, extent), image) {
@@ -14,6 +15,10 @@ public class FallingHazardEntity : FallingEntity {
     }
 
     public override void OnCollect() {
+         if (Collected) return;
+
+        MarkCollected();
+
         BreakoutBus.GetBus().RegisterEvent(new HazardCollectedEvent(Type));
     }
 }

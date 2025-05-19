@@ -32,14 +32,18 @@ public class GameRunning : IGameState {
     private LevelTimer? timer;
     private bool gameStarted = false;
     private FallingEntityManager fallingEntityManager;
+    private float timeSinceLastLifeLoss = 0f;
 
     public GameRunning(StateMachine stateMachine) {
         this.stateMachine = stateMachine;
 
         gameEventBus = BreakoutBus.GetBus();
 
-        // Subscribe to LoseLifeEvent
-        gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLife);
+        gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLifeEvent);
+
+        gameEventBus.Subscribe<SlownessEvent>(OnSlownessEvent);
+
+        gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -71,6 +75,12 @@ public class GameRunning : IGameState {
         livesText.SetColor(255, 255, 255);
 
         fallingEntityManager = new FallingEntityManager();
+        HazardHandler.Player = player;
+        if (timer != null) {
+            HazardHandler.Timer = timer;
+        } else {
+            Console.WriteLine("[GameRunning] Warning: Timer not initialized. Hazard effects may fail.");
+        }
     }
 
     private void CreateBall() {
@@ -93,8 +103,8 @@ public class GameRunning : IGameState {
         if (level.Metadata.ContainsKey("Time")) {
             levelTime = int.Parse(level.Metadata["Time"]);
             timer = new LevelTimer(levelTime);
-        }
-        else {
+            HazardHandler.Timer = timer;
+        } else {
             timer = null;
         }
     }
@@ -106,9 +116,20 @@ public class GameRunning : IGameState {
     public void PauseTimer() {
         timer?.Pause();
     }
+    public void ReduceTime(int seconds) {
+        if (timer != null) {
+            timer.ReduceTime(seconds);
+            Console.WriteLine($"[GameRunning] Time reduced by {seconds} seconds. New time: {timer.GetRemainingSeconds()}s");
+        }
+    }
+    private void OnReduceTimeEvent(ReduceTimeEvent evt) {
+        timer?.ReduceTime(evt.SecondsToReduce);
+        Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
+    }
 
     private void CheckLives() {
-        if (!gameStarted) return;
+        if (!gameStarted)
+            return;
 
         bool anyActiveBall = false;
         balls.Iterate(ball => {
@@ -131,18 +152,28 @@ public class GameRunning : IGameState {
             }
         }
     }
-    private void OnLoseLife(LoseLifeEvent evt) {
+    private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
             return;
         }
+        for (int i = 0; i < evt.LivesLost; i++) {
+            if (livesHandler.IsPlayerDead())
+                break;
+            livesHandler.LoseLife();
+        }
 
-        livesHandler.LoseLife();
         livesText.SetText($"Lives: {livesHandler.GetLives()}");
-        Console.WriteLine($"Player lost {evt.LivesLost} life, now has {livesHandler.GetLives()} left.");
 
         if (livesHandler.IsPlayerDead()) {
             LevelManager.ResetLevels();
             stateMachine.SwitchState(GameStateType.MainMenu);
+        }
+    }
+
+    private void OnSlownessEvent(SlownessEvent evt) {
+        if (evt.Player.Shape is DynamicShape shape) {
+            evt.Player.ResetSpeedMultiplier();
+            Console.WriteLine($"[SlownessEvent] Speed multiplier reset to normal");
         }
     }
 
@@ -172,9 +203,15 @@ public class GameRunning : IGameState {
         if (timer != null && timer.IsExpired()) {
             stateMachine.SwitchState(GameStateType.MainMenu);
         }
-
         if (timer != null) {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
+        }
+         float deltaTime = 0.016f;
+        timeSinceLastLifeLoss += deltaTime;
+
+        if (timeSinceLastLifeLoss > 0.1f) {
+            livesHandler.ResetLife();
+            timeSinceLastLifeLoss = 0f; // reset timer after clearing justLostLife
         }
 
         CheckLives();
