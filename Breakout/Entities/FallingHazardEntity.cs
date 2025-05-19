@@ -15,8 +15,9 @@ public class FallingHazardEntity : FallingEntity {
     }
 
     public override void OnCollect() {
-         if (collected) return;
-        collected = true;
+         if (Collected) return;
+
+        MarkCollected();
 
         BreakoutBus.GetBus().RegisterEvent(new HazardCollectedEvent(Type));
     }
