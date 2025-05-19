@@ -33,7 +33,7 @@ public class LevelTimer {
     }
 
     public int GetRemainingSeconds() {
-    if (timeLimitSeconds <= 0) return -1;
+    if (timeLimitSeconds <= 0) return 0;
     if (isPaused) return GetRemainingSecondsAt(pauseStart);
 
     long now = StaticTimer.GetElapsedMilliseconds();
