@@ -15,12 +15,12 @@ public class HazardFactory : IHazardFactory{
         switch (effectType) {
             case "Slowness":
                 effect = new SlownessEffect(0.5f, 5); // Half speed
-                imagePath = "Breakout.Assets.Images.HalfSpeedPowerUp.png";
+                imagePath = "Breakout.Assets.Images.Slowness.png";
                 break;
             case "ReduceTime":
                 effect = new ReduceTimeEffect(10); // Duration of 10 sec
                 // Don't know what to use as a image for this
-                imagePath = "Breakout.Assets.Images.Hourglass.png";
+                imagePath = "Breakout.Assets.Images.ReduceTime.png";
                 break;
             case "LoseLife":
                 effect = new LoseLifeEffect(1); // Losing 1 life
