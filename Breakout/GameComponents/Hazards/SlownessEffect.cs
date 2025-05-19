@@ -17,7 +17,7 @@ public class SlownessEffect : IHazardEffect {
         this.duration = duration;
     }
 
-    public void Apply(Player player, GameTimer timer) {
+    public void Apply(Player? player, GameTimer? timer) {
         
         if (player == null) {
             Console.WriteLine("ERROR: SlownessEffect.Apply called with null player");
@@ -28,11 +28,12 @@ public class SlownessEffect : IHazardEffect {
         Console.WriteLine("ERROR: SlownessEffect.Apply called with null timer");
         return;
         }
+        var originalVelocity = player.Shape.AsDynamicShape().Velocity;
 
         player.SetSpeedMultiplier(slowFactor);
         Console.WriteLine($"Slowness applied: speed multiplier set to {slowFactor}");
 
-        var resetEvent = new SlownessEvent(player, 1.0f);
+        var resetEvent = new SlownessEvent(player, originalVelocity.X);
         var time = TimePeriod.NewSeconds(duration);
         BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, time);
         
