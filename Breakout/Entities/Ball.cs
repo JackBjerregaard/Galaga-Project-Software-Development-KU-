@@ -12,6 +12,22 @@ using DIKUArcade.Physics;
 
 public class Ball : Entity {
     private const float BALL_SPEED = 0.015f;
+    private float currentSpeed = BALL_SPEED;
+    public float Speed {
+        get {
+            return currentSpeed;
+        }
+        set {
+            Console.WriteLine($"[Ball] Speed changing from {currentSpeed} to {value}");
+            currentSpeed = value;
+            if (isActive && velocity != Vector2.Zero) {
+                Vector2 oldVelocity = velocity;
+                velocity = Vector2.Normalize(velocity) * currentSpeed;
+                Console.WriteLine($"[Ball] Velocity magnitude changed from {oldVelocity.Length()} to {velocity.Length()}");
+            }
+        }
+    }
+    
     private bool isActive;
     private Vector2 velocity;
     private Vector2 startPosition;

@@ -45,7 +45,8 @@ public class Lives {
         }
     }
     public void LoseLife() {
-        if (justLostLife) return;
+        if (justLostLife)
+            return;
 
         lives -= 1;
         if (lives < 0) {
@@ -53,6 +54,10 @@ public class Lives {
         }
         justLostLife = true;
     }
+    public void GainLife() {
+    lives ++;
+    }
+
     public int GetLives() {
         return lives;
     }

@@ -16,6 +16,7 @@ using Breakout.GameComponents;
 using Breakout.Handlers;
 using Breakout.GameComponents.Hazards;
 using Breakout.Events;
+using Breakout.Utilities;
 
 public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
@@ -81,14 +82,18 @@ public class GameRunning : IGameState {
         } else {
             Console.WriteLine("[GameRunning] Warning: Timer not initialized. Hazard effects may fail.");
         }
+
+        PowerUpHandler.Player = player;
+        PowerUpHandler.balls = balls;
+        PowerUpHandler.Timer = timer;
+        PowerUpHandler.LivesHandler = livesHandler;
+
+        gameEventBus.Subscribe<PowerUpCollectedEvent>(PowerUpHandler.HandlePowerUpCollected);
+        gameEventBus.Subscribe<PowerUpDeactivateEvent>(PowerUpHandler.ProcessPowerUpDeactivate);
     }
 
     private void CreateBall() {
-        float ballSize = 0.03f;
-        Vector2 ballposition = new Vector2(0.5f - ballSize / 2, 0.15f);
-        var ballshape = new DynamicShape(ballposition, new Vector2(ballSize, ballSize));
-        var ball = new Ball(ballshape, new Image("Breakout.Assets.Images.ball2.png"));
-        balls.AddEntity(ball);
+        balls.AddEntity(BallFactory.CreateBall());
     }
 
     private void LoadLevel(string? levelPath) {
@@ -191,6 +196,7 @@ public class GameRunning : IGameState {
         player.Move();
         pointsDisplay.Update();
 
+        PowerUpHandler.Update(0.016f);
         balls.Iterate(ball => {
             ball.FollowPaddle(player);
             ball.Move();
@@ -206,7 +212,7 @@ public class GameRunning : IGameState {
         if (timer != null) {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
         }
-         float deltaTime = 0.016f;
+        float deltaTime = 0.016f;
         timeSinceLastLifeLoss += deltaTime;
 
         if (timeSinceLastLifeLoss > 0.1f) {
@@ -237,6 +243,39 @@ public class GameRunning : IGameState {
         }
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.B) {
             CreateBall();
+        }
+        if (action == KeyboardAction.KeyPress) {
+            switch (key) {
+                case KeyboardKey.Num1:
+                    // Test ExtraLife power-up
+                    Console.WriteLine("[DEBUG] Testing ExtraLife power-up");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("LifePickUp"));
+                    break;
+
+                case KeyboardKey.Num2:
+                    // Test PlayerSpeed power-up
+                    Console.WriteLine("[DEBUG] Testing PlayerSpeed power-up");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("SpeedPickup"));
+                    break;
+
+                case KeyboardKey.Num3:
+                    // Test DoubleSpeed power-up
+                    Console.WriteLine("[DEBUG] Testing DoubleSpeed power-up");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("HalfSpeedPowerUp"));
+                    break;
+
+                case KeyboardKey.Num4:
+                    // Test SplitBall power-up
+                    Console.WriteLine("[DEBUG] Testing SplitBall power-up");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("SplitPowerUp"));
+                    break;
+
+                case KeyboardKey.Num5:
+                    // Test InfiniteBalls power-up
+                    Console.WriteLine("[DEBUG] Testing InfiniteBalls power-up");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("ExtraBallPowerUp"));
+                    break;
+            }
         }
     }
 }

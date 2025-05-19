@@ -10,7 +10,16 @@ using DIKUArcade.Input;
 public class Player : Entity {
 
     private const float MOVEMENT_SPEED = 0.015f;
+    private float speedScalar = 1.0f;
 
+    public float SpeedScalar {
+        get {
+            return speedScalar;
+        }
+        set {
+            speedScalar = value;
+        }
+    }
     private float moveLeft = 0.0f;
     private float moveRight = 0.0f;
     private float speedMultiplier = 1.0f;
@@ -39,20 +48,22 @@ public class Player : Entity {
         UpdateVelocity();
     }
 
+    public void SetSpeedMultiplier(float multiplier) {
+        speedMultiplier = multiplier;
+        UpdateVelocity();
+    }
     public void UpdateVelocity() {
         if (Shape is DynamicShape dynamicShape) {
             float baseVelocity = moveLeft + moveRight;
-            dynamicShape.Velocity = new Vector2(baseVelocity * speedMultiplier, dynamicShape.Velocity.Y);
-        }
+            float effectiveMultiplier = speedMultiplier * speedScalar;
+            dynamicShape.Velocity = new Vector2(baseVelocity * effectiveMultiplier, dynamicShape.Velocity.Y);
+        }//TODO: uses both methods currently, needs consolidation 
     }
-    public void SetSpeedMultiplier(float multiplier) {
-        speedMultiplier = multiplier;
-        UpdateVelocity(); 
-    }
-
     public void ResetSpeedMultiplier() {
         SetSpeedMultiplier(1.0f);
+/*             dynamicShape.Velocity.X = (moveLeft + moveRight) * speedScalar; */
     }
+    
 
     public float GetSpeedMultiplier() {
         return speedMultiplier;

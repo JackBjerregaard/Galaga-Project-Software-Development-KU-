@@ -16,12 +16,15 @@ public abstract class InstantPowerUpEffect : IPowerUp {
     }
 }
 
-public abstract class TimePowerUps : IPowerUp {
-    protected float duration;
+public abstract class TimedPowerUps : IPowerUp {
+    public float duration {
+        get;
+        protected set;
+    }
     public bool IsInstant => false;
-    public float Duration => Duration;
+    public float Duration => duration;
 
-    public TimePowerUps(float duration) {
+    protected TimedPowerUps(float duration) {
         this.duration = duration;
     }
     public abstract void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null);
