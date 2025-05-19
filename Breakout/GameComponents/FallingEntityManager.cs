@@ -63,9 +63,10 @@ public class FallingEntityManager {
                 entity.DeleteEntity();
                 return;
             }
-            if (entity.CollidesWith(player)) {
+            if (!entity.Collected && entity.CollidesWith(player)) {
                 entity.OnCollect();
-                entity.DeleteEntity();
+                entity.MarkCollected(); // Prevent duplicate OnCollect
+                entity.DeleteEntity();  
             }
         });
     }
