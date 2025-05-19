@@ -13,6 +13,7 @@ public class Player : Entity {
 
     private float moveLeft = 0.0f;
     private float moveRight = 0.0f;
+    private float speedMultiplier = 1.0f;
 
     public Player(DynamicShape shape, IBaseImage image) : base(shape, image) {
         //base entity
@@ -40,8 +41,17 @@ public class Player : Entity {
 
     public void UpdateVelocity() {
         if (Shape is DynamicShape dynamicShape) {
-            dynamicShape.Velocity.X = moveLeft + moveRight;
+            float baseVelocity = moveLeft + moveRight;
+            dynamicShape.Velocity = new Vector2(baseVelocity * speedMultiplier, dynamicShape.Velocity.Y);
         }
+    }
+    public void SetSpeedMultiplier(float multiplier) {
+        speedMultiplier = multiplier;
+        UpdateVelocity(); 
+    }
+
+    public void ResetSpeedMultiplier() {
+        SetSpeedMultiplier(1.0f);
     }
 
     public Vector2 GetPosition() {
