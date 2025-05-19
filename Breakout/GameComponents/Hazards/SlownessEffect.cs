@@ -5,7 +5,8 @@ using DIKUArcade.Timers;
 using DIKUArcade.Entities;
 using Breakout.Events;
 using Breakout;
-
+using DIKUArcade.Graphics;
+using System.Numerics;
 
 public class SlownessEffect : IHazardEffect {
     private float slowFactor;
@@ -17,13 +18,23 @@ public class SlownessEffect : IHazardEffect {
     }
 
     public void Apply(Player player, GameTimer timer) {
-        if(player.Shape is DynamicShape shape) {
-            float originalVelocity = shape.Velocity.X;
-            shape.Velocity.X *= slowFactor;
-
-            var resetEvent = new SlownessEvent(player, originalVelocity);
-            var time = TimePeriod.NewSeconds(duration);
-            BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, time);
+        
+        if (player == null) {
+            Console.WriteLine("ERROR: SlownessEffect.Apply called with null player");
+            return;
         }
+
+        if (timer == null) {
+        Console.WriteLine("ERROR: SlownessEffect.Apply called with null timer");
+        return;
+        }
+
+        player.SetSpeedMultiplier(slowFactor);
+        Console.WriteLine($"Slowness applied: speed multiplier set to {slowFactor}");
+
+        var resetEvent = new SlownessEvent(player, 1.0f);
+        var time = TimePeriod.NewSeconds(duration);
+        BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, time);
+        
     }
 }
