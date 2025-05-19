@@ -2,7 +2,7 @@ namespace Breakout.Timers;
 
 using DIKUArcade.Timers;
 
-public class LevelTimer {
+public class LevelTimer : GameTimer{
     private long startTime;
     private long pauseStart;
     private long totalPaused;
