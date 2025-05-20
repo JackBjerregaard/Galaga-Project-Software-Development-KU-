@@ -1,13 +1,7 @@
 namespace BreakoutTests.StateTests;
 
-using System.Numerics;
 using Breakout;
-using Breakout.Blocks;
-using Breakout.Entities;
 using Breakout.States;
-using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
 using DIKUArcade.Input;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
@@ -113,5 +107,5 @@ public class StateMachineTesting {
         // Press Escape again so getting back to GameRunning
         ((GamePaused)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
         Assert.That(stateMachine.ActiveState, Is.SameAs(gameRunningState));
-}
+    }
 }
