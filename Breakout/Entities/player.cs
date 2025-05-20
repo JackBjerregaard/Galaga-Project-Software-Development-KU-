@@ -18,6 +18,7 @@ public class Player : Entity {
         }
         set {
             speedScalar = value;
+            UpdateVelocity(); 
         }
     }
     private float moveLeft = 0.0f;

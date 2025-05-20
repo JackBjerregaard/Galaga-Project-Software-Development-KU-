@@ -66,26 +66,29 @@ private static IPowerUp CreatePowerUp(string type) {
         case "LifePickUp":
             return new ExtraLife(); //works fine, just ui not being updated properly until ball exits screen 
         case "SpeedPickup":
-            return new PlayerSpeedEffect(10.0f, 2.5f); //works 
+            return new PlayerSpeedEffect(10.0f, 5.5f); //implement gametimer 
         case "HalfSpeedPowerUp":
-            return new DoubleSpeedEffect(8.0f, 2.0f); //works incon  
+            return new DoubleSpeedEffect(8.0f, 2.0f);//no work need to implement gametimer  
         case "SplitPowerUp":
-            return new SplitBallEffect(); //ball has no velocity 
+            return new SplitBallEffect();//works  
         case "ExtraBallPowerUp":
-            return new InfiniteBallsEffect(7.0f); //does not work correctly
-             
+            return new InfiniteBallsEffect(7.0f);//works  need to implement gametimer  
         default:
             return new ExtraLife();
     }
 }
     public static void Update(float deltaTime) {
-            if (Player == null || balls == null)
-                return;
+    if (Player == null || balls == null)
+        return;
 
-            foreach (var effect in activeEffects.Values) {
-                if (effect is InfiniteBallsEffect infiniteBallsEffect) {
-                    infiniteBallsEffect.Update(deltaTime, Player, balls); 
-                    }
-                }
+    foreach (var effect in activeEffects.Values) {
+        if (effect is InfiniteBallsEffect infiniteBallsEffect) {
+            infiniteBallsEffect.Update(deltaTime, Player, balls);
+        }
+
+        if (effect is PlayerSpeedEffect playerSpeedEffect) {
+            playerSpeedEffect.Update(deltaTime, Player, balls);
+        }
     }
+}
 }

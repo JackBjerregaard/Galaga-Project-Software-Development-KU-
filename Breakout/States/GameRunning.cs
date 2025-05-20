@@ -196,7 +196,7 @@ public class GameRunning : IGameState {
         player.Move();
         pointsDisplay.Update();
 
-        PowerUpHandler.Update(0.016f);
+        PowerUpHandler.Update(016f);
         balls.Iterate(ball => {
             ball.FollowPaddle(player);
             ball.Move();
