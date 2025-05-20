@@ -29,6 +29,7 @@ using DIKUArcade.Graphics;
 using Breakout.Events;
 
 public class PowerUpBlock : Block {
+    public override BlockType Type => BlockType.PowerUp;
 
     public PowerUpBlock(Shape shape, IBaseImage image) : base(shape, image, health: 1, value: 200) {
     }
@@ -37,24 +38,24 @@ public class PowerUpBlock : Block {
         if (Health > 0) {
             Health--;
             if (Health <= 0) {
-                string[] powerUpTypes = { 
-                    "LifePickUp", 
-                    "SpeedPickup", 
-                    "HalfSpeedPowerUp", 
-                    "SplitPowerUp", 
-                    "ExtraBallPowerUp" 
+                string[] powerUpTypes = {
+                    "LifePickUp",
+                    "SpeedPickup",
+                    "HalfSpeedPowerUp",
+                    "SplitPowerUp",
+                    "ExtraBallPowerUp"
                 };
-                
+
                 Random random = new Random();
                 string chosenType = powerUpTypes[random.Next(powerUpTypes.Length)];
-                
+
                 BreakoutBus.GetBus().RegisterEvent(
                     new PowerUpSpawnEvent(Shape.Position, chosenType)
                 );
-                
+
                 BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(Value));
                 DeleteEntity();
-                
+
                 Console.WriteLine($"[PowerUpBlock] Spawned {chosenType} power-up");
             }
         }

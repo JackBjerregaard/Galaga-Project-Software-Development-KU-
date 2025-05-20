@@ -4,6 +4,15 @@ using Breakout.Handlers;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using Breakout.Events;
+
+
+public enum BlockType {
+    Normal,
+    Hardened,
+    Unbreakable,
+    PowerUp
+}
+
 public class Block : Entity {
     public int Health {
         get; protected set;
@@ -11,6 +20,7 @@ public class Block : Entity {
     public int Value {
         get;
     }
+    public virtual BlockType Type => BlockType.Normal;
 
     public Block(Shape shape, IBaseImage image, int health, int value) : base(shape, image) {
         Health = health;

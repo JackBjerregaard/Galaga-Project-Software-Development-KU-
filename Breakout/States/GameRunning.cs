@@ -24,6 +24,7 @@ public class GameRunning : IGameState {
     private Player player;
     private StateMachine stateMachine;
     private PointsManager pointsManager;
+    public PointsManager points => pointsManager;
     private PointsDisplay pointsDisplay;
     private EntityContainer<Ball> balls;
     private int levelTime;
@@ -146,7 +147,7 @@ public class GameRunning : IGameState {
         if (!anyActiveBall && !livesHandler.IsPlayerDead()) {
             if (!livesHandler.HandleLivesLost(false)) {
                 LevelManager.ResetLevels();
-                stateMachine.SwitchState(GameStateType.MainMenu);
+                stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
             } else {
                 livesHandler.ResetLife();
                 livesText.SetText($"Lives: {livesHandler.GetLives()}");
@@ -171,7 +172,7 @@ public class GameRunning : IGameState {
 
         if (livesHandler.IsPlayerDead()) {
             LevelManager.ResetLevels();
-            stateMachine.SwitchState(GameStateType.MainMenu);
+            stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
         }
     }
 
@@ -207,7 +208,7 @@ public class GameRunning : IGameState {
         gameEventBus.ProcessEvents();
 
         if (timer != null && timer.IsExpired()) {
-            stateMachine.SwitchState(GameStateType.MainMenu);
+            stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
         }
         if (timer != null) {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
@@ -222,6 +223,11 @@ public class GameRunning : IGameState {
 
         CheckLives();
         fallingEntityManager.Update(player);
+
+        if (BlockUtils.CountDestroyableBlocks(blocks) == 0) {
+            LoadLevel(LevelManager.LoadNextLevel());
+        }
+
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
@@ -240,6 +246,9 @@ public class GameRunning : IGameState {
                     gameStarted = true;
                 }
             });
+        }
+        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Plus) {
+            stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
         }
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.B) {
             CreateBall();

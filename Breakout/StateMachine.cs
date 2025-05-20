@@ -5,7 +5,8 @@ using Breakout.States;
 public enum GameStateType {
     MainMenu,
     GameRunning,
-    GamePaused
+    GamePaused,
+    GameOver
 }
 
 public class StateMachine {
@@ -35,6 +36,16 @@ public class StateMachine {
                 break;
             case GameStateType.GamePaused:
                 ActiveState = new GamePaused(this);
+                break;
+        }
+    }
+    public void SwitchState(GameStateType stateType, int points) {
+        switch (stateType) {
+            case GameStateType.GameOver:
+                ActiveState = new GameOver(this, points);
+                break;
+            default:
+                SwitchState(stateType);
                 break;
         }
     }

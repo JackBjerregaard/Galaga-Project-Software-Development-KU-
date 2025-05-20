@@ -31,7 +31,6 @@ public class GamePaused : IGameState {
     }
 
     public void Update() {
-
     }
 
     public void Render(WindowContext context) {

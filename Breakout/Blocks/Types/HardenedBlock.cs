@@ -6,11 +6,10 @@ using DIKUArcade.Graphics;
 using Breakout.Events;
 
 public class HardenedBlock : Block {
-
     private IBaseImage originalImage;
     private IBaseImage damagedImage;
 
-
+    public override BlockType Type => BlockType.Hardened;
 
     public HardenedBlock(Shape shape, IBaseImage image, IBaseImage damagedImage) : base(shape, image, health: 2, value: 200) {
         originalImage = image;

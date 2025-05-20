@@ -8,6 +8,7 @@ using LevelLoader;
 public static class BlocksPlacer {
     public static EntityContainer<Block> Place(Level level) {
         var placedBlocks = new EntityContainer<Block>();
+        int blocksToBeDestroyed = 0;
         IBlockFactory blockFactory = new BlockFactory();
 
         char[][] map = level.Map;
@@ -25,6 +26,7 @@ public static class BlocksPlacer {
                 char symbol = map[row][col];
                 if (!legend.ContainsKey(symbol))
                     continue;
+
 
                 Vector2 position = new Vector2(col * blockWidth, 1.0f - (row + 1) * blockHeight);
                 Vector2 extent = new Vector2(blockWidth, blockHeight);

@@ -18,16 +18,4 @@ public sealed class BreakoutBus {
     public static void ResetBus() {
         instance = new GameEventBus();
     }
-
-    public static string ReadEmbeddedResource(string resourceName) {
-        var assembly = Assembly.GetCallingAssembly();
-        using (var stream = assembly.GetManifestResourceStream(resourceName)) {
-            if (stream == null) {
-                throw new FileNotFoundException($"Resource '{resourceName}' not found.");
-            }
-            using (var reader = new StreamReader(stream)) {
-                return reader.ReadToEnd();
-            }
-        }
-    }
 }
