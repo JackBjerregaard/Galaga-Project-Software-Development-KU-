@@ -39,10 +39,12 @@ public class StateMachine {
                 break;
         }
     }
-    public void SwitchState(GameStateType stateType, int points) {
+    public void SwitchState(GameStateType stateType, object data) {
         switch (stateType) {
             case GameStateType.GameOver:
-                ActiveState = new GameOver(this, points);
+                if (data is GameOverData gameOverData) {
+                    ActiveState = new GameOver(this, gameOverData.Points, gameOverData.Won);
+                }
                 break;
             default:
                 SwitchState(stateType);
