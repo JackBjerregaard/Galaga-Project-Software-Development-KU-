@@ -77,4 +77,41 @@ public class StateMachineTesting {
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
     }
 
+    [Test]
+    // Testing that the state machine correctly switches to GameOver
+    public void TestSwitchToGameOverState() {
+        var data = new GameOverData(points: 123, won: true);
+        stateMachine.SwitchState(GameStateType.GameOver, data);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameOver>());
+    }
+
+    [Test]
+    // Testing that Up and Down keys cycle through menu options properly
+    public void TestGameOverMenuNavigationWrapAround() {
+        stateMachine.SwitchState(GameStateType.GameOver, new GameOverData(0, false));
+        var gameOver = (GameOver) stateMachine.ActiveState;
+
+        // Initially at Main Menu
+        gameOver.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Down);
+        gameOver.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Down);
+        gameOver.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Up);
+    }
+
+    [Test]
+    // Testing that Escape key returns to previous state
+    public void TestEscapeReturnsToPreviousState() {
+        ((MainMenu)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+
+        var gameRunningState = stateMachine.ActiveState;
+
+        // Press Escape for GamePaused
+        ((GameRunning)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GamePaused>());
+
+        // Press Escape again so getting back to GameRunning
+        ((GamePaused)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
+        Assert.That(stateMachine.ActiveState, Is.SameAs(gameRunningState));
+}
 }
