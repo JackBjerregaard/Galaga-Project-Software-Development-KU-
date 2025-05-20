@@ -1,3 +1,5 @@
+namespace Breakout.States;
+
 public class GameOverData {
     public int Points { get; }
     public bool Won { get; }
