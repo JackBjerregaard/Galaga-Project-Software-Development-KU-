@@ -1,10 +1,12 @@
 namespace Breakout.GameComponents.PowerUps;
 
+using System;
 using Breakout.Entities;
 using Breakout.Timers;
 using Breakout.Utilities;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
+using System.Numerics;
 
 public class InfiniteBallsEffect : TimedPowerUps {
     private float cooldown = 0.5f;
@@ -29,13 +31,18 @@ public class InfiniteBallsEffect : TimedPowerUps {
         timer += deltaTime;
         
         if (timer >= cooldown) {
-            var ball = BallFactory.CreateBall();
+            var newBall = BallFactory.CreateBall();
             
-            balls.AddEntity(ball);
+            if (newBall.Shape is DynamicShape newShape) {
+                float ballWidth = newShape.Extent.X;
+                float ballX = player.GetPosition().X+ player.Shape.Extent.X/ 2 - ballWidth / 2;
+                float ballY = player.GetPosition().Y + 0.03f; 
+                
+                newShape.Position = new Vector2(ballX, ballY);
+            }
             
-            ball.Activate();
-            ball.Launch();
-            
+            balls.AddEntity(newBall);
+            newBall.Launch();
             timer = 0.0f;
             
         }
