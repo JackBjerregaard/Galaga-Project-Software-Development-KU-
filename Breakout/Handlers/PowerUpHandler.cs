@@ -66,7 +66,7 @@ private static IPowerUp CreatePowerUp(string type) {
         case "LifePickUp":
             return new ExtraLife(); //works fine, just ui not being updated properly until ball exits screen 
         case "SpeedPickup":
-            return new PlayerSpeedEffect(10.0f, 5.5f); //implement gametimer 
+            return new PlayerSpeedEffect(5.0f, 5.5f); //implement gametimer 
         case "HalfSpeedPowerUp":
             return new DoubleSpeedEffect(8.0f, 2.0f);//no work need to implement gametimer  
         case "SplitPowerUp":
