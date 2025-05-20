@@ -100,7 +100,8 @@ public class GameRunning : IGameState {
     private void LoadLevel(string? levelPath) {
         if (levelPath == null) {
             LevelManager.ResetLevels();
-            stateMachine.ActiveState = new MainMenu(stateMachine);
+            var data = new GameOverData(pointsManager.TotalPoints, true);   // Player won
+            stateMachine.SwitchState(GameStateType.GameOver, data);
             return;
         }
         var level = LevelParser.LoadLevel(levelPath);
@@ -147,7 +148,8 @@ public class GameRunning : IGameState {
         if (!anyActiveBall && !livesHandler.IsPlayerDead()) {
             if (!livesHandler.HandleLivesLost(false)) {
                 LevelManager.ResetLevels();
-                stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
+                var data = new GameOverData(pointsManager.TotalPoints, false);
+                stateMachine.SwitchState(GameStateType.GameOver, data);
             } else {
                 livesHandler.ResetLife();
                 livesText.SetText($"Lives: {livesHandler.GetLives()}");
@@ -172,7 +174,8 @@ public class GameRunning : IGameState {
 
         if (livesHandler.IsPlayerDead()) {
             LevelManager.ResetLevels();
-            stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
+            var data = new GameOverData(pointsManager.TotalPoints, false); // false = lost
+            stateMachine.SwitchState(GameStateType.GameOver, data);
         }
     }
 
@@ -208,7 +211,9 @@ public class GameRunning : IGameState {
         gameEventBus.ProcessEvents();
 
         if (timer != null && timer.IsExpired()) {
-            stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
+            var data = new GameOverData(pointsManager.TotalPoints, false); // false = lost
+            stateMachine.SwitchState(GameStateType.GameOver, data);
+
         }
         if (timer != null) {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
@@ -225,9 +230,15 @@ public class GameRunning : IGameState {
         fallingEntityManager.Update(player);
 
         if (BlockUtils.CountDestroyableBlocks(blocks) == 0) {
-            LoadLevel(LevelManager.LoadNextLevel());
+            var nextLevel = LevelManager.LoadNextLevel();
+            if (nextLevel == null) {
+                // No more levels so player won
+                var data = new GameOverData(pointsManager.TotalPoints, true);
+                stateMachine.SwitchState(GameStateType.GameOver, data);
+            } else {
+                LoadLevel(nextLevel);
+            }
         }
-
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
