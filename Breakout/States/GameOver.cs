@@ -22,11 +22,16 @@ public class GameOver : IGameState {
     private Shape backGroundShape;
     private int active = 0;
 
-    public GameOver(StateMachine stateMachine, int points) {
+    public GameOver(StateMachine stateMachine, int points, bool won) {
         this.stateMachine = stateMachine;
 
-        gameOver = new Text("Game Over", new Vector2(0.3f, 0.9f), 0.7f);
-        endPoints = new Text($"Your total points was: {points}", new Vector2(0.3f, 0.8f), 0.7f);
+         if (won) {
+            gameOver = new Text("You Won!", new Vector2(0.3f, 0.9f), 0.7f);
+        } else {
+            gameOver = new Text("Game Lost", new Vector2(0.3f, 0.9f), 0.7f);
+        }
+
+        endPoints = new Text($"Your total points was: {points}", new Vector2(0.1f, 0.6f), 0.7f);
         mainMenu = new Text("Main menu", new Vector2(0.3f, 0.4f), 0.7f);
         quit = new Text("Quit", new Vector2(0.4f, 0.3f), 0.7f);
         backGroundImage = new Image("Breakout.Assets.Images.SpaceBackground.png");
