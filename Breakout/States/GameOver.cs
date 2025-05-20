@@ -75,10 +75,6 @@ public class GameOver : IGameState {
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
-        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
-            stateMachine.ActiveState = stateMachine.PreviousState;
-        }
-
         const int MAX_INDEX = 2;
 
         if (action == KeyboardAction.KeyPress) {
