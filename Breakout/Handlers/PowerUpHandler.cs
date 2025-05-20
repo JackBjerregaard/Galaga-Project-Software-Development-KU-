@@ -64,15 +64,16 @@ public static class PowerUpHandler {
 private static IPowerUp CreatePowerUp(string type) {
     switch (type) {
         case "LifePickUp":
-            return new ExtraLife();
+            return new ExtraLife(); //works fine, just ui not being updated properly until ball exits screen 
         case "SpeedPickup":
-            return new PlayerSpeedEffect(10.0f, 1.5f); // 10 seconds, 1.5x speed
+            return new PlayerSpeedEffect(10.0f, 2.5f); //works 
         case "HalfSpeedPowerUp":
-            return new DoubleSpeedEffect(8.0f, 2.0f); // 8 seconds, 2x ball speed
+            return new DoubleSpeedEffect(8.0f, 2.0f); //works incon  
         case "SplitPowerUp":
-            return new SplitBallEffect();
+            return new SplitBallEffect(); //ball has no velocity 
         case "ExtraBallPowerUp":
-            return new InfiniteBallsEffect(7.0f); // 7 seconds of infinite balls
+            return new InfiniteBallsEffect(7.0f); //does not work correctly
+             
         default:
             return new ExtraLife();
     }
