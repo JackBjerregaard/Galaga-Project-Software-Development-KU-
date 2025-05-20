@@ -36,8 +36,7 @@ public class GamePaused : IGameState {
 
     public void Render(WindowContext context) {
         backGroundImage.Render(context, backGroundShape);
-        TextUtils.CenterTextX(continueGame);
-        TextUtils.CenterTextX(mainMenu);
+
         RenderMenuButton(continueGame, 0, context);
         RenderMenuButton(mainMenu, 1, context);
     }
@@ -48,7 +47,9 @@ public class GamePaused : IGameState {
         } else {
             button.SetColor(255, 255, 255); // White
         }
-        button.Render(context);
+        /* TextUtils.CenterTextX(button); */
+        /* button.Render(context); */
+        TextUtils.RenderCenteredX(button, context);
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {

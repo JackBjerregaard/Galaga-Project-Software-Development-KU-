@@ -37,8 +37,6 @@ public class MainMenu : IGameState {
     public void Render(WindowContext context) {
         backGroundImage.Render(context, backGroundShape);
 
-        TextUtils.CenterTextX(newGame);
-        TextUtils.CenterTextX(quit);
 
         RenderMenuButton(newGame, 0, context);
         RenderMenuButton(quit, 1, context);
@@ -50,6 +48,7 @@ public class MainMenu : IGameState {
         } else {
             button.SetColor(255, 255, 255);
         }
+        TextUtils.RenderCenteredX(button, context);
         button.Render(context);
     }
 
