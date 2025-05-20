@@ -8,7 +8,7 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-
+using Breakout.Utilities;
 public class MainMenu : IGameState {
     private Text newGame;
     private Text quit;
@@ -26,7 +26,7 @@ public class MainMenu : IGameState {
             new Vector2(1.0f, 1f)
         );
         newGame = new Text("New Game", new Vector2(0.3f, 0.5f), 0.7f);
-        quit = new Text("Quit", new Vector2(0.4f, 0.3f), 0.7f);
+        quit = new Text("Quit", new Vector2(0.4f, 0.4f), 0.7f);
 
     }
 
@@ -37,15 +37,18 @@ public class MainMenu : IGameState {
     public void Render(WindowContext context) {
         backGroundImage.Render(context, backGroundShape);
 
+        TextUtils.CenterTextX(newGame);
+        TextUtils.CenterTextX(quit);
+
         RenderMenuButton(newGame, 0, context);
         RenderMenuButton(quit, 1, context);
 
     }
     private void RenderMenuButton(Text button, int index, WindowContext context) {
         if (index == active) {
-            button.SetColor(255, 0, 0); 
+            button.SetColor(255, 0, 0);
         } else {
-            button.SetColor(255, 255, 255); 
+            button.SetColor(255, 255, 255);
         }
         button.Render(context);
     }
@@ -56,7 +59,7 @@ public class MainMenu : IGameState {
         if (action == KeyboardAction.KeyPress) {
             switch (key) {
                 case KeyboardKey.Up:
-                    active = (active - 1 + MAX_INDEX) % MAX_INDEX; 
+                    active = (active - 1 + MAX_INDEX) % MAX_INDEX;
                     break;
 
                 case KeyboardKey.Down:

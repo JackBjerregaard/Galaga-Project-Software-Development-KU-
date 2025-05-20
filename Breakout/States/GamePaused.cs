@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Breakout;
+using Breakout.Utilities;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
@@ -21,7 +22,7 @@ public class GamePaused : IGameState {
 
     public GamePaused(StateMachine stateMachine) {
         this.stateMachine = stateMachine;
-        continueGame = new Text("Continue", new Vector2(0.3f, 0.8f), 0.7f);
+        continueGame = new Text("Continue", new Vector2(0.3f, 0.6f), 0.7f);
         mainMenu = new Text("Main menu", new Vector2(0.3f, 0.5f), 0.7f);
         backGroundImage = new Image("Breakout.Assets.Images.SpaceBackground.png");
         backGroundShape = new StationaryShape(
@@ -35,6 +36,8 @@ public class GamePaused : IGameState {
 
     public void Render(WindowContext context) {
         backGroundImage.Render(context, backGroundShape);
+        TextUtils.CenterTextX(continueGame);
+        TextUtils.CenterTextX(mainMenu);
         RenderMenuButton(continueGame, 0, context);
         RenderMenuButton(mainMenu, 1, context);
     }

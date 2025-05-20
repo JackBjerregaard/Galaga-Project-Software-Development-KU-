@@ -10,6 +10,7 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
+using Breakout.Utilities;
 
 public class GameOver : IGameState {
     private Text gameOver;
@@ -17,7 +18,6 @@ public class GameOver : IGameState {
     private Text mainMenu;
     private Text quit;
     private StateMachine stateMachine;
-    private Text continueGame;
     private Image backGroundImage;
     private Shape backGroundShape;
     private int active = 0;
@@ -26,14 +26,17 @@ public class GameOver : IGameState {
         this.stateMachine = stateMachine;
 
          if (won) {
-            gameOver = new Text("You Won!", new Vector2(0.3f, 0.9f), 0.7f);
+            gameOver = new Text("You Won!", new Vector2(0.1f, 0.7f), 0.7f);
         } else {
-            gameOver = new Text("Game Lost", new Vector2(0.3f, 0.9f), 0.7f);
+            gameOver = new Text("Game Lost", new Vector2(0.1f, 0.7f), 0.7f);
         }
 
-        endPoints = new Text($"Your total points was: {points}", new Vector2(0.1f, 0.6f), 0.7f);
-        mainMenu = new Text("Main menu", new Vector2(0.3f, 0.4f), 0.7f);
-        quit = new Text("Quit", new Vector2(0.4f, 0.3f), 0.7f);
+        endPoints = new Text($"Your total points was: {points}", new Vector2(0.1f, 0.6f), 0.5f);
+
+        mainMenu = new Text("Main menu", new Vector2(0.4f, 0.4f), 0.7f);
+
+        quit = new Text("Quit", new Vector2(0.5f, 0.3f), 0.7f);
+
         backGroundImage = new Image("Breakout.Assets.Images.SpaceBackground.png");
         backGroundShape = new StationaryShape(
             new Vector2(0.0f, 0.0f),
@@ -46,11 +49,21 @@ public class GameOver : IGameState {
 
     public void Render(WindowContext context) {
         backGroundImage.Render(context, backGroundShape);
-        endPoints.Render(context);
+
+        TextUtils.CenterTextX(gameOver);
+        TextUtils.CenterTextX(endPoints);
+        TextUtils.CenterTextX(mainMenu);
+        TextUtils.CenterTextX(quit);
+
         gameOver.Render(context);
+        endPoints.Render(context);
+
         RenderMenuButton(mainMenu, 0, context);
         RenderMenuButton(quit, 1, context);
     }
+
+
+
 
     private void RenderMenuButton(Text button, int index, WindowContext context) {
         if (index == active) {
