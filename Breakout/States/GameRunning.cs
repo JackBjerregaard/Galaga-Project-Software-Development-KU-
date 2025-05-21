@@ -286,6 +286,8 @@ public class GameRunning : IGameState {
         });
 
         gameEventBus.ProcessEvents();
+
+
         if (timer != null && timer.IsExpired()) {
             var data = new GameOverData(pointsManager.TotalPoints, false); // false = lost
             stateMachine.SwitchState(GameStateType.GameOver, data);
