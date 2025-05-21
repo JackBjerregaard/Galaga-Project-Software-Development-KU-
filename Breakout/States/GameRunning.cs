@@ -66,6 +66,7 @@ public class GameRunning : IGameState {
         gameEventBus.Subscribe<AddLivesEvent>(OnAddLivesEvent);
         gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
         gameEventBus.Subscribe<SpeedResetEvent>(OnSpeedResetEvent);
+        gameEventBus.Subscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -89,6 +90,7 @@ public class GameRunning : IGameState {
         timerText = new Text($"Time: {0}", new Vector2(0.05F, 0.95F), 0.40f);
         timerText.SetColor(255, 255, 255);
         livesHandler = new Lives(3);
+        livesHandler.SetPlayer(player);
         livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
 
@@ -218,13 +220,19 @@ public class GameRunning : IGameState {
         }
     }
     private void OnSpeedResetEvent(SpeedResetEvent evt) {
-    if (evt.Player != null) {
-        evt.Player.ResetSpeedMultiplier();
-        Console.WriteLine("[SpeedResetEvent] Player speed reset to normal");
+        if (evt.Player != null) {
+            evt.Player.ResetSpeedMultiplier();
+            Console.WriteLine("[SpeedResetEvent] Player speed reset to normal");
+        }
     }
-}
     private void UpdateLivesUI() {
         livesText.SetText($"Lives: {livesHandler.GetLives()}");
+    }
+    private void OnPlayerInvincibilityEndEvent(PlayerInvincibilityEndEvent evt) {
+        if (evt.Player != null) {
+            evt.Player.SetInvincible(false);
+            Console.WriteLine("[GameRunning] Player invincibility ended");
+        }
     }
 
     //-----------------------------------------------------
@@ -353,8 +361,8 @@ public class GameRunning : IGameState {
                     gameEventBus.RegisterEvent(new PowerUpCollectedEvent("DoubleSpeed"));
                     break;
                 case KeyboardKey.Num4:
-                    Console.WriteLine("[DEBUG] Testing SplitBall power-up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("SplitPowerUp"));
+                    Console.WriteLine("[DEBUG] Testing invincibilty");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Invincibility"));
                     break;
                 case KeyboardKey.Num5:
                     Console.WriteLine("[DEBUG] Testing InfiniteBalls power-up");
