@@ -301,7 +301,7 @@ public class GameRunning : IGameState {
         }
         CheckLives();
         fallingEntityManager.Update(player);
-        if (BlockUtils.CountDestroyableBlocks(blocks) == 0) {
+        if (BlockCounter.CountDestroyableBlocks(blocks) == 0) {
             var nextLevel = LevelManager.LoadNextLevel();
             if (nextLevel == null) {
                 var data = new GameOverData(pointsManager.TotalPoints, true);
