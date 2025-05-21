@@ -12,7 +12,7 @@ public class Player : Entity {
     private const float MOVEMENT_SPEED = 0.015f;
     private float speedScalar = 1.0f;
 
-    public float SpeedScalar {
+    /* public float SpeedScalar {
         get {
             return speedScalar;
         }
@@ -20,10 +20,12 @@ public class Player : Entity {
             speedScalar = value;
             UpdateVelocity(); 
         }
-    }
+    } */
     private float moveLeft = 0.0f;
     private float moveRight = 0.0f;
     private float speedMultiplier = 1.0f;
+
+    private bool isInvincible = false; 
 
     public Player(DynamicShape shape, IBaseImage image) : base(shape, image) {
         //base entity
@@ -72,6 +74,15 @@ public class Player : Entity {
     public Vector2 GetPosition() {
         return Shape.Position;
     }
+    public void SetInvincible(bool invincible) {
+        isInvincible = invincible;
+        Console.WriteLine($"[Player] Invincibility set to: {invincible}");
+    }
+    
+    public bool IsInvincible() {
+        return isInvincible;
+    }
+
 
     public void KeyHandler(KeyboardAction action, KeyboardKey key) {
         if (action == KeyboardAction.KeyPress) {

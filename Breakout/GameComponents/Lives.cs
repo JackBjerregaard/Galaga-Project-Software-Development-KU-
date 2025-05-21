@@ -1,9 +1,12 @@
 namespace Breakout.GameComponents;
 
+using Breakout.Entities;
+
 public class Lives {
 
     private int lives;
     private bool justLostLife;
+    private Player? player; 
 
     public Lives(int value) {
         this.lives = InitialLives(value);
@@ -18,7 +21,11 @@ public class Lives {
         }
     }
 
-    public bool HandleLivesLost(bool isBallActive) {
+    public void SetPlayer(Player player) {
+        this.player = player;
+    }
+
+public bool HandleLivesLost(bool isBallActive) {
         if (!isBallActive && !justLostLife) {
             if (lives > 1) {
                 LoseLife();
@@ -44,7 +51,12 @@ public class Lives {
             return false;
         }
     }
-    public void LoseLife() {
+public void LoseLife() {
+        if (player != null && player.IsInvincible()) {
+            Console.WriteLine("[Lives] LoseLife - Player is invincible, skipping life loss");
+            return;
+        }
+
         if (justLostLife)
             return;
 
