@@ -67,6 +67,7 @@ public class GameRunning : IGameState {
         gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
         gameEventBus.Subscribe<SpeedResetEvent>(OnSpeedResetEvent);
         gameEventBus.Subscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
+        gameEventBus.Subscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -234,6 +235,13 @@ public class GameRunning : IGameState {
             Console.WriteLine("[GameRunning] Player invincibility ended");
         }
     }
+    private void OnResetPlayerWidthEvent(ResetPlayerWidthEvent evt) {
+        if (evt.Player != null && evt.Player.Shape is DynamicShape shape) {
+            shape.Extent = new Vector2(evt.OriginalWidth, shape.Extent.Y);
+            shape.Position = evt.OriginalPosition;
+            Console.WriteLine("[GameRunning] Player width reset to normal");
+        }
+    }
 
     //-----------------------------------------------------
     // Life Management
@@ -365,8 +373,8 @@ public class GameRunning : IGameState {
                     gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Invincibility"));
                     break;
                 case KeyboardKey.Num5:
-                    Console.WriteLine("[DEBUG] Testing InfiniteBalls power-up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("ExtraBallPowerUp"));
+                    Console.WriteLine("[DEBUG] testing wide player ");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Wider"));
                     break;
             }
         }

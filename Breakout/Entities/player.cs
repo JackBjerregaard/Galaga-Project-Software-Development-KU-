@@ -12,7 +12,7 @@ public class Player : Entity {
     private const float MOVEMENT_SPEED = 0.015f;
     private float speedScalar = 1.0f;
 
-    public float SpeedScalar {
+    /* public float SpeedScalar {
         get {
             return speedScalar;
         }
@@ -20,7 +20,7 @@ public class Player : Entity {
             speedScalar = value;
             UpdateVelocity(); 
         }
-    }
+    } */
     private float moveLeft = 0.0f;
     private float moveRight = 0.0f;
     private float speedMultiplier = 1.0f;

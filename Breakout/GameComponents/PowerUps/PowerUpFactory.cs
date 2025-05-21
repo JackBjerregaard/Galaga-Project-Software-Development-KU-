@@ -28,10 +28,10 @@ public class PowerUpFactory : IPowerUpFactory {
                 effect = new PlayerInvincibilityEffect(10.0f); 
                 imagePath = "Breakout.Assets.Images.Invincible.png";
                 break;
-         /*    case "SplitBall":
-                effect = new SplitBallEffect();
-                imagePath = "Breakout.Assets.Images.SplitBall.png";
-                break; */
+            case "Wider":
+                effect = new WidePlayerEffect(10.0f, 1.5f);
+                imagePath = "Breakout.Assets.Images.WidePowerUp.png";
+                break;
             default:
                 throw new ArgumentException($"Unknown power-up type: {effectType}");
         }
