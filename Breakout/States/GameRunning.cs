@@ -26,7 +26,7 @@ public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
     private StateMachine stateMachine;
     private bool gameStarted = false;
-    
+
     //-----------------------------------------------------
     // Game Entities
     //-----------------------------------------------------
@@ -34,14 +34,14 @@ public class GameRunning : IGameState {
     private Player player;
     private EntityContainer<Ball> balls;
     private FallingEntityManager fallingEntityManager;
-    
+
     //-----------------------------------------------------
     // Points and Score Management
     //-----------------------------------------------------
     private PointsManager pointsManager;
     public PointsManager points => pointsManager;
     private PointsDisplay pointsDisplay;
-    
+
     //-----------------------------------------------------
     // Timer and Lives Management
     //-----------------------------------------------------
@@ -65,6 +65,7 @@ public class GameRunning : IGameState {
 
         gameEventBus.Subscribe<AddLivesEvent>(OnAddLivesEvent);
         gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
+        gameEventBus.Subscribe<SpeedResetEvent>(OnSpeedResetEvent);
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -92,7 +93,7 @@ public class GameRunning : IGameState {
         livesText.SetColor(255, 255, 255);
 
         fallingEntityManager = new FallingEntityManager();
-        
+
         HazardHandler.Player = player;
         if (timer != null) {
             HazardHandler.Timer = timer;
@@ -105,9 +106,10 @@ public class GameRunning : IGameState {
         PowerUpHandler.Timer = timer;
 
 
-        gameEventBus.Subscribe<PowerUpCollectedEvent>(PowerUpHandler.HandlePowerUpCollected); 
- /*        gameEventBus.Subscribe<PowerUpDeactivateEvent>(PowerUpHandler.ProcessPowerUpDeactivate);
- */    }
+        gameEventBus.Subscribe<PowerUpCollectedEvent>(PowerUpHandler.HandlePowerUpCollected);
+        /*        gameEventBus.Subscribe<PowerUpDeactivateEvent>(PowerUpHandler.ProcessPowerUpDeactivate);
+        */
+    }
 
     //-----------------------------------------------------
     // Ball Management
@@ -148,14 +150,14 @@ public class GameRunning : IGameState {
     public void PauseTimer() {
         timer?.Pause();
     }
-    
+
     public void ReduceTime(int seconds) {
         if (timer != null) {
             timer.ReduceTime(seconds);
             Console.WriteLine($"[GameRunning] Time reduced by {seconds} seconds. New time: {timer.GetRemainingSeconds()}s");
         }
     }
-    
+
     //-----------------------------------------------------
     // Event Handlers
     //-----------------------------------------------------
@@ -164,13 +166,13 @@ public class GameRunning : IGameState {
         Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
     }
     private void OnAddTimeEvent(AddTimeEvent evt) {
-    if (timer != null) {
-        timer.AddTime(evt.SecondsToAdd);
-        Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
-    } else {
-        Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
+        if (timer != null) {
+            timer.AddTime(evt.SecondsToAdd);
+            Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
+        } else {
+            Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
+        }
     }
-}
 
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
@@ -193,31 +195,37 @@ public class GameRunning : IGameState {
     }
 
     private void OnAddLivesEvent(AddLivesEvent evt) {
-    if (livesHandler.IsPlayerDead()) {
-        return;
+        if (livesHandler.IsPlayerDead()) {
+            return;
+        }
+
+        int currentLives = livesHandler.GetLives();
+        int maxLives = evt.MaxLives;
+
+        int livesToActuallyAdd = Math.Min(evt.LivesAdded, maxLives - currentLives);
+
+        for (int i = 0; i < livesToActuallyAdd; i++) {
+            livesHandler.GainLife();
+        }
+        UpdateLivesUI();
+        Console.WriteLine($"[AddLivesEvent] Added {livesToActuallyAdd} lives. Current lives: {livesHandler.GetLives()}");
     }
-    
-    int currentLives = livesHandler.GetLives();
-    int maxLives = evt.MaxLives;
-    
-    int livesToActuallyAdd = Math.Min(evt.LivesAdded, maxLives - currentLives);
-    
-    for (int i = 0; i < livesToActuallyAdd; i++) {
-        livesHandler.GainLife();
-    }
-    UpdateLivesUI(); 
-    Console.WriteLine($"[AddLivesEvent] Added {livesToActuallyAdd} lives. Current lives: {livesHandler.GetLives()}");
-}
-        
+
     private void OnSlownessEvent(SlownessEvent evt) {
         if (evt.Player.Shape is DynamicShape shape) {
             evt.Player.ResetSpeedMultiplier();
             Console.WriteLine($"[SlownessEvent] Speed multiplier reset to normal");
         }
     }
-    private void UpdateLivesUI() {
-    livesText.SetText($"Lives: {livesHandler.GetLives()}");
+    private void OnSpeedResetEvent(SpeedResetEvent evt) {
+    if (evt.Player != null) {
+        evt.Player.ResetSpeedMultiplier();
+        Console.WriteLine("[SpeedResetEvent] Player speed reset to normal");
+    }
 }
+    private void UpdateLivesUI() {
+        livesText.SetText($"Lives: {livesHandler.GetLives()}");
+    }
 
     //-----------------------------------------------------
     // Life Management
@@ -268,8 +276,9 @@ public class GameRunning : IGameState {
     public void Update() {
         player.Move();
         pointsDisplay.Update();
- /*        PowerUpHandler.Update(016f);
- */        balls.Iterate(ball => {
+        /*        PowerUpHandler.Update(016f);
+        */
+        balls.Iterate(ball => {
             ball.FollowPaddle(player);
             ball.Move();
             ball.PlayerCollision(player);
@@ -288,7 +297,7 @@ public class GameRunning : IGameState {
         timeSinceLastLifeLoss += deltaTime;
         if (timeSinceLastLifeLoss > 0.1f) {
             livesHandler.ResetLife();
-            timeSinceLastLifeLoss = 0f; 
+            timeSinceLastLifeLoss = 0f;
         }
         CheckLives();
         fallingEntityManager.Update(player);
@@ -341,7 +350,7 @@ public class GameRunning : IGameState {
                     break;
                 case KeyboardKey.Num3:
                     Console.WriteLine("[DEBUG] Testing DoubleSpeed power-up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("HalfSpeedPowerUp"));
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("DoubleSpeed"));
                     break;
                 case KeyboardKey.Num4:
                     Console.WriteLine("[DEBUG] Testing SplitBall power-up");

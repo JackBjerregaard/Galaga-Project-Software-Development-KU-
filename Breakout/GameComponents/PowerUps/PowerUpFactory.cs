@@ -20,18 +20,18 @@ public class PowerUpFactory : IPowerUpFactory {
                 effect = new MoreTimeEffect(); 
                 imagePath = "Breakout.Assets.Images.IncreaseTime.png";
                 break;
-         /*    case "DoubleSpeed":
-                effect = new DoubleSpeedEffect(2.0f, 10.0f); // 2x ball speed for 10 seconds
-                imagePath = "Breakout.Assets.Images.DoubleSpeed.png";
+            case "DoubleSpeed":
+                effect = new DoubleSpeedEffect(2.0f, 10.0f); 
+                imagePath = "Breakout.Assets.Images.SpeedPowerUp.png";
                 break;
-            case "InfiniteBalls":
+            /* case "InfiniteBalls":
                 effect = new InfiniteBallsEffect(15.0f); // 15 seconds
                 imagePath = "Breakout.Assets.Images.InfiniteBalls.png";
                 break;
             case "SplitBall":
                 effect = new SplitBallEffect();
                 imagePath = "Breakout.Assets.Images.SplitBall.png";
-                break; */
+                break;*/
             default:
                 throw new ArgumentException($"Unknown power-up type: {effectType}");
         }
