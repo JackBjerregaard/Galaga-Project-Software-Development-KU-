@@ -8,4 +8,3 @@ using Breakout.GameComponents;
 public interface IPowerUp {
     void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null);
     }
-    // This is an instant effect, so these properties reflect that

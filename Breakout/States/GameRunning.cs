@@ -64,6 +64,7 @@ public class GameRunning : IGameState {
         gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
 
         gameEventBus.Subscribe<AddLivesEvent>(OnAddLivesEvent);
+        gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -162,6 +163,14 @@ public class GameRunning : IGameState {
         timer?.ReduceTime(evt.SecondsToReduce);
         Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
     }
+    private void OnAddTimeEvent(AddTimeEvent evt) {
+    if (timer != null) {
+        timer.AddTime(evt.SecondsToAdd);
+        Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
+    } else {
+        Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
+    }
+}
 
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
@@ -173,11 +182,12 @@ public class GameRunning : IGameState {
             livesHandler.LoseLife();
         }
 
+
         livesText.SetText($"Lives: {livesHandler.GetLives()}");
 
         if (livesHandler.IsPlayerDead()) {
             LevelManager.ResetLevels();
-            var data = new GameOverData(pointsManager.TotalPoints, false); 
+            var data = new GameOverData(pointsManager.TotalPoints, false);
             stateMachine.SwitchState(GameStateType.GameOver, data);
         }
     }
@@ -326,8 +336,8 @@ public class GameRunning : IGameState {
                     gameEventBus.RegisterEvent(new PowerUpCollectedEvent("ExtraLife"));
                     break;
                 case KeyboardKey.Num2:
-                    Console.WriteLine("[DEBUG] Testing PlayerSpeed power-up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("SpeedPickup"));
+                    Console.WriteLine("[DEBUG] Testing MoreTime Power up");
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("IncreaseTime"));
                     break;
                 case KeyboardKey.Num3:
                     Console.WriteLine("[DEBUG] Testing DoubleSpeed power-up");

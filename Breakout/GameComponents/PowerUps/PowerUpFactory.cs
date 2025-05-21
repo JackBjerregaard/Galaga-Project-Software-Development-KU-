@@ -16,11 +16,11 @@ public class PowerUpFactory : IPowerUpFactory {
                 effect = new IncrementLivesEffect();
                 imagePath = "Breakout.Assets.Images.ExtraLife.png";
                 break;
-/*             case "PlayerSpeed":
-                effect = new PlayerSpeedEffect(2.0f, 10.0f); // 2x speed for 10 seconds
-                imagePath = "Breakout.Assets.Images.PlayerSpeed.png";
+            case "IncreaseTime":
+                effect = new MoreTimeEffect(); 
+                imagePath = "Breakout.Assets.Images.IncreaseTime.png";
                 break;
-            case "DoubleSpeed":
+         /*    case "DoubleSpeed":
                 effect = new DoubleSpeedEffect(2.0f, 10.0f); // 2x ball speed for 10 seconds
                 imagePath = "Breakout.Assets.Images.DoubleSpeed.png";
                 break;
