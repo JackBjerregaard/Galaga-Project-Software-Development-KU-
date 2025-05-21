@@ -16,8 +16,9 @@ public class FallingEntityManager {
         BreakoutBus.GetBus().Subscribe<PowerUpSpawnEvent>(OnPowerUpSpawn);
         BreakoutBus.GetBus().Subscribe<HazardSpawnEvent>(OnHazardSpawn);
 
-        BreakoutBus.GetBus().Subscribe<PowerUpCollectedEvent>(OnPowerUpCollected);
-        BreakoutBus.GetBus().Subscribe<HazardCollectedEvent>(OnHazardCollected);
+        /*         BreakoutBus.GetBus().Subscribe<PowerUpCollectedEvent>(OnPowerUpCollected); //to be removed otherwise extralife is applied twice 
+         */  
+       BreakoutBus.GetBus().Subscribe<HazardCollectedEvent>(OnHazardCollected);
     }
 
     private void OnPowerUpSpawn(PowerUpSpawnEvent evt) {
@@ -49,9 +50,9 @@ public class FallingEntityManager {
         }
     }
 
-    private void OnPowerUpCollected(PowerUpCollectedEvent evt) {
+ /*    private void OnPowerUpCollected(PowerUpCollectedEvent evt) {
         PowerUpHandler.HandlePowerUpCollected(evt);
-    }
+    } */
     private void OnHazardCollected(HazardCollectedEvent evt) {
         HazardHandler.HandleHazardCollected(evt);
     }
