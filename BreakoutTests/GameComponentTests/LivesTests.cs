@@ -1,10 +1,24 @@
 namespace BreakoutTests.GameComponentTests;
 
+using System.Numerics;
 using Breakout.GameComponents;
 using NUnit.Framework;
+using Breakout.Entities;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
 
 [TestFixture]
 public class LivesTest {
+
+    private Player testPlayer;
+
+    [SetUp]
+    public void Setup() {
+        testPlayer = new Player(
+            new DynamicShape(new Vector2(0.435f, 0.1f), new Vector2(0.13f, 0.02f)),
+            new NoImage()
+        );
+    }
 
     [Test]
     // Tests that the constructor sets correct number of lives when a positive value is provided
@@ -118,7 +132,7 @@ public class LivesTest {
 
         Assert.IsFalse(lives.IsPlayerDead());
     }
-    
+
     [Test]
     // Tests a typical gameplay with losing lives, resetting, and handling ball active state
     public void GameplaySimulation_LoseLife_ResetLife_HandleLivesLost() {
@@ -139,5 +153,30 @@ public class LivesTest {
         Assert.IsTrue(lives.HandleLivesLost(false));
         Assert.That(lives.GetLives(), Is.EqualTo(1));
     }
+
+    [Test]
+    // Tests that when player is invincible life is not lost
+    public void LoseLife_PlayerIsInvincible_LifeNotLost() {
+        var lives = new Lives(3);
+        testPlayer.SetInvincible(true);
+        lives.SetPlayer(testPlayer);
+
+        lives.LoseLife();
+
+        Assert.That(lives.GetLives(), Is.EqualTo(3));
+    }
+
+    [Test]
+    // Tests that when player is not invincible life can be lost
+    public void LoseLife_PlayerIsNotInvincible_LifeIsLost() {
+        var lives = new Lives(3);
+        testPlayer.SetInvincible(false);
+        lives.SetPlayer(testPlayer);
+
+        lives.LoseLife();
+
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+    }
 }
+
 
