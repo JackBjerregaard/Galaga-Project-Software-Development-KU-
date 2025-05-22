@@ -109,9 +109,7 @@ public class GameRunning : IGameState {
         PowerUpHandler.Timer = timer;
 
 
-        gameEventBus.Subscribe<PowerUpCollectedEvent>(PowerUpHandler.HandlePowerUpCollected);
-        /*        gameEventBus.Subscribe<PowerUpDeactivateEvent>(PowerUpHandler.ProcessPowerUpDeactivate);
-        */
+/*         gameEventBus.Subscribe<PowerUpCollectedEvent>(PowerUpHandler.HandlePowerUpCollected); */
     }
 
     //-----------------------------------------------------
