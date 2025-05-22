@@ -363,15 +363,15 @@ public class GameRunning : IGameState {
                     break;
                 case KeyboardKey.Num3:
                     Console.WriteLine("[DEBUG] Testing DoubleSpeed power-up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("DoubleSpeed"));
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("SpeedPowerUp"));
                     break;
                 case KeyboardKey.Num4:
                     Console.WriteLine("[DEBUG] Testing invincibilty");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Invincibility"));
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Invincible"));
                     break;
                 case KeyboardKey.Num5:
                     Console.WriteLine("[DEBUG] testing wide player ");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Wider"));
+                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("WidePowerUp"));
                     break;
                 case KeyboardKey.Num6:
                     Console.WriteLine("[DEBUG] Testing Slowness hazard");
