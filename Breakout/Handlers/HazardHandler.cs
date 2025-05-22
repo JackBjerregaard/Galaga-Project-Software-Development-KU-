@@ -10,8 +10,8 @@ using Breakout.Timers;
 public class HazardHandler {
     private static readonly HazardFactory hazardFactory = new HazardFactory();
 
-    public static Player Player {get; set;}
-    public static LevelTimer Timer { get; set; }
+    public static Player? Player {get; set;}
+    public static LevelTimer? Timer { get; set; }
 
     public static void HandleHazardCollected(HazardCollectedEvent evt) {
         Console.WriteLine($"[HazardHandler] Hazard triggered: {evt.Type}");
