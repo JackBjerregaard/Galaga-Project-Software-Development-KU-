@@ -109,7 +109,6 @@ public class GameRunning : IGameState {
         PowerUpHandler.Timer = timer;
 
 
-/*         gameEventBus.Subscribe<PowerUpCollectedEvent>(PowerUpHandler.HandlePowerUpCollected); */
     }
 
     //-----------------------------------------------------
@@ -125,7 +124,7 @@ public class GameRunning : IGameState {
     private void LoadLevel(string? levelPath) {
         if (levelPath == null) {
             LevelManager.ResetLevels();
-            var data = new GameOverData(pointsManager.TotalPoints, true);   // Player won
+            var data = new GameOverData(pointsManager.TotalPoints, true);
             stateMachine.SwitchState(GameStateType.GameOver, data);
             return;
         }
@@ -290,8 +289,6 @@ public class GameRunning : IGameState {
     public void Update() {
         player.Move();
         pointsDisplay.Update();
-        /*        PowerUpHandler.Update(016f);
-        */
         balls.Iterate(ball => {
             ball.FollowPaddle(player);
             ball.Move();
@@ -303,7 +300,7 @@ public class GameRunning : IGameState {
 
 
         if (timer != null && timer.IsExpired()) {
-            var data = new GameOverData(pointsManager.TotalPoints, false); // false = lost
+            var data = new GameOverData(pointsManager.TotalPoints, false); 
             stateMachine.SwitchState(GameStateType.GameOver, data);
         }
         if (timer != null) {

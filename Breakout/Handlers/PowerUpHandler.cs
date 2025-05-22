@@ -14,8 +14,7 @@ public static class PowerUpHandler {
     public static Player? Player { get; set; }
     public static EntityContainer<Ball>? balls { get; set; }
     public static LevelTimer? Timer { get; set; }
-/*     public static Lives? LivesHandler { get; set; }
- */
+
     public static void HandlePowerUpCollected(PowerUpCollectedEvent evt) {
         Console.WriteLine($"[PowerUpHandler] Power-up collected: {evt.Type}");
 
@@ -32,10 +31,5 @@ public static class PowerUpHandler {
         } catch (ArgumentException ex) {
             Console.WriteLine($"[PowerUpHandler] ERROR: {ex.Message}");
         }
-    }
-
-    //remove after update
-    public static void ProcessPowerUpDeactivate(PowerUpDeactivateEvent evt) {
-        Console.WriteLine($"[PowerUpHandler] WARNING: Using legacy deactivation for {evt.PowerUpType}");
     }
     }
