@@ -378,6 +378,18 @@ public class GameRunning : IGameState {
                     Console.WriteLine("[DEBUG] testing wide player ");
                     gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Wider"));
                     break;
+                case KeyboardKey.Num6:
+                    Console.WriteLine("[DEBUG] Testing Slowness hazard");
+                    gameEventBus.RegisterEvent(new HazardCollectedEvent("Slowness"));
+                    break;
+                case KeyboardKey.Num7:
+                    Console.WriteLine("[DEBUG] Testing ReduceTime hazard");
+                    gameEventBus.RegisterEvent(new HazardCollectedEvent("ReduceTime"));
+                    break;
+                case KeyboardKey.Num8:
+                    Console.WriteLine("[DEBUG] Testing LoseLife hazard");
+                    gameEventBus.RegisterEvent(new HazardCollectedEvent("LoseLife"));
+                    break;
             }
         }
     }
