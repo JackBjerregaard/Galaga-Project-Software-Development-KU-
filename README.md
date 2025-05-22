@@ -1,4 +1,4 @@
-# Assignment A9 - Breakout 2.0
+# Assignment A10 - Breakout 3.0
 
 ## Student Information
 
@@ -39,4 +39,39 @@ To run the Unit Tests:
 ```bash
 dotnet test
 ```
+## Hazards and Power-Ups
+
+Hazards and power-ups are special items that may drop when bricks are destroyed. They fall downward and interact with the paddle when caught.
+
+### Hazards
+* Lose Life
+
+    Appearance: A dark red heart icon with a minus symbol in the bottom-right corner.
+
+    Effect: Reduces the player's life by one if caught.
+
+* Reduce Time
+
+    Apperance: A normal hour-glass icon.
+
+    Effect: Reduced the timer with 10 seconds.
+
+* Slowness
+
+    Apperence: Vertical smoke pattern.
+
+    Effect: Halves your speed 
+
+### Power-Ups
+* Extra Life
+
+    Appearance: A red heart icon.
+
+    Effect: Grants the player one additional life.
+
+* Invincible
+
+    Apperance: A shield with a star in the middle.
+
+    Effect: Makes the player immune from loosing life.
 
