@@ -10,20 +10,10 @@ using DIKUArcade.Input;
 public class Player : Entity {
 
     private const float MOVEMENT_SPEED = 0.015f;
-    private float speedScalar = 1.0f;
-
-    /* public float SpeedScalar {
-        get {
-            return speedScalar;
-        }
-        set {
-            speedScalar = value;
-            UpdateVelocity(); 
-        }
-    } */
+    private float speedMultiplier = 1.0f;
+    
     private float moveLeft = 0.0f;
     private float moveRight = 0.0f;
-    private float speedMultiplier = 1.0f;
 
     private bool isInvincible = false; 
 
@@ -55,25 +45,26 @@ public class Player : Entity {
         speedMultiplier = multiplier;
         UpdateVelocity();
     }
+    
     public void UpdateVelocity() {
         if (Shape is DynamicShape dynamicShape) {
             float baseVelocity = moveLeft + moveRight;
-            float effectiveMultiplier = speedMultiplier * speedScalar;
-            dynamicShape.Velocity = new Vector2(baseVelocity * effectiveMultiplier, dynamicShape.Velocity.Y);
-        }//TODO: uses both methods currently, needs consolidation 
-    }
-    public void ResetSpeedMultiplier() {
-        SetSpeedMultiplier(1.0f);
-/*             dynamicShape.Velocity.X = (moveLeft + moveRight) * speedScalar; */
+            dynamicShape.Velocity = new Vector2(baseVelocity * speedMultiplier, dynamicShape.Velocity.Y);
+        }
     }
     
-
+    public void ResetSpeedMultiplier() {
+        SetSpeedMultiplier(1.0f);
+    }
+    
     public float GetSpeedMultiplier() {
         return speedMultiplier;
     }
+    
     public Vector2 GetPosition() {
         return Shape.Position;
     }
+    
     public void SetInvincible(bool invincible) {
         isInvincible = invincible;
         Console.WriteLine($"[Player] Invincibility set to: {invincible}");
@@ -82,7 +73,6 @@ public class Player : Entity {
     public bool IsInvincible() {
         return isInvincible;
     }
-
 
     public void KeyHandler(KeyboardAction action, KeyboardKey key) {
         if (action == KeyboardAction.KeyPress) {
@@ -106,4 +96,3 @@ public class Player : Entity {
         }
     }
 }
-
