@@ -51,6 +51,8 @@ public class GameRunning : IGameState {
     private Lives livesHandler;
     private Text livesText;
     private float timeSinceLastLifeLoss = 0f;
+    private float timeEventCooldown = 0.2f;
+    private float timeSinceLastTimeEvent = 0f;
 
     //-----------------------------------------------------
     // Constructor and Initialization
@@ -162,17 +164,28 @@ public class GameRunning : IGameState {
     // Event Handlers
     //-----------------------------------------------------
     private void OnReduceTimeEvent(ReduceTimeEvent evt) {
-        timer?.ReduceTime(evt.SecondsToReduce);
-        Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
-    }
-    private void OnAddTimeEvent(AddTimeEvent evt) {
-        if (timer != null) {
-            timer.AddTime(evt.SecondsToAdd);
-            Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
+        if (timeSinceLastTimeEvent >= timeEventCooldown) {
+            timer?.ReduceTime(evt.SecondsToReduce);
+            Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
+            timeSinceLastTimeEvent = 0f;
         } else {
-            Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
+            Console.WriteLine("[ReduceTimeEvent] Ignored due to cooldown");
         }
     }
+    private void OnAddTimeEvent(AddTimeEvent evt) {
+        if (timeSinceLastTimeEvent >= timeEventCooldown) {
+            if (timer != null) {
+                timer.AddTime(evt.SecondsToAdd);
+                Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
+            } else {
+                Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
+            }
+            timeSinceLastTimeEvent = 0f;
+        } else {
+            Console.WriteLine("[AddTimeEvent] Ignored due to cooldown");
+        }
+    }
+    
 
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
@@ -307,6 +320,7 @@ public class GameRunning : IGameState {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
         }
         float deltaTime = 0.016f;
+        timeSinceLastTimeEvent += deltaTime;
         timeSinceLastLifeLoss += deltaTime;
         if (timeSinceLastLifeLoss > 0.1f) {
             livesHandler.ResetLife();
