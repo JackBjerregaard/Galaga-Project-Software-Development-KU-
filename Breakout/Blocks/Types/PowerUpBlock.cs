@@ -1,9 +1,9 @@
 namespace Breakout.Blocks.Types;
 
 using System;
+using Breakout.Events;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using Breakout.Events;
 
 public class PowerUpBlock : Block {
     public override BlockType Type => BlockType.PowerUp;
@@ -16,11 +16,11 @@ public class PowerUpBlock : Block {
             Health--;
             if (Health <= 0) {
                 string[] powerUpTypes = {
-                    "ExtraLife",      
-                    "SpeedPowerUp",    
-                    "WidePowerUp",          
-                    "IncreaseTime",   
-                    "Invincible"   
+                    "ExtraLife",
+                    "SpeedPowerUp",
+                    "WidePowerUp",
+                    "IncreaseTime",
+                    "Invincible"
                 };
 
                 Random random = new Random();

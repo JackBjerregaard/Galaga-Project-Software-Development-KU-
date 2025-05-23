@@ -1,12 +1,12 @@
 namespace Breakout.GameComponents.PowerUps.ConcretePowerUps;
 
+using System;
 using Breakout.Entities;
-using DIKUArcade.Entities;
-using Breakout.Timers;
 using Breakout.Events;
 using Breakout.Events.PowerUpEvents;
+using Breakout.Timers;
+using DIKUArcade.Entities;
 using Handlers;
-using System;
 
 public class IncrementLivesEffect : IPowerUp {
     private const int MAX_LIVES = 10;

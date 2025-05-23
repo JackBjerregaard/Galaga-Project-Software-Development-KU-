@@ -1,12 +1,12 @@
 namespace Breakout.GameComponents.PowerUps.ConcretePowerUps;
 
+using System;
 using Breakout.Entities;
-using DIKUArcade.Entities;
-using Breakout.Timers;
-using DIKUArcade.Timers;
 using Breakout.Events;
 using Breakout.Events.PowerUpEvents;
-using System;
+using Breakout.Timers;
+using DIKUArcade.Entities;
+using DIKUArcade.Timers;
 
 public class PlayerInvincibilityEffect : IPowerUp {
     private float duration;

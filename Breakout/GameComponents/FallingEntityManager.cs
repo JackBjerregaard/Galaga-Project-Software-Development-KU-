@@ -1,13 +1,13 @@
 namespace Breakout.GameComponents;
 
+using System.Numerics;
 using Breakout.Entities;
 using Breakout.Events;
+using Breakout.Handlers;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
-using System.Numerics;
-using Breakout.Handlers;
 
 public class FallingEntityManager {
     private EntityContainer<FallingEntity> fallingEntities = new EntityContainer<FallingEntity>();

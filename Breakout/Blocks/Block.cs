@@ -1,9 +1,9 @@
 namespace Breakout.Blocks;
 
+using Breakout.Events;
 using Breakout.Handlers;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using Breakout.Events;
 
 
 public enum BlockType {

@@ -6,7 +6,7 @@ public class Lives {
 
     private int lives;
     private bool justLostLife;
-    private Player? player; 
+    private Player? player;
 
     public Lives(int value) {
         this.lives = InitialLives(value);
@@ -25,7 +25,7 @@ public class Lives {
         this.player = player;
     }
 
-public bool HandleLivesLost(bool isBallActive) {
+    public bool HandleLivesLost(bool isBallActive) {
         if (!isBallActive && !justLostLife) {
             if (lives > 1) {
                 LoseLife();
@@ -51,7 +51,7 @@ public bool HandleLivesLost(bool isBallActive) {
             return false;
         }
     }
-public void LoseLife() {
+    public void LoseLife() {
         if (player != null && player.IsInvincible()) {
             Console.WriteLine("[Lives] LoseLife - Player is invincible, skipping life loss");
             return;
@@ -67,7 +67,7 @@ public void LoseLife() {
         justLostLife = true;
     }
     public void GainLife() {
-    lives ++;
+        lives++;
     }
 
     public int GetLives() {

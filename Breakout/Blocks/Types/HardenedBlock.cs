@@ -1,9 +1,9 @@
 namespace Breakout.Blocks.Types;
 
+using Breakout.Events;
 using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using Breakout.Events;
 
 public class HardenedBlock : Block {
     private IBaseImage originalImage;

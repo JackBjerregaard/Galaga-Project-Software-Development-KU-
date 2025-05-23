@@ -1,12 +1,14 @@
 namespace Breakout.Entities;
 
 using System.Numerics;
+using Breakout.Events;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using Breakout.Events;
 
 public class FallingHazardEntity : FallingEntity {
-    public string Type { get; }
+    public string Type {
+        get;
+    }
     private bool collected = false;
 
     public FallingHazardEntity(Vector2 position, Vector2 extent, IBaseImage image, string type)
@@ -15,7 +17,8 @@ public class FallingHazardEntity : FallingEntity {
     }
 
     public override void OnCollect() {
-         if (Collected) return;
+        if (Collected)
+            return;
 
         MarkCollected();
 

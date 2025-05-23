@@ -1,11 +1,11 @@
 namespace Breakout.GameComponents.PowerUps.ConcretePowerUps;
 
-using Breakout.Entities;
-using DIKUArcade.Entities;
-using Breakout.Timers;
-using Breakout.Events;
 using System;
+using Breakout.Entities;
+using Breakout.Events;
 using Breakout.Events.PowerUpEvents;
+using Breakout.Timers;
+using DIKUArcade.Entities;
 
 public class MoreTimeEffect : IPowerUp {
     private int secondsToAdd;

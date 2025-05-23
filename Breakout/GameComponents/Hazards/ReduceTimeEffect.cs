@@ -1,20 +1,21 @@
 namespace Breakout.GameComponents.Hazards;
 
-using Breakout.Entities;
-using DIKUArcade.Timers;
-using Breakout.Events;
 using Breakout;
+using Breakout.Entities;
+using Breakout.Events;
+using DIKUArcade.Timers;
 
 public class ReduceTimeEffect : IHazardEffect {
     private int amountToReduce;
     private bool applied = false;
-    
+
     public ReduceTimeEffect(int amountToReduce) {
         this.amountToReduce = amountToReduce;
     }
 
     public void Apply(Player player, GameTimer timer) {
-        if (applied) return;
+        if (applied)
+            return;
         applied = true;
 
         int reduction = Math.Max(0, amountToReduce);

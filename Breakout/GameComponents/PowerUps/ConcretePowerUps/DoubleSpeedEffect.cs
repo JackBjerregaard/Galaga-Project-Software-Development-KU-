@@ -1,12 +1,12 @@
 namespace Breakout.GameComponents.PowerUps.ConcretePowerUps;
 
-using Breakout.Entities;
-using DIKUArcade.Entities;
-using Breakout.Timers;
-using DIKUArcade.Timers;
-using Breakout.Events;
 using System;
+using Breakout.Entities;
+using Breakout.Events;
 using Breakout.Events.PowerUpEvents;
+using Breakout.Timers;
+using DIKUArcade.Entities;
+using DIKUArcade.Timers;
 
 public class DoubleSpeedEffect : IPowerUp {
     private float speedFactor;

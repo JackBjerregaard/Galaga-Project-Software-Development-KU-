@@ -1,10 +1,10 @@
 namespace Breakout.GameComponents.PowerUps;
 
 using System;
-using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
 using System.Numerics;
 using Breakout.GameComponents.PowerUps.ConcretePowerUps;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
 
 public class PowerUpFactory : IPowerUpFactory {
     public PowerUpEntity CreatePowerUp(string effectType, Vector2 position) {

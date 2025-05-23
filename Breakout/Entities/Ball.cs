@@ -27,7 +27,7 @@ public class Ball : Entity {
             }
         }
     }
-    
+
     private bool isActive;
     private Vector2 velocity;
     private Vector2 startPosition;

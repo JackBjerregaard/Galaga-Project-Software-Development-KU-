@@ -1,13 +1,13 @@
 namespace Breakout.GameComponents.Hazards;
 
 using System;
+using System.Numerics;
+using Breakout;
+using Breakout.Events;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using Breakout;
-using System.Numerics;
-using Breakout.Events;
 
-public class HazardFactory : IHazardFactory{
+public class HazardFactory : IHazardFactory {
     public HazardEntity CreateHazard(String effectType, Vector2 position) {
         IHazardEffect effect;
         string imagePath;

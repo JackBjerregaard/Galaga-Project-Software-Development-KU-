@@ -13,8 +13,8 @@ public static class TextUtils {
         text.Position = new Vector2(centeredX, text.Position.Y);
     }
     public static void RenderCenteredX(Text text, WindowContext context) {
-    text.Render(context);
-    CenterTextX(text);
-    text.Render(context);
-}
+        text.Render(context);
+        CenterTextX(text);
+        text.Render(context);
+    }
 }

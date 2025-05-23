@@ -1,9 +1,9 @@
 namespace Breakout.Entities;
 
+using System.Numerics;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.Physics;
-using System.Numerics;
 
 public abstract class FallingEntity : Entity {
 
@@ -24,7 +24,7 @@ public abstract class FallingEntity : Entity {
         return false;
     }
 
-     public void MarkCollected() {
+    public void MarkCollected() {
         Collected = true;
     }
 

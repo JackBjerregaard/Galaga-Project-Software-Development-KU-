@@ -1,12 +1,12 @@
 namespace Breakout.GameComponents.Hazards;
 
-using Breakout.Entities;
-using DIKUArcade.Timers;
-using DIKUArcade.Entities;
-using Breakout.Events;
-using Breakout;
-using DIKUArcade.Graphics;
 using System.Numerics;
+using Breakout;
+using Breakout.Entities;
+using Breakout.Events;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
+using DIKUArcade.Timers;
 
 public class SlownessEffect : IHazardEffect {
     private float slowFactor;
@@ -18,15 +18,15 @@ public class SlownessEffect : IHazardEffect {
     }
 
     public void Apply(Player? player, GameTimer? timer) {
-        
+
         if (player == null) {
             Console.WriteLine("ERROR: SlownessEffect.Apply called with null player");
             return;
         }
 
         if (timer == null) {
-        Console.WriteLine("ERROR: SlownessEffect.Apply called with null timer");
-        return;
+            Console.WriteLine("ERROR: SlownessEffect.Apply called with null timer");
+            return;
         }
         var originalVelocity = player.Shape.AsDynamicShape().Velocity;
 
@@ -36,6 +36,6 @@ public class SlownessEffect : IHazardEffect {
         var resetEvent = new SlownessEvent(player, originalVelocity.X);
         var time = TimePeriod.NewSeconds(duration);
         BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, time);
-        
+
     }
 }

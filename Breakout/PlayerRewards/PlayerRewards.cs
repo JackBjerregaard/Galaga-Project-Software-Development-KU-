@@ -2,8 +2,8 @@ namespace Breakout.PlayerRewards;
 
 using Breakout.Blocks.Types;
 using Breakout.Events;
-using DIKUArcade.Events;
 using DIKUArcade.Entities;
+using DIKUArcade.Events;
 
 public class PointsManager {
     private int totalPoints;
@@ -12,7 +12,7 @@ public class PointsManager {
             return totalPoints;
         }
     }
-    public PointsManager(){
+    public PointsManager() {
         // Subscribing to specific event
         BreakoutBus.GetBus().Subscribe<AddPointsEvent>(HandleAddPoints);
         BreakoutBus.GetBus().Subscribe<ResetPointsEvent>(HandleResetPoints);
@@ -25,24 +25,24 @@ public class PointsManager {
         BreakoutBus.GetBus().Unsubscribe<ResetPointsEvent>(HandleResetPoints);
     }
 
-    private void HandleAddPoints(AddPointsEvent pointsEvent){
+    private void HandleAddPoints(AddPointsEvent pointsEvent) {
         try {
             AddPoints(pointsEvent.Points);
         } catch (ArgumentException ex) {
-        // Throw as InvalidOperationException to avoid TargetInvocationException from DIKUArcade.Events
+            // Throw as InvalidOperationException to avoid TargetInvocationException from DIKUArcade.Events
             throw new InvalidOperationException("Failed to add points", ex);
         }
     }
-    
 
-    private void AddPoints(int points){
-        if (points < 0){
+
+    private void AddPoints(int points) {
+        if (points < 0) {
             throw new ArgumentException("Points cannot be negative.");
         }
         totalPoints += points;
     }
 
-    private void HandleResetPoints(ResetPointsEvent _){
+    private void HandleResetPoints(ResetPointsEvent _) {
         totalPoints = 0;
     }
 }

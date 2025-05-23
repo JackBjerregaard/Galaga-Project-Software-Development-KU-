@@ -1,9 +1,9 @@
 namespace Breakout.GameComponents.PowerUps;
 
-using DIKUArcade.Entities;
 using Breakout.Entities;
-using Breakout.Timers;
 using Breakout.GameComponents;
+using Breakout.Timers;
+using DIKUArcade.Entities;
 
 public interface IPowerUp {
     void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null);

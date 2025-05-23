@@ -4,20 +4,20 @@ using System.Numerics;
 using Breakout;
 using Breakout.Blocks;
 using Breakout.Entities;
+using Breakout.Events;
+using Breakout.Events.PowerUpEvents;
+using Breakout.GameComponents;
+using Breakout.GameComponents.Hazards;
+using Breakout.Handlers;
 using Breakout.LevelLoader;
 using Breakout.PlayerRewards;
+using Breakout.Timers;
+using Breakout.Utilities;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout.Timers;
-using Breakout.GameComponents;
-using Breakout.Handlers;
-using Breakout.GameComponents.Hazards;
-using Breakout.Events;
-using Breakout.Utilities;
-using Breakout.Events.PowerUpEvents;
 
 public class GameRunning : IGameState {
     //-----------------------------------------------------

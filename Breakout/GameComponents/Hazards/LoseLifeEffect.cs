@@ -1,8 +1,8 @@
 namespace Breakout.GameComponents.Hazards;
 
 using Breakout.Entities;
-using DIKUArcade.Timers;
 using Breakout.Events;
+using DIKUArcade.Timers;
 
 public class LoseLifeEffect : IHazardEffect {
     private int livesToLose;

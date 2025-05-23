@@ -4,10 +4,12 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
 public class HazardEntity : Entity {
-    public IHazardEffect Effect { get; }
+    public IHazardEffect Effect {
+        get;
+    }
 
     public HazardEntity(StationaryShape shape, IBaseImage image, IHazardEffect effect)
-        : base(shape, image){
+        : base(shape, image) {
         this.Effect = effect;
     }
 }

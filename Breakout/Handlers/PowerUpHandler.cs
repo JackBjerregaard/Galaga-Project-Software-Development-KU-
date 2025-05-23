@@ -1,12 +1,12 @@
 namespace Breakout.Handlers;
 
-using Breakout.Events;
-using Breakout.GameComponents.PowerUps;
 using System.Numerics;
 using Breakout.Entities;
-using DIKUArcade.Entities;
-using Breakout.Timers;
+using Breakout.Events;
 using Breakout.Events.PowerUpEvents;
+using Breakout.GameComponents.PowerUps;
+using Breakout.Timers;
+using DIKUArcade.Entities;
 
 public static class PowerUpHandler {
     private static readonly PowerUpFactory powerUpFactory = new PowerUpFactory();

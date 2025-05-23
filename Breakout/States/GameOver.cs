@@ -5,12 +5,12 @@ using System.Collections.Generic;
 using System.Numerics;
 using Breakout;
 using Breakout.PlayerRewards;
+using Breakout.Utilities;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout.Utilities;
 
 public class GameOver : IGameState {
     private Text gameOver;
@@ -25,7 +25,7 @@ public class GameOver : IGameState {
     public GameOver(StateMachine stateMachine, int points, bool won) {
         this.stateMachine = stateMachine;
 
-         if (won) {
+        if (won) {
             gameOver = new Text("You Won!", new Vector2(0.1f, 0.7f), 0.7f);
         } else {
             gameOver = new Text("Game Lost", new Vector2(0.1f, 0.7f), 0.7f);
@@ -90,7 +90,7 @@ public class GameOver : IGameState {
                 case KeyboardKey.Enter:
                     if (active == 0) {
                         stateMachine.ActiveState = new MainMenu(stateMachine);
-                    } else if (active == 1){
+                    } else if (active == 1) {
                         Environment.Exit(0);
                     }
                     break;

@@ -3,13 +3,13 @@ namespace Breakout.States;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using Breakout.LevelLoader;
+using Breakout.Utilities;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout.Utilities;
-using Breakout.LevelLoader;
 
 public class MainMenu : IGameState {
     private Text newGame;
@@ -69,6 +69,7 @@ public class MainMenu : IGameState {
 
                 case KeyboardKey.Enter:
                     if (active == 0) {
+                        BreakoutBus.ResetBus();
                         LevelManager.ResetLevels();
                         stateMachine.ActiveState = new GameRunning(stateMachine);
                     } else if (active == 1) {
