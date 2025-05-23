@@ -22,19 +22,20 @@ public class DoubleSpeedEffect : IPowerUp {
     public float Duration => duration;
 
     public void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null) {
-        if (applied) return;
+        if (applied)
+            return;
         applied = true;
-        
+
         if (player == null) {
             Console.WriteLine("[DoubleSpeedEffect] ERROR: Called with null player");
             return;
         }
 
         var originalVelocity = player.Shape.AsDynamicShape().Velocity;
-        
+
         player.SetSpeedMultiplier(speedFactor);
         Console.WriteLine($"[DoubleSpeedEffect] Speed boost applied: multiplier set to {speedFactor}");
-        
+
         var resetEvent = new SpeedResetEvent(player);
         var timePeriod = TimePeriod.NewSeconds(duration);
         BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, timePeriod);

@@ -17,15 +17,15 @@ public class PowerUpFactory : IPowerUpFactory {
                 imagePath = "Breakout.Assets.Images.ExtraLife.png";
                 break;
             case "IncreaseTime":
-                effect = new MoreTimeEffect(); 
+                effect = new MoreTimeEffect();
                 imagePath = "Breakout.Assets.Images.IncreaseTime.png";
                 break;
             case "SpeedPowerUp":
-                effect = new DoubleSpeedEffect(2.0f, 10.0f); 
+                effect = new DoubleSpeedEffect(2.0f, 10.0f);
                 imagePath = "Breakout.Assets.Images.SpeedPowerUp.png";
                 break;
             case "Invincible":
-                effect = new PlayerInvincibilityEffect(10.0f); 
+                effect = new PlayerInvincibilityEffect(10.0f);
                 imagePath = "Breakout.Assets.Images.Invincible.png";
                 break;
             case "WidePowerUp":

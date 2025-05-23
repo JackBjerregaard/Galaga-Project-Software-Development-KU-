@@ -19,12 +19,12 @@ public class IncrementLivesEffect : IPowerUp {
     public bool IsInstant => true;
     public float Duration => 0f;
 
-public void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null) {
-    Console.WriteLine($"[IncrementLivesEffect] Creating event with livesToAdd={livesToAdd}");
-    var addLivesEvent = new AddLivesEvent(livesToAdd, MAX_LIVES);
-    BreakoutBus.GetBus().RegisterEvent(addLivesEvent);
-    Console.WriteLine($"[IncrementLivesEffect] Event registered: Adding {livesToAdd} lives (max: {MAX_LIVES})");
-}
+    public void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null) {
+        Console.WriteLine($"[IncrementLivesEffect] Creating event with livesToAdd={livesToAdd}");
+        var addLivesEvent = new AddLivesEvent(livesToAdd, MAX_LIVES);
+        BreakoutBus.GetBus().RegisterEvent(addLivesEvent);
+        Console.WriteLine($"[IncrementLivesEffect] Event registered: Adding {livesToAdd} lives (max: {MAX_LIVES})");
+    }
     public void Deactivate() {
     }
 }

@@ -3,5 +3,5 @@ namespace Breakout.GameComponents.PowerUps;
 using System.Numerics;
 
 public interface IPowerUpFactory {
-    PowerUpEntity CreatePowerUp(string effectType, Vector2 position); 
+    PowerUpEntity CreatePowerUp(string effectType, Vector2 position);
 }

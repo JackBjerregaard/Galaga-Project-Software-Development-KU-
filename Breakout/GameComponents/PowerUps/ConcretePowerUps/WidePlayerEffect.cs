@@ -23,22 +23,23 @@ public class WidePlayerEffect : IPowerUp {
     public float Duration => duration;
 
     public void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null) {
-        if (isApplied) return;
+        if (isApplied)
+            return;
         isApplied = true;
-        
+
         if (player.Shape is DynamicShape shape) {
             Vector2 originalPosition = shape.Position;
             float originalWidth = shape.Extent.X;
-            
+
             shape.Position = new Vector2(
                 originalPosition.X - (originalWidth * scalar - originalWidth) / 2f,
                 originalPosition.Y
             );
-            
+
             shape.Extent = new Vector2(originalWidth * scalar, shape.Extent.Y);
-            
+
             Console.WriteLine($"[WidePlayerEffect] isApplied - Player width increased by {scalar}x for {duration} seconds");
-            
+
             var resetEvent = new ResetPlayerWidthEvent(player, originalWidth, originalPosition);
             var timePeriod = TimePeriod.NewSeconds(duration);
             BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, timePeriod);

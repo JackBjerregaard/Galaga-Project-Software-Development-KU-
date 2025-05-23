@@ -20,9 +20,10 @@ public class PlayerInvincibilityEffect : IPowerUp {
     public float Duration => duration;
 
     public void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null) {
-        if (applied) return;
+        if (applied)
+            return;
         applied = true;
-        
+
         player.SetInvincible(true);
         Console.WriteLine($"[PlayerInvincibilityEffect] Player is now invincible for {duration} seconds");
         var endEvent = new PlayerInvincibilityEndEvent(player);

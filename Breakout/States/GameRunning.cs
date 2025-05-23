@@ -185,7 +185,7 @@ public class GameRunning : IGameState {
             Console.WriteLine("[AddTimeEvent] Ignored due to cooldown");
         }
     }
-    
+
 
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
@@ -313,7 +313,7 @@ public class GameRunning : IGameState {
 
 
         if (timer != null && timer.IsExpired()) {
-            var data = new GameOverData(pointsManager.TotalPoints, false); 
+            var data = new GameOverData(pointsManager.TotalPoints, false);
             stateMachine.SwitchState(GameStateType.GameOver, data);
         }
         if (timer != null) {

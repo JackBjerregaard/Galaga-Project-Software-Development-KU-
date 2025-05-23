@@ -7,4 +7,4 @@ using Breakout.GameComponents;
 
 public interface IPowerUp {
     void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null);
-    }
+}

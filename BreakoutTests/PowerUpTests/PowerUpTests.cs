@@ -44,11 +44,11 @@ public class PowerUpEffectsTests {
         livesHandler.SetPlayer(player);
         levelTimer = new LevelTimer(60);
         timerText = new Text("Time: 60", new Vector2(0.05f, 0.95f), 0.4f);
-        
+
         PowerUpHandler.Player = player;
         PowerUpHandler.balls = balls;
         PowerUpHandler.Timer = levelTimer;
-        
+
         HazardHandler.Player = player;
         HazardHandler.Timer = levelTimer;
     }
@@ -239,13 +239,13 @@ public class PowerUpEffectsTests {
     public void WidePlayerEffect_MaintainsPlayerCenter() {
         var shape = player.Shape as DynamicShape;
         float originalWidth = shape!.Extent.X;
-        float originalCenterX = shape.Position.X + (originalWidth / 2);
+        float originalCenterX = shape.Position.X + originalWidth / 2;
         float scalar = 1.5f;
         var effect = new WidePlayerEffect(10.0f, scalar);
 
         effect.applyPowerUp(player, balls, null);
 
-        float newCenterX = shape.Position.X + (shape.Extent.X / 2);
+        float newCenterX = shape.Position.X + shape.Extent.X / 2;
         Assert.That(newCenterX, Is.EqualTo(originalCenterX).Within(0.001));
     }
 
@@ -262,7 +262,7 @@ public class PowerUpEffectsTests {
 
         float newLeftEdge = shape.Position.X;
         float newRightEdge = shape.Position.X + shape.Extent.X;
-        float expectedExpansion = (originalWidth * (scalar - 1f)) / 2f;
+        float expectedExpansion = originalWidth * (scalar - 1f) / 2f;
 
         float leftExpansion = originalLeftEdge - newLeftEdge;
         float rightExpansion = newRightEdge - originalRightEdge;
@@ -302,25 +302,25 @@ public class PowerUpEffectsTests {
         float originalWidth = shape!.Extent.X;
         float originalRightEdge = shape.Position.X + originalWidth;
         float scalar = 1.5f;
-        
+
         float testX = originalRightEdge + 0.01f;
-        float testY = shape.Position.Y + (shape.Extent.Y / 2f);
-        
-        bool insideOriginal = (testX >= shape.Position.X && 
-                              testX <= shape.Position.X + shape.Extent.X &&
-                              testY >= shape.Position.Y && 
-                              testY <= shape.Position.Y + shape.Extent.Y);
-        
+        float testY = shape.Position.Y + shape.Extent.Y / 2f;
+
+        bool insideOriginal = testX >= shape.Position.X &&
+        testX <= shape.Position.X + shape.Extent.X &&
+        testY >= shape.Position.Y &&
+        testY <= shape.Position.Y + shape.Extent.Y;
+
         Assert.That(insideOriginal, Is.False, "Test point should be outside original player");
-        
+
         var effect = new WidePlayerEffect(10.0f, scalar);
         effect.applyPowerUp(player, balls, null);
-        
-        bool insideExpanded = (testX >= shape.Position.X && 
-                              testX <= shape.Position.X + shape.Extent.X &&
-                              testY >= shape.Position.Y && 
-                              testY <= shape.Position.Y + shape.Extent.Y);
-        
+
+        bool insideExpanded = testX >= shape.Position.X &&
+        testX <= shape.Position.X + shape.Extent.X &&
+        testY >= shape.Position.Y &&
+        testY <= shape.Position.Y + shape.Extent.Y;
+
         Assert.That(insideExpanded, Is.True, "Test point should be inside expanded player");
     }
 
@@ -432,31 +432,31 @@ public class PowerUpEffectsTests {
         Assert.That(effect.Duration, Is.EqualTo(0f));
     }
 
-[Test]
-public void MoreTimeEffect_UpdatesTimerDisplay() {
-    levelTimer = new LevelTimer(60);
-    int timeToAdd = 10;
-    var effect = new MoreTimeEffect(timeToAdd);
+    [Test]
+    public void MoreTimeEffect_UpdatesTimerDisplay() {
+        levelTimer = new LevelTimer(60);
+        int timeToAdd = 10;
+        var effect = new MoreTimeEffect(timeToAdd);
 
-    timerText.SetText("Time: 60");
+        timerText.SetText("Time: 60");
 
-    BreakoutBus.GetBus().ProcessEvents();
+        BreakoutBus.GetBus().ProcessEvents();
 
-    BreakoutBus.GetBus().Subscribe<AddTimeEvent>(evt => {
-        levelTimer.AddTime(evt.SecondsToAdd);
-        timerText.SetText($"Time: {levelTimer.GetRemainingSeconds()}");
-    });
+        BreakoutBus.GetBus().Subscribe<AddTimeEvent>(evt => {
+            levelTimer.AddTime(evt.SecondsToAdd);
+            timerText.SetText($"Time: {levelTimer.GetRemainingSeconds()}");
+        });
 
-    int initialTime = levelTimer.GetRemainingSeconds();
-    
-    effect.applyPowerUp(player, balls, levelTimer);
-    BreakoutBus.GetBus().ProcessEvents();
+        int initialTime = levelTimer.GetRemainingSeconds();
 
-    int finalTime = levelTimer.GetRemainingSeconds();
-    
-    Assert.That(finalTime, Is.InRange(initialTime + timeToAdd - 1, initialTime + timeToAdd),
-        $"Timer should be approximately {initialTime + timeToAdd} (allowing for timer tick). Was {initialTime}, got {finalTime}");
-}
+        effect.applyPowerUp(player, balls, levelTimer);
+        BreakoutBus.GetBus().ProcessEvents();
+
+        int finalTime = levelTimer.GetRemainingSeconds();
+
+        Assert.That(finalTime, Is.InRange(initialTime + timeToAdd - 1, initialTime + timeToAdd),
+            $"Timer should be approximately {initialTime + timeToAdd} (allowing for timer tick). Was {initialTime}, got {finalTime}");
+    }
 
     [Test]
     public void PlayerInvincibilityEffect_MakesPlayerInvincible() {

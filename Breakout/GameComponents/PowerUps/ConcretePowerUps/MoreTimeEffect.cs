@@ -10,7 +10,7 @@ using Breakout.Events.PowerUpEvents;
 public class MoreTimeEffect : IPowerUp {
     private int secondsToAdd;
     private bool isApplied = false;
-    
+
     public MoreTimeEffect(int secondsToAdd = 10) {
         this.secondsToAdd = secondsToAdd;
     }
@@ -19,7 +19,8 @@ public class MoreTimeEffect : IPowerUp {
     public float Duration => 0f;
 
     public void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null) {
-        if (isApplied) return;
+        if (isApplied)
+            return;
         isApplied = true;
 
         Console.WriteLine($"[MoreTimeEffect] Creating event with secondsToAdd={secondsToAdd}");

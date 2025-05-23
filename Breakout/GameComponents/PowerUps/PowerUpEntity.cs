@@ -9,6 +9,6 @@ public class PowerUpEntity : Entity {
     }
 
     public PowerUpEntity(StationaryShape shape, IBaseImage image, IPowerUp effect) : base(shape, image) {
-        this.Effect = effect; 
+        this.Effect = effect;
     }
 }

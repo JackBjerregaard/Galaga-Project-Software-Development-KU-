@@ -10,10 +10,16 @@ using Breakout.Events.PowerUpEvents;
 
 public static class PowerUpHandler {
     private static readonly PowerUpFactory powerUpFactory = new PowerUpFactory();
-    
-    public static Player? Player { get; set; }
-    public static EntityContainer<Ball>? balls { get; set; }
-    public static LevelTimer? Timer { get; set; }
+
+    public static Player? Player {
+        get; set;
+    }
+    public static EntityContainer<Ball>? balls {
+        get; set;
+    }
+    public static LevelTimer? Timer {
+        get; set;
+    }
 
     public static void HandlePowerUpCollected(PowerUpCollectedEvent evt) {
         Console.WriteLine($"[PowerUpHandler] Power-up collected: {evt.Type}");
@@ -24,12 +30,12 @@ public static class PowerUpHandler {
         }
 
         try {
-            var dummyPosition = new Vector2(0, 0); 
+            var dummyPosition = new Vector2(0, 0);
             var powerUpEntity = powerUpFactory.CreatePowerUp(evt.Type, dummyPosition);
-            
+
             powerUpEntity.Effect.applyPowerUp(Player, balls, Timer);
         } catch (ArgumentException ex) {
             Console.WriteLine($"[PowerUpHandler] ERROR: {ex.Message}");
         }
     }
-    }
+}

@@ -1,4 +1,4 @@
-namespace Breakout.Events;
+namespace Breakout.Events.PowerUpEvents;
 
 public class PowerUpDeactivateEvent {
     public string PowerUpType {
