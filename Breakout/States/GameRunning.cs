@@ -130,6 +130,9 @@ public class GameRunning : IGameState {
             stateMachine.SwitchState(GameStateType.GameOver, data);
             return;
         }
+
+        ResetAllPowerUps();
+
         var level = LevelParser.LoadLevel(levelPath);
         blocks = BlocksPlacer.Place(level);
 
@@ -142,6 +145,28 @@ public class GameRunning : IGameState {
         }
     }
 
+
+    private void ResetAllPowerUps() {
+        if (player != null) {
+            player.ResetSpeedMultiplier();
+
+            player.SetInvincible(false);
+
+            if (player.Shape is DynamicShape shape) {
+                float originalWidth = 0.13f; 
+                float currentCenter = shape.Position.X + shape.Extent.X / 2;
+                float newX = currentCenter - originalWidth / 2;
+                newX = Math.Clamp(newX, 0.0f, 1.0f - originalWidth);
+
+                shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
+                shape.Position = new Vector2(newX, shape.Position.Y);
+            }
+        }
+
+        gameEventBus.ProcessEvents(); 
+
+        Console.WriteLine("[GameRunning] All power-ups reset for new level");
+    }
     //-----------------------------------------------------
     // Timer Controls
     //-----------------------------------------------------
@@ -185,7 +210,6 @@ public class GameRunning : IGameState {
             Console.WriteLine("[AddTimeEvent] Ignored due to cooldown");
         }
     }
-
 
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
@@ -247,23 +271,18 @@ public class GameRunning : IGameState {
     }
     private void OnResetPlayerWidthEvent(ResetPlayerWidthEvent evt) {
         if (evt.Player != null && evt.Player.Shape is DynamicShape shape) {
-            // Get current center of the player
             float currentCenter = shape.Position.X + shape.Extent.X / 2;
 
-            // Calculate new position to maintain center when width changes
             float newX = currentCenter - evt.OriginalWidth / 2;
 
-            // Ensure the new position keeps player within screen bounds
             newX = Math.Clamp(newX, 0.0f, 1.0f - evt.OriginalWidth);
 
-            // Reset width and adjust position
             shape.Extent = new Vector2(evt.OriginalWidth, shape.Extent.Y);
             shape.Position = new Vector2(newX, shape.Position.Y);
 
             Console.WriteLine("[GameRunning] Player width reset to normal");
         }
     }
-
     //-----------------------------------------------------
     // Life Management
     //-----------------------------------------------------
