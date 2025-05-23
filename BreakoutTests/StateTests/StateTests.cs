@@ -95,17 +95,17 @@ public class StateMachineTesting {
     [Test]
     // Testing that Escape key returns to previous state
     public void TestEscapeReturnsToPreviousState() {
-        ((MainMenu)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+        ((MainMenu) stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
 
         var gameRunningState = stateMachine.ActiveState;
 
         // Press Escape for GamePaused
-        ((GameRunning)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
+        ((GameRunning) stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GamePaused>());
 
         // Press Escape again so getting back to GameRunning
-        ((GamePaused)stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
+        ((GamePaused) stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
         Assert.That(stateMachine.ActiveState, Is.SameAs(gameRunningState));
     }
 }

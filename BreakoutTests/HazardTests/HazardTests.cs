@@ -106,7 +106,7 @@ public class HazardEffectsTests {
         // Should not throw an exception
         Assert.DoesNotThrow(() => slownessEffect.Apply(player, null));
     }
-    
+
     [Test]
     // This test verifies the null checks in SlownessEffect.Apply()
     public void Apply_NullPlayer_DoesNotThrow() {

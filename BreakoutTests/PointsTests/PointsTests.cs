@@ -2,10 +2,10 @@ namespace BreakoutTests.PointsTests;
 
 using System.Numerics;
 using System.Reflection;
-using Breakout.Blocks;
-using Breakout.PlayerRewards;
-using Breakout.Events;
 using Breakout;
+using Breakout.Blocks;
+using Breakout.Events;
+using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
@@ -34,7 +34,7 @@ public class PointsManagerTests {
         Assert.That(pointsManager.TotalPoints, Is.EqualTo(0));
 
         BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(-10));
-        
+
         var ex = Assert.Throws<TargetInvocationException>(() => {
             BreakoutBus.GetBus().ProcessEvents();
         });
@@ -70,7 +70,7 @@ public class PointsManagerTests {
     // Testing that Reset() method for resetting points works
     public void Test_ResetPoints() {
         Assert.That(pointsManager.TotalPoints, Is.EqualTo(0));
-        
+
         BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(100));
         BreakoutBus.GetBus().ProcessEvents();
         Assert.That(pointsManager.TotalPoints, Is.EqualTo(100));

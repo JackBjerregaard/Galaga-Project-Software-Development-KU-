@@ -1,12 +1,12 @@
 namespace BreakoutTests.EntityTests;
 
+using System.Collections.Generic;
 using System.Numerics;
+using Breakout;
 using Breakout.Entities;
 using Breakout.Events;
-using Breakout;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
-using System.Collections.Generic;
 
 
 public class FallingPowerUpEntityTests {

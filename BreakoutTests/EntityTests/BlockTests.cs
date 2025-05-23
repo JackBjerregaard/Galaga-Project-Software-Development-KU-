@@ -1,14 +1,14 @@
 namespace BreakoutTests.EntityTests;
 
 using System.Numerics;
+using Breakout;
 using Breakout.Blocks;
 using Breakout.Blocks.Types;
 using Breakout.Entities;
-using Breakout;
+using Breakout.Events;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
-using Breakout.Events;
 
 public class BlockTests {
     private Block normalBlock;

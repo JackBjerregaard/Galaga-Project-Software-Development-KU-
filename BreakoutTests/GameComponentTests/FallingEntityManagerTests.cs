@@ -1,13 +1,13 @@
 namespace BreakoutTests.GameComponentTests;
 
 using System.Numerics;
-using Breakout.Entities;
 using Breakout;
+using Breakout.Entities;
+using Breakout.Events;
+using Breakout.GameComponents;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
-using Breakout.Events;
-using Breakout.GameComponents;
 
 public class FallingEntityManagerTests {
     private FallingEntityManager manager;

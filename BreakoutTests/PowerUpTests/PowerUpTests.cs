@@ -1,11 +1,7 @@
 namespace BreakoutTests.PowerUpTests;
 
-using System.Numerics;
 using System.Collections.Generic;
-using NUnit.Framework;
-using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
-using DIKUArcade.Timers;
+using System.Numerics;
 using Breakout;
 using Breakout.Entities;
 using Breakout.Events;
@@ -13,8 +9,12 @@ using Breakout.Events.PowerUpEvents;
 using Breakout.GameComponents;
 using Breakout.GameComponents.PowerUps;
 using Breakout.GameComponents.PowerUps.ConcretePowerUps;
-using Breakout.Timers;
 using Breakout.Handlers;
+using Breakout.Timers;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
+using DIKUArcade.Timers;
+using NUnit.Framework;
 
 [TestFixture]
 public class PowerUpEffectsTests {

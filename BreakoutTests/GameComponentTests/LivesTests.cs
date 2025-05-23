@@ -1,11 +1,11 @@
 namespace BreakoutTests.GameComponentTests;
 
 using System.Numerics;
-using Breakout.GameComponents;
-using NUnit.Framework;
 using Breakout.Entities;
+using Breakout.GameComponents;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
+using NUnit.Framework;
 
 [TestFixture]
 public class LivesTest {

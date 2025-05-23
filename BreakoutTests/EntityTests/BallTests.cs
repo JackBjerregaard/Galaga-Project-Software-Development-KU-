@@ -93,39 +93,39 @@ public class BallTests {
         Assert.That(ballShape.Velocity.Y, Is.EqualTo(-initialVelocity.Y));
     }
 
-[Category("Specification S.2.1: Ball-Block Hit Detection")]
-[Test]
-public void BallBlockHitMethodCalledTest() {
-    var pointsManager = new PointsManager();
-    var blockShape = new StationaryShape(new Vector2(0.5f, 0.5f), new Vector2(0.1f, 0.05f));
-    var block = new Block(blockShape, new NoImage(), health: 1, value: 100);
-    blocks.AddEntity(block);
+    [Category("Specification S.2.1: Ball-Block Hit Detection")]
+    [Test]
+    public void BallBlockHitMethodCalledTest() {
+        var pointsManager = new PointsManager();
+        var blockShape = new StationaryShape(new Vector2(0.5f, 0.5f), new Vector2(0.1f, 0.05f));
+        var block = new Block(blockShape, new NoImage(), health: 1, value: 100);
+        blocks.AddEntity(block);
 
-    ballShape.Position = new Vector2(0.46f, 0.48f);  
-    ball.Activate(); 
-    ball.SetVelocity(new Vector2(0.015f, 0.0f));     
+        ballShape.Position = new Vector2(0.46f, 0.48f);
+        ball.Activate();
+        ball.SetVelocity(new Vector2(0.015f, 0.0f));
 
-    Console.WriteLine($"Ball active: {ball.IsActive}");
-    Console.WriteLine($"Ball position: ({ballShape.Position.X:F3}, {ballShape.Position.Y:F3})");
-    Console.WriteLine($"Block bounds: ({blockShape.Position.X:F3}, {blockShape.Position.Y:F3}) to ({blockShape.Position.X + blockShape.Extent.X:F3}, {blockShape.Position.Y + blockShape.Extent.Y:F3})");
+        Console.WriteLine($"Ball active: {ball.IsActive}");
+        Console.WriteLine($"Ball position: ({ballShape.Position.X:F3}, {ballShape.Position.Y:F3})");
+        Console.WriteLine($"Block bounds: ({blockShape.Position.X:F3}, {blockShape.Position.Y:F3}) to ({blockShape.Position.X + blockShape.Extent.X:F3}, {blockShape.Position.Y + blockShape.Extent.Y:F3})");
 
-    Assert.That(block.Health, Is.EqualTo(1));
-    Assert.That(block.IsDeleted(), Is.False);
-    Assert.That(pointsManager.TotalPoints, Is.EqualTo(0));
+        Assert.That(block.Health, Is.EqualTo(1));
+        Assert.That(block.IsDeleted(), Is.False);
+        Assert.That(pointsManager.TotalPoints, Is.EqualTo(0));
 
-    ball.BlockCollision(blocks, pointsManager);
+        ball.BlockCollision(blocks, pointsManager);
 
-    Console.WriteLine($"After collision - Block health: {block.Health}, Block deleted: {block.IsDeleted()}, Points: {pointsManager.TotalPoints}");
+        Console.WriteLine($"After collision - Block health: {block.Health}, Block deleted: {block.IsDeleted()}, Points: {pointsManager.TotalPoints}");
 
-    Assert.That(block.Health, Is.EqualTo(0), "Block should be destroyed");
-    Assert.That(block.IsDeleted(), Is.True, "Block should be deleted");
-    
-    if (pointsManager.TotalPoints != 100) {
-        Assert.Pass("Collision detection works, but point system needs debugging");
+        Assert.That(block.Health, Is.EqualTo(0), "Block should be destroyed");
+        Assert.That(block.IsDeleted(), Is.True, "Block should be deleted");
+
+        if (pointsManager.TotalPoints != 100) {
+            Assert.Pass("Collision detection works, but point system needs debugging");
+        }
+
+        Assert.That(pointsManager.TotalPoints, Is.EqualTo(100), "Points should be awarded");
     }
-    
-    Assert.That(pointsManager.TotalPoints, Is.EqualTo(100), "Points should be awarded");
-}
 
     [Category("Specification S.2.2: Ball-Block Collision Reflection")]
     [Test]
