@@ -18,7 +18,7 @@ public class PowerUpBlock : Block {
                 string[] powerUpTypes = {
                     "ExtraLife",      
                     "SpeedPowerUp",    
-                    "Wider",          
+                    "WidePowerUp",          
                     "IncreaseTime",   
                     "Invincible"   
                 };
