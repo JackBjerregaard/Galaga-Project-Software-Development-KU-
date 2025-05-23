@@ -88,6 +88,7 @@ public class GameRunning : IGameState {
         var backgroundImage = new Image("Breakout.Assets.Images.emptyPoint.png");
         pointsDisplay = new PointsDisplay(pointsManager, backgroundImage, shape);
 
+        fallingEntityManager = new FallingEntityManager();
         LoadLevel(LevelManager.GetCurrentLevel());
 
         timerText = new Text($"Time: {0}", new Vector2(0.05F, 0.95F), 0.40f);
@@ -97,7 +98,6 @@ public class GameRunning : IGameState {
         livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
 
-        fallingEntityManager = new FallingEntityManager();
 
         HazardHandler.Player = player;
         if (timer != null) {
@@ -123,50 +123,79 @@ public class GameRunning : IGameState {
     //-----------------------------------------------------
     // Level Management
     //-----------------------------------------------------
-    private void LoadLevel(string? levelPath) {
-        if (levelPath == null) {
-            LevelManager.ResetLevels();
-            var data = new GameOverData(pointsManager.TotalPoints, true);
-            stateMachine.SwitchState(GameStateType.GameOver, data);
-            return;
+private void LoadLevel(string? levelPath) {
+    if (levelPath == null) {
+        CleanupStateForTransition();
+        LevelManager.ResetLevels();
+        var data = new GameOverData(pointsManager.TotalPoints, true);
+        stateMachine.SwitchState(GameStateType.GameOver, data);
+        return;
+    }
+    
+    ResetAllPowerUps();
+    
+    var level = LevelParser.LoadLevel(levelPath);
+    blocks = BlocksPlacer.Place(level);
+
+    if (level.Metadata.ContainsKey("Time")) {
+        levelTime = int.Parse(level.Metadata["Time"]);
+        timer = new LevelTimer(levelTime);
+        HazardHandler.Timer = timer;
+        PowerUpHandler.Timer = timer; 
+    } else {
+        timer = null;
+    }
+}
+
+
+private void ResetAllPowerUps() {
+    if (player != null) {
+        player.ResetSpeedMultiplier();
+        player.SetInvincible(false);
+
+        if (player.Shape is DynamicShape shape) {
+            float originalWidth = 0.13f;
+            float currentCenter = shape.Position.X + shape.Extent.X / 2;
+            float newX = currentCenter - originalWidth / 2;
+            newX = Math.Clamp(newX, 0.0f, 1.0f - originalWidth);
+
+            shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
+            shape.Position = new Vector2(newX, shape.Position.Y);
         }
+    }
+
+    if (fallingEntityManager != null) {
+        fallingEntityManager.Reset();
+    }
+
+    if (balls != null) {
+        balls.ClearContainer();
+        CreateBall();
+    }
+    
+    gameStarted = false;
+
+    if (gameEventBus != null) {
+        gameEventBus.ProcessEvents();
+    }
+
+    Console.WriteLine("[GameRunning] All power-ups, entities, and balls reset");
+}
+    public void CleanupStateForTransition() {
+        gameEventBus.Unsubscribe<LoseLifeEvent>(OnLoseLifeEvent);
+        gameEventBus.Unsubscribe<SlownessEvent>(OnSlownessEvent);
+        gameEventBus.Unsubscribe<ReduceTimeEvent>(OnReduceTimeEvent);
+        gameEventBus.Unsubscribe<AddLivesEvent>(OnAddLivesEvent);
+        gameEventBus.Unsubscribe<AddTimeEvent>(OnAddTimeEvent);
+        gameEventBus.Unsubscribe<SpeedResetEvent>(OnSpeedResetEvent);
+        gameEventBus.Unsubscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
+        gameEventBus.Unsubscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
 
         ResetAllPowerUps();
 
-        var level = LevelParser.LoadLevel(levelPath);
-        blocks = BlocksPlacer.Place(level);
-
-        if (level.Metadata.ContainsKey("Time")) {
-            levelTime = int.Parse(level.Metadata["Time"]);
-            timer = new LevelTimer(levelTime);
-            HazardHandler.Timer = timer;
-        } else {
-            timer = null;
-        }
+        gameEventBus.ProcessEvents();
     }
 
-
-    private void ResetAllPowerUps() {
-        if (player != null) {
-            player.ResetSpeedMultiplier();
-
-            player.SetInvincible(false);
-
-            if (player.Shape is DynamicShape shape) {
-                float originalWidth = 0.13f; 
-                float currentCenter = shape.Position.X + shape.Extent.X / 2;
-                float newX = currentCenter - originalWidth / 2;
-                newX = Math.Clamp(newX, 0.0f, 1.0f - originalWidth);
-
-                shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
-                shape.Position = new Vector2(newX, shape.Position.Y);
-            }
-        }
-
-        gameEventBus.ProcessEvents(); 
-
-        Console.WriteLine("[GameRunning] All power-ups reset for new level");
-    }
     //-----------------------------------------------------
     // Timer Controls
     //-----------------------------------------------------
@@ -299,6 +328,7 @@ public class GameRunning : IGameState {
 
         if (!anyActiveBall && !livesHandler.IsPlayerDead()) {
             if (!livesHandler.HandleLivesLost(false)) {
+                CleanupStateForTransition();
                 LevelManager.ResetLevels();
                 var data = new GameOverData(pointsManager.TotalPoints, false);
                 stateMachine.SwitchState(GameStateType.GameOver, data);
@@ -343,6 +373,7 @@ public class GameRunning : IGameState {
 
 
         if (timer != null && timer.IsExpired()) {
+            CleanupStateForTransition(); 
             var data = new GameOverData(pointsManager.TotalPoints, false);
             stateMachine.SwitchState(GameStateType.GameOver, data);
         }
