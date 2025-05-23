@@ -247,8 +247,19 @@ public class GameRunning : IGameState {
     }
     private void OnResetPlayerWidthEvent(ResetPlayerWidthEvent evt) {
         if (evt.Player != null && evt.Player.Shape is DynamicShape shape) {
+            // Get current center of the player
+            float currentCenter = shape.Position.X + shape.Extent.X / 2;
+
+            // Calculate new position to maintain center when width changes
+            float newX = currentCenter - evt.OriginalWidth / 2;
+
+            // Ensure the new position keeps player within screen bounds
+            newX = Math.Clamp(newX, 0.0f, 1.0f - evt.OriginalWidth);
+
+            // Reset width and adjust position
             shape.Extent = new Vector2(evt.OriginalWidth, shape.Extent.Y);
-            shape.Position = evt.OriginalPosition;
+            shape.Position = new Vector2(newX, shape.Position.Y);
+
             Console.WriteLine("[GameRunning] Player width reset to normal");
         }
     }

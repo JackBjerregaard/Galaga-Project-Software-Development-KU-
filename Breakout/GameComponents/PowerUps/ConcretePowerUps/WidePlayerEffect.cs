@@ -40,7 +40,7 @@ public class WidePlayerEffect : IPowerUp {
 
             Console.WriteLine($"[WidePlayerEffect] isApplied - Player width increased by {scalar}x for {duration} seconds");
 
-            var resetEvent = new ResetPlayerWidthEvent(player, originalWidth, originalPosition);
+            var resetEvent = new ResetPlayerWidthEvent(player, originalWidth);
             var timePeriod = TimePeriod.NewSeconds(duration);
             BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, timePeriod);
         }
