@@ -9,6 +9,8 @@ using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
 using Breakout.Utilities;
+using Breakout.LevelLoader;
+
 public class MainMenu : IGameState {
     private Text newGame;
     private Text quit;
@@ -67,6 +69,7 @@ public class MainMenu : IGameState {
 
                 case KeyboardKey.Enter:
                     if (active == 0) {
+                        LevelManager.ResetLevels();
                         stateMachine.ActiveState = new GameRunning(stateMachine);
                     } else if (active == 1) {
                         Environment.Exit(0);
