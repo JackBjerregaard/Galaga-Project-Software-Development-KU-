@@ -39,9 +39,37 @@ To run the Unit Tests:
 ```bash
 dotnet test
 ```
+
+## How to play the game
+
+The game features a player-controlled paddle, a ball, and a series of blocks. Your goal is to destroy all the blocks on the screen before the timer runs out. You start with 3 lives, and you lose a life each time the last active ball hits the bottom of the screen.
+
+### Movement
+Use the left and right arrow keys to move the paddle:
+
+    - Left Arrow: Move paddle left
+
+    - Right Arrow: Move paddle right
+
+### Starting Game
+The ball begins positioned above the paddle. To launch the ball, press the spacebar.
+
+
+### Blocks
+There are various types of blocks:
+
+    - Some blocks have more health than others and require multiple hits.
+
+    - Others are indestructible.
+
+Destroying blocks awards points, displayed at the top center of the screen.
+
+Destroyed blocks may also spawn hazards or power-ups, described below.
+
+
 ## Hazards and Power-Ups
 
-Hazards and power-ups are special items that may drop when bricks are destroyed. They fall downward and interact with the paddle when caught.
+Hazards and power-ups may randomly drop when blocks are destroyed. They fall downward and activate when caught by the paddle.
 
 ### Hazards
 * Lose Life
@@ -60,7 +88,7 @@ Hazards and power-ups are special items that may drop when bricks are destroyed.
 
     Apperence: Vertical smoke pattern.
 
-    Effect: Halves your speed 
+    Effect: Halves the player's speed for a certain duration.
 
 ### Power-Ups
 * Extra Life
@@ -74,4 +102,23 @@ Hazards and power-ups are special items that may drop when bricks are destroyed.
     Apperance: A shield with a star in the middle.
 
     Effect: Makes the player immune from loosing life.
+
+* Extra Time
+
+    Apperance:
+
+    Effect: Adds 10 seconds to your timer.
+
+
+* Speed
+
+    Apperance: An hourglass with a ligtning in the middle
+
+    Effect: Doubles the speed of the player for a certain duration.
+
+* Wide
+
+    Apperance:
+
+    Effect: Doubles the width of the player for a certain duration.
 
