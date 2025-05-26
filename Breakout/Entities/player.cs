@@ -73,6 +73,14 @@ public class Player : Entity {
     public bool IsInvincible() {
         return isInvincible;
     }
+    public void ResetPosition() {
+        if (Shape is DynamicShape dynamicShape) {
+            float playerWidth = dynamicShape.Extent.X;
+            float centerX = 0.5f - playerWidth / 2.0f;
+            float bottomY = 0.1f;
+            dynamicShape.Position = new Vector2(centerX, bottomY);
+        }
+    }
 
     public void KeyHandler(KeyboardAction action, KeyboardKey key) {
         if (action == KeyboardAction.KeyPress) {

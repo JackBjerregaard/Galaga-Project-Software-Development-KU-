@@ -124,7 +124,7 @@ public class GameRunning : IGameState {
             return;
         }
 
-        ResetAllPowerUps();
+        ResetLevel();
 
         var level = LevelParser.LoadLevel(levelPath);
         blocks = BlocksPlacer.Place(level);
@@ -140,10 +140,11 @@ public class GameRunning : IGameState {
     }
 
 
-    private void ResetAllPowerUps() {
+    private void ResetLevel() {
         if (player != null) {
             player.ResetSpeedMultiplier();
             player.SetInvincible(false);
+            player.ResetPosition();
 
             if (player.Shape is DynamicShape shape) {
                 float originalWidth = 0.13f;
@@ -175,7 +176,7 @@ public class GameRunning : IGameState {
     }
     public void CleanupStateForTransition() {
         UnsubscribeFromEvents();
-        ResetAllPowerUps();
+        ResetLevel();
         gameEventBus.ProcessEvents();
     }
 
