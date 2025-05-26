@@ -1,4 +1,5 @@
 namespace BreakoutTests.EntityTests.BallTests;
+
 using System;
 using System.Numerics;
 using Breakout.Blocks;
@@ -127,33 +128,34 @@ public class BallTests {
         Assert.That(pointsManager.TotalPoints, Is.EqualTo(100), "Points should be awarded");
     }
 
-    [Category("Specification S.2.2: Ball-Block Collision Reflection")]
     [Test]
-    public void BallBlockCollisionDirectionTest() {
+    public void BallBlockCollisionDirectionTestHorizontal() {
         var blockShape = new StationaryShape(new Vector2(0.5f, 0.5f), new Vector2(0.1f, 0.05f));
         var block = new Block(blockShape, new NoImage(), health: 2, value: 100);
         blocks.AddEntity(block);
 
-        ballShape.Position = new Vector2(0.5f, 0.46f);
-        Vector2 initialVelocity = new Vector2(0, 0.015f);
-
-        ball.SetVelocity(initialVelocity);
-        ball.Activate();
-
-        ball.BlockCollision(blocks, new PointsManager());
-
-        Assert.That(ballShape.Velocity.Y, Is.LessThan(0));
-        Assert.That(Vector2.Dot(initialVelocity, ballShape.Velocity), Is.LessThan(0));
-
-        ballShape.Position = new Vector2(0.46f, 0.5f);
-        initialVelocity = new Vector2(0.015f, 0);
-
-        ball.SetVelocity(initialVelocity);
+        ballShape.Position = new Vector2(0.46f, 0.48f);
+        ball.SetVelocity(new Vector2(0.015f, 0.0f));
         ball.Activate();
 
         ball.BlockCollision(blocks, new PointsManager());
 
         Assert.That(ballShape.Velocity.X, Is.LessThan(0));
+    }
+
+    [Test]
+    public void BallBlockCollisionDirectionTestVertical() {
+        var blockShape = new StationaryShape(new Vector2(0.5f, 0.5f), new Vector2(0.1f, 0.05f));
+        var block = new Block(blockShape, new NoImage(), health: 2, value: 100);
+        blocks.AddEntity(block);
+
+        ballShape.Position = new Vector2(0.52f, 0.46f);
+        ball.SetVelocity(new Vector2(0.0f, 0.015f));
+        ball.Activate();
+
+        ball.BlockCollision(blocks, new PointsManager());
+
+        Assert.That(ballShape.Velocity.Y, Is.LessThan(0));
     }
 
     [Category("Specification S.3.1 & S.3.2: Constant Ball Speed")]
