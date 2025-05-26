@@ -105,7 +105,9 @@ Hazards and power-ups may randomly drop when blocks are destroyed. They fall dow
 
 * Extra Time
 
-    Apperance:
+    Apperance: An hourglass with a plus icon. 
+
+   
 
     Effect: Adds 10 seconds to your timer.
 
@@ -118,7 +120,7 @@ Hazards and power-ups may randomly drop when blocks are destroyed. They fall dow
 
 * Wide
 
-    Apperance:
+    Apperance: Double sided horizontal arrow with a plus icon
 
     Effect: Doubles the width of the player for a certain duration.
 
