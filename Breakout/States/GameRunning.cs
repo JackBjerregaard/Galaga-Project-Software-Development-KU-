@@ -61,15 +61,7 @@ public class GameRunning : IGameState {
         this.stateMachine = stateMachine;
 
         gameEventBus = BreakoutBus.GetBus();
-        gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLifeEvent);
-        gameEventBus.Subscribe<SlownessEvent>(OnSlownessEvent);
-        gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
-
-        gameEventBus.Subscribe<AddLivesEvent>(OnAddLivesEvent);
-        gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
-        gameEventBus.Subscribe<SpeedResetEvent>(OnSpeedResetEvent);
-        gameEventBus.Subscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
-        gameEventBus.Subscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
+        SubscribeToEvents();
 
         float playerWidth = 0.13f;
         float centerX = 0.5f - playerWidth / 2.0f;
@@ -182,17 +174,8 @@ public class GameRunning : IGameState {
         Console.WriteLine("[GameRunning] All power-ups, entities, and balls reset");
     }
     public void CleanupStateForTransition() {
-        gameEventBus.Unsubscribe<LoseLifeEvent>(OnLoseLifeEvent);
-        gameEventBus.Unsubscribe<SlownessEvent>(OnSlownessEvent);
-        gameEventBus.Unsubscribe<ReduceTimeEvent>(OnReduceTimeEvent);
-        gameEventBus.Unsubscribe<AddLivesEvent>(OnAddLivesEvent);
-        gameEventBus.Unsubscribe<AddTimeEvent>(OnAddTimeEvent);
-        gameEventBus.Unsubscribe<SpeedResetEvent>(OnSpeedResetEvent);
-        gameEventBus.Unsubscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
-        gameEventBus.Unsubscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
-
+        UnsubscribeFromEvents();
         ResetAllPowerUps();
-
         gameEventBus.ProcessEvents();
     }
 
@@ -311,6 +294,27 @@ public class GameRunning : IGameState {
 
             Console.WriteLine("[GameRunning] Player width reset to normal");
         }
+    }
+    private void SubscribeToEvents() {
+        gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLifeEvent);
+        gameEventBus.Subscribe<SlownessEvent>(OnSlownessEvent);
+        gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
+        gameEventBus.Subscribe<AddLivesEvent>(OnAddLivesEvent);
+        gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
+        gameEventBus.Subscribe<SpeedResetEvent>(OnSpeedResetEvent);
+        gameEventBus.Subscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
+        gameEventBus.Subscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
+    }
+
+    private void UnsubscribeFromEvents() {
+        gameEventBus.Unsubscribe<LoseLifeEvent>(OnLoseLifeEvent);
+        gameEventBus.Unsubscribe<SlownessEvent>(OnSlownessEvent);
+        gameEventBus.Unsubscribe<ReduceTimeEvent>(OnReduceTimeEvent);
+        gameEventBus.Unsubscribe<AddLivesEvent>(OnAddLivesEvent);
+        gameEventBus.Unsubscribe<AddTimeEvent>(OnAddTimeEvent);
+        gameEventBus.Unsubscribe<SpeedResetEvent>(OnSpeedResetEvent);
+        gameEventBus.Unsubscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
+        gameEventBus.Unsubscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
     }
     //-----------------------------------------------------
     // Life Management

@@ -1,4 +1,4 @@
-namespace BreakoutTests.EntityTests;
+namespace BreakoutTests.EntityTests.BallTests;
 using System;
 using System.Numerics;
 using Breakout.Blocks;
