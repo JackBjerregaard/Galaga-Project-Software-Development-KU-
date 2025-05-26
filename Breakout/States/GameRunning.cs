@@ -123,64 +123,64 @@ public class GameRunning : IGameState {
     //-----------------------------------------------------
     // Level Management
     //-----------------------------------------------------
-private void LoadLevel(string? levelPath) {
-    if (levelPath == null) {
-        CleanupStateForTransition();
-        LevelManager.ResetLevels();
-        var data = new GameOverData(pointsManager.TotalPoints, true);
-        stateMachine.SwitchState(GameStateType.GameOver, data);
-        return;
-    }
-    
-    ResetAllPowerUps();
-    
-    var level = LevelParser.LoadLevel(levelPath);
-    blocks = BlocksPlacer.Place(level);
+    private void LoadLevel(string? levelPath) {
+        if (levelPath == null) {
+            CleanupStateForTransition();
+            LevelManager.ResetLevels();
+            var data = new GameOverData(pointsManager.TotalPoints, true);
+            stateMachine.SwitchState(GameStateType.GameOver, data);
+            return;
+        }
 
-    if (level.Metadata.ContainsKey("Time")) {
-        levelTime = int.Parse(level.Metadata["Time"]);
-        timer = new LevelTimer(levelTime);
-        HazardHandler.Timer = timer;
-        PowerUpHandler.Timer = timer; 
-    } else {
-        timer = null;
-    }
-}
+        ResetAllPowerUps();
 
+        var level = LevelParser.LoadLevel(levelPath);
+        blocks = BlocksPlacer.Place(level);
 
-private void ResetAllPowerUps() {
-    if (player != null) {
-        player.ResetSpeedMultiplier();
-        player.SetInvincible(false);
-
-        if (player.Shape is DynamicShape shape) {
-            float originalWidth = 0.13f;
-            float currentCenter = shape.Position.X + shape.Extent.X / 2;
-            float newX = currentCenter - originalWidth / 2;
-            newX = Math.Clamp(newX, 0.0f, 1.0f - originalWidth);
-
-            shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
-            shape.Position = new Vector2(newX, shape.Position.Y);
+        if (level.Metadata.ContainsKey("Time")) {
+            levelTime = int.Parse(level.Metadata["Time"]);
+            timer = new LevelTimer(levelTime);
+            HazardHandler.Timer = timer;
+            PowerUpHandler.Timer = timer;
+        } else {
+            timer = null;
         }
     }
 
-    if (fallingEntityManager != null) {
-        fallingEntityManager.Reset();
-    }
 
-    if (balls != null) {
-        balls.ClearContainer();
-        CreateBall();
-    }
-    
-    gameStarted = false;
+    private void ResetAllPowerUps() {
+        if (player != null) {
+            player.ResetSpeedMultiplier();
+            player.SetInvincible(false);
 
-    if (gameEventBus != null) {
-        gameEventBus.ProcessEvents();
-    }
+            if (player.Shape is DynamicShape shape) {
+                float originalWidth = 0.13f;
+                float currentCenter = shape.Position.X + shape.Extent.X / 2;
+                float newX = currentCenter - originalWidth / 2;
+                newX = Math.Clamp(newX, 0.0f, 1.0f - originalWidth);
 
-    Console.WriteLine("[GameRunning] All power-ups, entities, and balls reset");
-}
+                shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
+                shape.Position = new Vector2(newX, shape.Position.Y);
+            }
+        }
+
+        if (fallingEntityManager != null) {
+            fallingEntityManager.Reset();
+        }
+
+        if (balls != null) {
+            balls.ClearContainer();
+            CreateBall();
+        }
+
+        gameStarted = false;
+
+        if (gameEventBus != null) {
+            gameEventBus.ProcessEvents();
+        }
+
+        Console.WriteLine("[GameRunning] All power-ups, entities, and balls reset");
+    }
     public void CleanupStateForTransition() {
         gameEventBus.Unsubscribe<LoseLifeEvent>(OnLoseLifeEvent);
         gameEventBus.Unsubscribe<SlownessEvent>(OnSlownessEvent);
@@ -373,7 +373,7 @@ private void ResetAllPowerUps() {
 
 
         if (timer != null && timer.IsExpired()) {
-            CleanupStateForTransition(); 
+            CleanupStateForTransition();
             var data = new GameOverData(pointsManager.TotalPoints, false);
             stateMachine.SwitchState(GameStateType.GameOver, data);
         }
