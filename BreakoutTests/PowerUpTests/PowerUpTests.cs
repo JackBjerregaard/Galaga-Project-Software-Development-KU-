@@ -28,6 +28,7 @@ public class PowerUpEffectsTests {
     [SetUp]
     public void SetUp() {
         BreakoutBus.ResetBus();
+        WidePlayerEffect.ResetEffect();
 
         player = new Player(
             new DynamicShape(new Vector2(0.435f, 0.1f), new Vector2(0.13f, 0.02f)),
