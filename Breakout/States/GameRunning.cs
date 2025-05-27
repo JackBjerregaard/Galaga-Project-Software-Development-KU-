@@ -147,9 +147,7 @@ public class GameRunning : IGameState {
 
             if (player.Shape is DynamicShape shape) {
                 float originalWidth = 0.13f;
-                float currentCenter = shape.Position.X + shape.Extent.X / 2;
-                float newX = currentCenter - originalWidth / 2;
-                newX = Math.Clamp(newX, 0.0f, 1.0f - originalWidth);
+                float newX = 0.5f - originalWidth/2;
 
                 shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
                 shape.Position = new Vector2(newX, shape.Position.Y);

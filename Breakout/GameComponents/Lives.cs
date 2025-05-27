@@ -57,9 +57,6 @@ public class Lives {
             return;
         }
 
-        if (justLostLife)
-            return;
-
         lives -= 1;
         if (lives < 0) {
             lives = 0;
