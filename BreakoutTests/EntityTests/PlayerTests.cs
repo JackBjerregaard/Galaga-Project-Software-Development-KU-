@@ -134,7 +134,7 @@ public class TestsPlayer {
     // Testing to verify that speedMultiplier increases movement speed
     public void SpeedMultiplierAffectsVelocity() {
         testPlayer.SetMoveRight(true);
-        testPlayer.SetSpeedMultiplier(2.0f);
+        testPlayer.SpeedScalar = 2.0f;
         var initialX = testPlayer.GetPosition().X;
 
         testPlayer.Move();
@@ -145,10 +145,10 @@ public class TestsPlayer {
     [Test]
     // Testing that calling ResetSpeedMultiplier resets the multiplier to 1.0
     public void ResetSpeedMultiplierWorks() {
-        testPlayer.SetSpeedMultiplier(3.0f);
+        testPlayer.SpeedScalar = 3.0f;
         testPlayer.ResetSpeedMultiplier();
 
-        Assert.That(testPlayer.GetSpeedMultiplier(), Is.EqualTo(1.0f), "Speed multiplier not reset properly");
+        Assert.That(testPlayer.SpeedScalar, Is.EqualTo(1.0f), "Speed multiplier not reset properly");
     }
 
     [Test]

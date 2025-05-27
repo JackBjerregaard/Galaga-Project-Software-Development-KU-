@@ -11,14 +11,19 @@ public class Player : Entity {
 
     private const float MOVEMENT_SPEED = 0.015f;
     private float speedMultiplier = 1.0f;
-
     private float moveLeft = 0.0f;
     private float moveRight = 0.0f;
+    public float SpeedScalar {
+        get => speedMultiplier;
+        set {
+            speedMultiplier = value;
+            UpdateVelocity();
+        }
+    }
 
     private bool isInvincible = false;
 
     public Player(DynamicShape shape, IBaseImage image) : base(shape, image) {
-        //base entity
     }
 
     public void Move() {
@@ -41,12 +46,7 @@ public class Player : Entity {
         UpdateVelocity();
     }
 
-    public void SetSpeedMultiplier(float multiplier) {
-        speedMultiplier = multiplier;
-        UpdateVelocity();
-    }
-
-    public void UpdateVelocity() {
+    private void UpdateVelocity() {
         if (Shape is DynamicShape dynamicShape) {
             float baseVelocity = moveLeft + moveRight;
             dynamicShape.Velocity = new Vector2(baseVelocity * speedMultiplier, dynamicShape.Velocity.Y);
@@ -54,11 +54,7 @@ public class Player : Entity {
     }
 
     public void ResetSpeedMultiplier() {
-        SetSpeedMultiplier(1.0f);
-    }
-
-    public float GetSpeedMultiplier() {
-        return speedMultiplier;
+        SpeedScalar = 1.0f;
     }
 
     public Vector2 GetPosition() {
@@ -76,7 +72,7 @@ public class Player : Entity {
     public void ResetPosition() {
         if (Shape is DynamicShape dynamicShape) {
             float playerWidth = dynamicShape.Extent.X;
-            float centerX = 0.5f - playerWidth / 2.0f;
+            float centerX = Utilities.ShapeUtils.GetCentreX(Shape);
             float bottomY = 0.1f;
             dynamicShape.Position = new Vector2(centerX, bottomY);
         }

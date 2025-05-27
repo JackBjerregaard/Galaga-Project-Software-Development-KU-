@@ -33,7 +33,7 @@ public class DoubleSpeedEffect : IPowerUp {
 
         var originalVelocity = player.Shape.AsDynamicShape().Velocity;
 
-        player.SetSpeedMultiplier(speedFactor);
+        player.SpeedScalar = 2.0f;
         Console.WriteLine($"[DoubleSpeedEffect] Speed boost applied: multiplier set to {speedFactor}");
 
         var resetEvent = new SpeedResetEvent(player);
@@ -41,6 +41,4 @@ public class DoubleSpeedEffect : IPowerUp {
         BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, timePeriod);
     }
 
-    public void Deactivate() {
-    }
 }
