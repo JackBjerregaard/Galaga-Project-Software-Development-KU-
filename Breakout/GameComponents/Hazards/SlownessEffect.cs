@@ -30,7 +30,7 @@ public class SlownessEffect : IHazardEffect {
         }
         var originalVelocity = player.Shape.AsDynamicShape().Velocity;
 
-        player.SetSpeedMultiplier(slowFactor);
+        player.SpeedScalar = 0.5f;
         Console.WriteLine($"Slowness applied: speed multiplier set to {slowFactor}");
 
         var resetEvent = new SlownessEvent(player, originalVelocity.X);

@@ -33,7 +33,7 @@ public class HazardEffectsTests {
         var slowEffect = new SlownessEffect(0.5f, 1f); // 50% slow
         slowEffect.Apply(player, gameTimer);
 
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.0001f));
+        Assert.That(player.SpeedScalar, Is.EqualTo(0.5f).Within(0.0001f));
     }
 
     [Test]
@@ -48,7 +48,7 @@ public class HazardEffectsTests {
         var slowEffect = new SlownessEffect(0.5f, 1f);
         slowEffect.Apply(player, gameTimer);
 
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.001f));
+        Assert.That(player.SpeedScalar, Is.EqualTo(0.5f).Within(0.001f));
 
         System.Threading.Thread.Sleep(1000);    // Makes the test sleep for 1 sec before continuing
                                                 // Did this since it is a timed event and ProcessEvent work immediately
@@ -58,6 +58,7 @@ public class HazardEffectsTests {
         Assert.That(resetEvent, Is.Not.Null);
         Assert.That(resetEvent!.OriginalVelocity, Is.EqualTo(initialVelocity));
     }
+
     [Test]
     // This test verifies if SlownessEvent has the correct duration of event
     public void SlownessEffect_EventWithCorrectDuration() {
@@ -65,21 +66,21 @@ public class HazardEffectsTests {
         SlownessEvent? resetEvent = null;
         BreakoutBus.GetBus().Subscribe<SlownessEvent>(evt => {
             resetEvent = evt;
-            evt.Player.SetSpeedMultiplier(1.0f);
+            evt.Player.SpeedScalar = 1.0f;
         });
 
         player.Shape.AsDynamicShape().Velocity = new Vector2(10f, 0f);
         var slowEffect = new SlownessEffect(0.5f, duration);
         slowEffect.Apply(player, gameTimer);
 
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.001f));
+        Assert.That(player.SpeedScalar, Is.EqualTo(0.5f).Within(0.001f));
 
         System.Threading.Thread.Sleep((int) (duration * 1000 + 100));
 
         BreakoutBus.GetBus().ProcessEvents();
 
         Assert.That(resetEvent, Is.Not.Null);
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(1f).Within(0.001f));
+        Assert.That(player.SpeedScalar, Is.EqualTo(1f).Within(0.001f));
     }
 
     [Test]
@@ -277,6 +278,6 @@ public class HazardEffectsTests {
 
         effect.Apply(player, gameTimer);
 
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(0.5f).Within(0.001f));
+        Assert.That(player.SpeedScalar, Is.EqualTo(0.5f).Within(0.001f));
     }
 }

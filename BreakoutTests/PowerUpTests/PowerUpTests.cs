@@ -142,13 +142,13 @@ public class PowerUpEffectsTests {
 
     [Test]
     public void DoubleSpeedEffect_IncreasesPlayerSpeed() {
-        float originalSpeed = player.GetSpeedMultiplier();
+        float originalSpeed = player.SpeedScalar;
         float expectedMultiplier = 2.0f;
         var effect = new DoubleSpeedEffect(expectedMultiplier, 10.0f);
 
         effect.applyPowerUp(player, balls, null);
 
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(expectedMultiplier));
+        Assert.That(player.SpeedScalar, Is.EqualTo(expectedMultiplier));
     }
 
     [Test]
@@ -172,16 +172,16 @@ public class PowerUpEffectsTests {
 
     [Test]
     public void DoubleSpeedEffect_ReturnsToNormalSpeedWhenDeactivated() {
-        float originalSpeed = player.GetSpeedMultiplier();
+        float originalSpeed = player.SpeedScalar;
         float speedMultiplier = 2.0f;
         var effect = new DoubleSpeedEffect(speedMultiplier, 10.0f);
 
         effect.applyPowerUp(player, balls, null);
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(speedMultiplier));
+        Assert.That(player.SpeedScalar, Is.EqualTo(speedMultiplier));
 
         player.ResetSpeedMultiplier();
 
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(originalSpeed));
+        Assert.That(player.SpeedScalar, Is.EqualTo(originalSpeed));
     }
 
     [Test]
@@ -220,7 +220,7 @@ public class PowerUpEffectsTests {
         BreakoutBus.GetBus().ProcessEvents();
 
         Assert.That(resetEventCount, Is.EqualTo(0));
-        Assert.That(player.GetSpeedMultiplier(), Is.EqualTo(speedMultiplier));
+        Assert.That(player.SpeedScalar, Is.EqualTo(speedMultiplier));
     }
 
     [Test]
