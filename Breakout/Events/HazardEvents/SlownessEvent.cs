@@ -1,4 +1,4 @@
-namespace Breakout.Events;
+namespace Breakout.Events.HazardEvents;
 
 using Breakout.Entities;
 public class SlownessEvent {

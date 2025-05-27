@@ -3,7 +3,6 @@ namespace Breakout.Handlers;
 using System.Numerics;
 using Breakout.Entities;
 using Breakout.Events;
-using Breakout.Events.PowerUpEvents;
 using Breakout.GameComponents.PowerUps;
 using Breakout.Timers;
 using DIKUArcade.Entities;

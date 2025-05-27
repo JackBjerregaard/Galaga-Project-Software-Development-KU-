@@ -3,7 +3,7 @@ namespace Breakout.GameComponents.Hazards;
 using System;
 using System.Numerics;
 using Breakout;
-using Breakout.Events;
+using Breakout.Events.HazardEvents;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 

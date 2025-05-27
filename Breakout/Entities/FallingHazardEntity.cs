@@ -9,7 +9,6 @@ public class FallingHazardEntity : FallingEntity {
     public string Type {
         get;
     }
-    private bool collected = false;
 
     public FallingHazardEntity(Vector2 position, Vector2 extent, IBaseImage image, string type)
         : base(new DynamicShape(position, extent), image) {

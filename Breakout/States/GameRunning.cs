@@ -6,8 +6,8 @@ using Breakout.Blocks;
 using Breakout.Entities;
 using Breakout.Events;
 using Breakout.Events.PowerUpEvents;
+using Breakout.Events.HazardEvents;
 using Breakout.GameComponents;
-using Breakout.GameComponents.Hazards;
 using Breakout.Handlers;
 using Breakout.LevelLoader;
 using Breakout.PlayerRewards;
@@ -18,6 +18,7 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
+
 
 public class GameRunning : IGameState {
     //-----------------------------------------------------
@@ -50,9 +51,7 @@ public class GameRunning : IGameState {
     private Text timerText;
     private Lives livesHandler;
     private Text livesText;
-    private float timeSinceLastLifeLoss = 0f;
-    private float timeEventCooldown = 0.2f;
-    private float timeSinceLastTimeEvent = 0f;
+
 
     //-----------------------------------------------------
     // Constructor and Initialization
@@ -202,27 +201,18 @@ public class GameRunning : IGameState {
     // Event Handlers
     //-----------------------------------------------------
     private void OnReduceTimeEvent(ReduceTimeEvent evt) {
-        if (timeSinceLastTimeEvent >= timeEventCooldown) {
             timer?.ReduceTime(evt.SecondsToReduce);
             Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
-            timeSinceLastTimeEvent = 0f;
-        } else {
-            Console.WriteLine("[ReduceTimeEvent] Ignored due to cooldown");
         }
-    }
     private void OnAddTimeEvent(AddTimeEvent evt) {
-        if (timeSinceLastTimeEvent >= timeEventCooldown) {
             if (timer != null) {
                 timer.AddTime(evt.SecondsToAdd);
                 Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
             } else {
                 Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
             }
-            timeSinceLastTimeEvent = 0f;
-        } else {
-            Console.WriteLine("[AddTimeEvent] Ignored due to cooldown");
-        }
     }
+
 
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
@@ -385,13 +375,7 @@ public class GameRunning : IGameState {
         if (timer != null) {
             timerText.SetText($"Time: {timer.GetRemainingSeconds()}");
         }
-        float deltaTime = 0.016f;
-        timeSinceLastTimeEvent += deltaTime;
-        timeSinceLastLifeLoss += deltaTime;
-        if (timeSinceLastLifeLoss > 0.1f) {
-            livesHandler.ResetLife();
-            timeSinceLastLifeLoss = 0f;
-        }
+
         CheckLives();
         fallingEntityManager.Update(player);
         if (BlockCounter.CountDestroyableBlocks(blocks) == 0) {

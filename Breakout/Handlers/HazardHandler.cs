@@ -7,7 +7,7 @@ using Breakout.GameComponents.Hazards;
 using Breakout.Timers;
 using DIKUArcade.Timers;
 
-public class HazardHandler {
+public static class HazardHandler {
     private static readonly HazardFactory hazardFactory = new HazardFactory();
 
     public static Player? Player {

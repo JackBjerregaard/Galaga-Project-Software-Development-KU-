@@ -1,4 +1,4 @@
-namespace Breakout.Events;
+namespace Breakout.Events.HazardEvents;
 
 public class LoseLifeEvent {
     public int LivesLost {

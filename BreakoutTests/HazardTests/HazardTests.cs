@@ -3,7 +3,7 @@ namespace BreakoutTests.HazardTests;
 using System.Numerics;
 using Breakout;
 using Breakout.Entities;
-using Breakout.Events;
+using Breakout.Events.HazardEvents;
 using Breakout.GameComponents.Hazards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
@@ -175,7 +175,7 @@ public class HazardEffectsTests {
     }
 
     [Test]
-    // This test verifies that LoseLifeEffect with a another value 
+    // This test verifies that LoseLifeEffect with a another value
     // causes the player to lose the specified number of lives.
     public void LoseLifeEffect_RegisterLoseLifeEvent_WithCustomLivesLost() {
         LoseLifeEvent? loseLifeEvent = null;

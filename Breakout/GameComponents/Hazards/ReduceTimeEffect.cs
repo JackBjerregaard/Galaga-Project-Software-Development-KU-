@@ -2,7 +2,7 @@ namespace Breakout.GameComponents.Hazards;
 
 using Breakout;
 using Breakout.Entities;
-using Breakout.Events;
+using Breakout.Events.HazardEvents;
 using DIKUArcade.Timers;
 
 public class ReduceTimeEffect : IHazardEffect {

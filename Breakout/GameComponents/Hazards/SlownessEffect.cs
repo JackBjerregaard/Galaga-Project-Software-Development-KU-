@@ -1,11 +1,8 @@
 namespace Breakout.GameComponents.Hazards;
 
-using System.Numerics;
 using Breakout;
 using Breakout.Entities;
-using Breakout.Events;
-using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
+using Breakout.Events.HazardEvents;
 using DIKUArcade.Timers;
 
 public class SlownessEffect : IHazardEffect {

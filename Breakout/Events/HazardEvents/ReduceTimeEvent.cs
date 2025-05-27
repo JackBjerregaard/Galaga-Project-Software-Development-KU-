@@ -1,4 +1,4 @@
-namespace Breakout.Events;
+namespace Breakout.Events.HazardEvents;
 
 public class ReduceTimeEvent {
     public int SecondsToReduce {
