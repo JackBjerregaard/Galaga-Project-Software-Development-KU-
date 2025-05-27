@@ -114,8 +114,8 @@ public class GameRunning : IGameState {
     //-----------------------------------------------------
     // Level Management
     //-----------------------------------------------------
-    private void LoadLevel(string? levelPath) {
-        if (levelPath == null) {
+    private void LoadLevel(Level? level) {
+        if (level == null) {
             CleanupStateForTransition();
             LevelManager.ResetLevels();
             var data = new GameOverData(pointsManager.TotalPoints, true);
@@ -125,7 +125,6 @@ public class GameRunning : IGameState {
 
         ResetLevel();
 
-        var level = LevelParser.LoadLevel(levelPath);
         blocks = BlocksPlacer.Place(level);
 
         if (level.Metadata.ContainsKey("Time")) {
@@ -282,7 +281,7 @@ public class GameRunning : IGameState {
             shape.Extent = new Vector2(evt.OriginalWidth, shape.Extent.Y);
             shape.Position = new Vector2(newX, shape.Position.Y);
 
-            WidePlayerEffect.ResetEffect(); 
+            WidePlayerEffect.ResetEffect();
 
             Console.WriteLine("[GameRunning] Player width reset to normal");
         }

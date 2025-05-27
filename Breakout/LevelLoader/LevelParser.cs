@@ -1,4 +1,4 @@
-namespace Breakout.LevelLoader;
+/* namespace Breakout.LevelLoader;
 
 using System.IO;
 using System.Reflection;
@@ -104,4 +104,4 @@ public static class LevelParser {
         return legend;
     }
 
-}
+} */
