@@ -1,16 +1,21 @@
 namespace BreakoutTests.LevelLoadingTests;
 
 using System.IO;
-using Breakout.Blocks;
 using Breakout.LevelLoader;
 using NUnit.Framework;
 
 [TestFixture]
 public class LevelLoadingTests {
+    private ILevelLoader loader;
+    [SetUp]
+    public void SetUp() {
+        loader = new EmbeddedTxtLoader();
+    }
 
     [Test]
     public void LoadLevel_MetaDataDifference() {
-        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference.txt");
+        // Should parse multiple metadata fields correctly
+        var level = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference.txt");
 
         Assert.That(level.Metadata.ContainsKey("Name"));
         Assert.That(level.Metadata.ContainsKey("TimeLimit"));
@@ -20,7 +25,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_MetaDataDifference2() {
-        var level2 = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference2.txt");
+        // Should handle missing optional metadata fields
+        var level2 = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference2.txt");
 
         Assert.That(level2.Metadata.ContainsKey("Name"));
         Assert.That(level2.Metadata.ContainsKey("TimeLimit"), Is.False);
@@ -29,7 +35,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_MetaDataDifference3() {
-        var level3 = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference3.txt");
+        // Should parse additional metadata fields if present
+        var level3 = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_MetaDataDifference3.txt");
 
         Assert.That(level3.Metadata.ContainsKey("Name"));
         Assert.That(level3.Metadata.ContainsKey("TimeLimit"));
@@ -39,7 +46,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_StoringDataCorrectly() {
-        var level4 = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_StoringDataCorrectly.txt");
+        // Should parse map, metadata, and legend correctly and fully
+        var level4 = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_StoringDataCorrectly.txt");
 
         Assert.That(level4.Map, Is.Not.Null);
         Assert.That(level4.Map.Length, Is.EqualTo(6));
@@ -61,7 +69,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleEmptyFile() {
-        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_Empty.txt");
+        // Should return empty map, metadata, and legend for empty file
+        var level = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_Empty.txt");
 
         Assert.That(level, Is.Not.Null);
         Assert.That(level.Metadata, Is.Empty);
@@ -71,7 +80,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat() {
-        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat.txt");
+        // Should tolerate partial formatting errors (missing sections)
+        var level = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat.txt");
 
         Assert.That(level.Map.Length, Is.EqualTo(0));
         Assert.That(level.Metadata, Is.Empty);
@@ -80,7 +90,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat2() {
-        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat2.txt");
+        // Should return empty level when format is completely invalid
+        var level = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat2.txt");
 
         Assert.That(level.Metadata, Is.Empty);
         Assert.That(level.Legend, Is.Empty);
@@ -89,7 +100,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat3() {
-        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat3.txt");
+        // Should load level with incomplete metadata
+        var level = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat3.txt");
 
         Assert.That(level.Metadata.ContainsKey("Author"), Is.True);
         Assert.That(level.Metadata.ContainsKey("Name"), Is.False);
@@ -98,7 +110,8 @@ public class LevelLoadingTests {
 
     [Test]
     public void LoadLevel_HandleInvalidFormat4() {
-        var level = LevelParser.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat4.txt");
+        // Should parse legend correctly even if other sections fail
+        var level = loader.LoadLevel("BreakoutTests.Assets.Levels.test_Level_InvalidFormat4.txt");
 
         Assert.That(level.Legend.Count, Is.EqualTo(2));
         Assert.That(level.Legend.ContainsKey('%'));
@@ -106,8 +119,9 @@ public class LevelLoadingTests {
     }
     [Test]
     public void LoadLevel_ThrowsFileNotFoundException_ForMissingFile() {
+        // Should throw exception if file does not exist
         Assert.Throws<FileNotFoundException>(() => {
-            LevelParser.LoadLevel("BreakoutTests.Assets.Levels.non_existent.txt");
+            loader.LoadLevel("BreakoutTests.Assets.Levels.non_existent.txt");
         });
     }
 }

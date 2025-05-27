@@ -1,7 +1,5 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using System.IO;
-using System.Linq;
 using System.Numerics;
 using Breakout.Blocks;
 using Breakout.Blocks.Types;
