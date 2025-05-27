@@ -9,11 +9,15 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.Timers;
 using NUnit.Framework;
+using Breakout.Handlers;
+using Breakout.Timers;
+using Breakout.Events;
+
 
 [TestFixture]
 public class HazardEffectsTests {
     private Player player;
-    private GameTimer gameTimer;
+    private LevelTimer gameTimer;
 
     [SetUp]
     public void SetUp() {
@@ -23,7 +27,7 @@ public class HazardEffectsTests {
             new DynamicShape(new Vector2(0.435f, 0.1f), new Vector2(0.13f, 0.02f)),
             new NoImage());
 
-        gameTimer = new GameTimer();
+        gameTimer = new LevelTimer(60);
     }
 
     [Test]
@@ -120,17 +124,24 @@ public class HazardEffectsTests {
     [Test]
     // This test verifies that applying ReduceTimeEffect triggers a ReduceTimeEvent with the correct time value
     public void ReduceTimeEffect_RegisterReduceTimeEvent() {
+        int eventCount = 0;
         ReduceTimeEvent? reduceEvent = null;
-        BreakoutBus.GetBus().Subscribe<ReduceTimeEvent>(evt => reduceEvent = evt);
+        BreakoutBus.GetBus().Subscribe<ReduceTimeEvent>(evt => {
+            reduceEvent = evt;
+            eventCount++;
+        });
 
         var reduceEffect = new ReduceTimeEffect(10);
         reduceEffect.Apply(player, gameTimer);
+        reduceEffect.Apply(player, gameTimer);  // Should be ignored (since second call)
 
         BreakoutBus.GetBus().ProcessEvents();
 
         Assert.That(reduceEvent, Is.Not.Null);
         Assert.That(reduceEvent!.SecondsToReduce, Is.EqualTo(10));
+        Assert.That(eventCount, Is.EqualTo(1));
     }
+
     [Test]
     // This test verifies that ReduceTimeEffect does not allow negative reductions and
     // that zero or positive numbers work as expected
@@ -279,5 +290,19 @@ public class HazardEffectsTests {
         effect.Apply(player, gameTimer);
 
         Assert.That(player.SpeedScalar, Is.EqualTo(0.5f).Within(0.001f));
+    }
+
+    [Test]
+    // This test verifies that HandleHazardCollected creates a hazard via the factory 
+    // and applies its effect to the player.
+    public void HandleHazardCollected_CreatesHazardAndAppliesEffect() {
+        HazardHandler.Player = player;  // Use a test player instance
+        HazardHandler.Timer = gameTimer;  // Use a test timer instance
+
+        var evt = new HazardCollectedEvent("Slowness");
+
+        HazardHandler.HandleHazardCollected(evt);
+
+        Assert.That(player.SpeedScalar, Is.EqualTo(0.5f).Within(0.01f));  // Assuming SlownessEffect halves speed
     }
 }
