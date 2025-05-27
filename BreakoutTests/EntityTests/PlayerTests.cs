@@ -199,4 +199,30 @@ public class TestsPlayer {
 
         Assert.That(afterMoveX, Is.EqualTo(afterReleaseX), "Player continued moving after key release");
     }
+
+    [Test]
+    // Testing the simulation of the player relesing the Left arrow key after having moved left
+    public void KeyHandler_ReleasesLeftKey_StopsLeftMovement() {
+        testPlayer.SetMoveLeft(true); // start moving
+        var posBefore = testPlayer.GetPosition().X;
+
+        testPlayer.KeyHandler(KeyboardAction.KeyRelease, KeyboardKey.Left);
+        testPlayer.Move();
+
+        var posAfter = testPlayer.GetPosition().X;
+        Assert.That(posAfter, Is.EqualTo(posBefore), "Player should stop moving left after key release");
+    }
+
+    [Test]
+    // Testing the simulation of the player relesing the Right arrow key after having moved left
+    public void KeyHandler_ReleasesRightKey_StopsRightMovement() {
+        testPlayer.SetMoveRight(true); // start moving
+        var posBefore = testPlayer.GetPosition().X;
+
+        testPlayer.KeyHandler(KeyboardAction.KeyRelease, KeyboardKey.Right);
+        testPlayer.Move();
+
+        var posAfter = testPlayer.GetPosition().X;
+        Assert.That(posAfter, Is.EqualTo(posBefore), "Player should stop moving right after key release");
+    }
 }
