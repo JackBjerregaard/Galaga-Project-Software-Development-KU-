@@ -18,7 +18,7 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-
+using Breakout.GameComponents.PowerUps.ConcretePowerUps;
 
 public class GameRunning : IGameState {
     //-----------------------------------------------------
@@ -140,6 +140,7 @@ public class GameRunning : IGameState {
 
 
     private void ResetLevel() {
+        WidePlayerEffect.ResetEffect();
         if (player != null) {
             player.ResetSpeedMultiplier();
             player.SetInvincible(false);
@@ -280,6 +281,8 @@ public class GameRunning : IGameState {
 
             shape.Extent = new Vector2(evt.OriginalWidth, shape.Extent.Y);
             shape.Position = new Vector2(newX, shape.Position.Y);
+
+            WidePlayerEffect.ResetEffect(); 
 
             Console.WriteLine("[GameRunning] Player width reset to normal");
         }

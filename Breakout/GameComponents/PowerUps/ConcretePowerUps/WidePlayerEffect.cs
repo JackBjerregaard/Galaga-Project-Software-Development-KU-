@@ -11,7 +11,7 @@ using DIKUArcade.Timers;
 
 public class WidePlayerEffect : IPowerUp {
     private float duration;
-    private bool isApplied = false;
+    private static bool isApplied = false;
     private float scalar = 1.5f; // Make player 1.5x wider
 
     public WidePlayerEffect(float duration = 10.0f, float scalar = 1.5f) {
@@ -45,5 +45,9 @@ public class WidePlayerEffect : IPowerUp {
             BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, timePeriod);
         }
     }
-
+    public static void ResetEffect() {
+        isApplied = false;
+        Console.WriteLine("Wideplayer effect reset");
+    }
 }
+
