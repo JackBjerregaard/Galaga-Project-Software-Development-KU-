@@ -85,18 +85,6 @@ public class LivesTest {
     }
 
     [Test]
-    // Tests that calling LoseLife multiple times without resetting only reduces lives once
-    public void LoseLife_OnlyLosesLifeOnceUntilReset() {
-        var lives = new Lives(3);
-        lives.LoseLife();
-        Assert.That(lives.GetLives(), Is.EqualTo(2));
-
-        // This call should be ignored because justLostLife is true
-        lives.LoseLife();
-        Assert.That(lives.GetLives(), Is.EqualTo(2));
-    }
-
-    [Test]
     // Tests that after calling ResetLife, the player can lose a life again
     public void ResetLife_AllowsLifeToBeLostAgain() {
         var lives = new Lives(3);
@@ -176,6 +164,29 @@ public class LivesTest {
         lives.LoseLife();
 
         Assert.That(lives.GetLives(), Is.EqualTo(2));
+    }
+    [Test]
+    // Tests that lives are not deducted agian while justLostLife = true
+    public void HandleLivesLost_JustLostLifeTrue_DoesNotLoseLife() {
+        var lives = new Lives(3);
+        lives.HandleLivesLost(false);
+        var result = lives.HandleLivesLost(false);
+
+        Assert.IsTrue(result);
+        Assert.That(lives.GetLives(), Is.EqualTo(2));
+    }
+    [Test]
+    // Tests that lives cannot decrement to something lower than 0
+    public void LoseLife_ClampsNegativeLivesToZero() {
+        var lives = new Lives(1);
+        lives.SetPlayer(testPlayer);
+        testPlayer.SetInvincible(false);
+
+        lives.LoseLife(); 
+        lives.ResetLife();
+        lives.LoseLife();
+
+        Assert.That(lives.GetLives(), Is.EqualTo(0)); // lives should be clamped to 0
     }
 }
 
