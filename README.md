@@ -69,7 +69,7 @@ Destroyed blocks may also spawn hazards or power-ups, described below.
 
 ## Hazards and Power-Ups
 
-Hazards and power-ups may randomly drop when blocks are destroyed. They fall downward and activate when caught by the paddle.
+Hazards have a 30% chance of spawning for any given block while power-ups are spawned from predetermined power-up blocksmay randomly drop when blocks are destroyed. They spawn from these blocks and when a collision is detected between the player paddle and the falling entity the effects are triggered. 
 
 ### Hazards
 * Lose Life
