@@ -31,6 +31,4 @@ public class PlayerInvincibilityEffect : IPowerUp {
         BreakoutBus.GetBus().RegisterTimedEvent(endEvent, timePeriod);
     }
 
-    public void Deactivate() {
-    }
 }

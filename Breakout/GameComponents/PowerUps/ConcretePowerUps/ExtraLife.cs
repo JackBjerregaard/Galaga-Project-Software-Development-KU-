@@ -25,6 +25,4 @@ public class IncrementLivesEffect : IPowerUp {
         BreakoutBus.GetBus().RegisterEvent(addLivesEvent);
         Console.WriteLine($"[IncrementLivesEffect] Event registered: Adding {livesToAdd} lives (max: {MAX_LIVES})");
     }
-    public void Deactivate() {
-    }
 }

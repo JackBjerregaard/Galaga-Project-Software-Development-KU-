@@ -46,6 +46,4 @@ public class WidePlayerEffect : IPowerUp {
         }
     }
 
-    public void Deactivate() {
-    }
 }

@@ -29,6 +29,4 @@ public class MoreTimeEffect : IPowerUp {
         Console.WriteLine($"[MoreTimeEffect] Event registered: Adding {secondsToAdd} seconds to timer");
     }
 
-    public void Deactivate() {
-    }
 }

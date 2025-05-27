@@ -41,6 +41,4 @@ public class DoubleSpeedEffect : IPowerUp {
         BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, timePeriod);
     }
 
-    public void Deactivate() {
-    }
 }
