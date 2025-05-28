@@ -35,8 +35,8 @@ public class GameRunning : IGameState {
     //-----------------------------------------------------
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
-    private Dictionary<Ball, BallManager> ballManagers; // ✅ One manager per ball
-    private CollisionSystem collisionSystem; 
+    private Dictionary<Ball, BallManager> ballManagers;
+    private CollisionSystem collisionSystem;
     private EntityContainer<Ball> balls;
     private FallingEntityManager fallingEntityManager;
 
@@ -75,7 +75,11 @@ public class GameRunning : IGameState {
             new Image("Breakout.Assets.Images.player.png")
         );
 
-        collisionSystem = new CollisionSystem();
+        collisionSystem = new CollisionSystem(new List<ICollisionStrategy> {
+            new BoundaryCollisionStrategy(),
+            new PlayerCollisionStrategy(),
+            new BlockCollisionStrategy()
+        });
         ballManagers = new Dictionary<Ball, BallManager>();
         balls = new EntityContainer<Ball>();
         CreateBall();
@@ -117,7 +121,7 @@ public class GameRunning : IGameState {
     private void CreateBall() {
         Ball newBall = BallFactory.CreateBall();
         balls.AddEntity(newBall);
-        ballManagers[newBall] = new BallManager(newBall); 
+        ballManagers[newBall] = new BallManager(newBall);
     }
 
     //-----------------------------------------------------
@@ -169,7 +173,7 @@ public class GameRunning : IGameState {
 
         if (balls != null) {
             balls.ClearContainer();
-            ballManagers.Clear(); 
+            ballManagers.Clear();
             CreateBall();
         }
 
@@ -369,11 +373,13 @@ public class GameRunning : IGameState {
         pointsDisplay.Update();
         balls.Iterate(ball => {
             if (ballManagers.ContainsKey(ball)) {
-                ballManagers[ball].FollowPaddle(player); 
+                ballManagers[ball].FollowPaddle(player);
                 ball.Move();
-                collisionSystem.HandlePlayerCollision(ball, player);
-                collisionSystem.HandleBlockCollision(ball, blocks, pointsManager);
-                collisionSystem.HandleBoundaries(ball); 
+
+                collisionSystem.HandleCollision(ball, player);
+                collisionSystem.HandleCollision(ball, blocks, pointsManager);
+                collisionSystem.HandleCollision(ball, null);
+                
             }
         });
 

@@ -1,4 +1,4 @@
-namespace  Breakout.Collisions;
+namespace Breakout.Collisions;
 
 using Breakout.Blocks;
 using Breakout.Entities;
@@ -9,31 +9,17 @@ using DIKUArcade.Entities;
 
 
 public class CollisionSystem {
-    private readonly BoundaryCollisionStrategy boundaryStrategy;
-    private readonly PlayerCollisionStrategy playerStrategy;
-    private readonly BlockCollisionStrategy blockStrategy;
+    private readonly List<ICollisionStrategy> strategies;
 
-    public CollisionSystem() {
-        boundaryStrategy = new BoundaryCollisionStrategy();
-        playerStrategy = new PlayerCollisionStrategy();
-        blockStrategy = new BlockCollisionStrategy();
+    public CollisionSystem(List<ICollisionStrategy> strategies) {
+        this.strategies = strategies ?? throw new ArgumentNullException(nameof(strategies));
     }
 
-    public void HandleBoundaries(Ball ball) {
-        if (boundaryStrategy.CanHandle(ball, null)) {
-            boundaryStrategy.Handle(ball, null);
-        }
-    }
-
-    public void HandlePlayerCollision(Ball ball, Player player) {
-        if (playerStrategy.CanHandle(ball, player)) {
-            playerStrategy.Handle(ball, player);
-        }
-    }
-
-    public void HandleBlockCollision(Ball ball, EntityContainer<Block> blocks, PointsManager? pointsManager = null) {
-        if (blockStrategy.CanHandle(ball, blocks)) {
-            blockStrategy.Handle(ball, blocks, pointsManager);
+    public void HandleCollision(Ball ball, object? other, object? context = null) {
+        foreach (var strategy in strategies) {
+            if (strategy.CanHandle(ball, other)) {
+                strategy.Handle(ball, other, context);
+            }
         }
     }
 }
