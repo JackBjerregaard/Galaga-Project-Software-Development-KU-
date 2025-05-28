@@ -108,4 +108,98 @@ public class StateMachineTesting {
         ((GamePaused) stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
         Assert.That(stateMachine.ActiveState, Is.SameAs(gameRunningState));
     }
+
+    [Test]
+    // Testing wrap-around with Up key in Main Menu
+    public void TestMainMenuUpKeyWrapAround() {
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
+        var menu = (MainMenu) stateMachine.ActiveState;
+
+        // Pressing up while on index 0 should wrap to Quit
+        menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Up);
+
+        // Pressing agian should wrap to New Game
+        menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Up);
+
+        // Now simulate pressing enter
+        menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+    }
+
+    [Test]
+    // Testing that Down key actually changes active selection in Main Menu
+    public void TestMainMenuDownKeyChangesSelection() {
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
+        var menu = (MainMenu) stateMachine.ActiveState;
+
+        // Go from index 0 to 1
+        menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Down);
+
+        // Then press Up to return to 0, verifying both branches
+        menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Up);
+
+        // Press Enter to confirm it wraps back to index 0 (starting new game)
+        menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+    }
+
+    [Test]
+    // Testing the Up key while in GamePaused
+    public void TestGamePausedUpKeyChangesSelection() {
+        // Transition into GamePaused
+        ((MainMenu) stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+        ((GameRunning) stateMachine.ActiveState).HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GamePaused>());
+
+        var paused = (GamePaused) stateMachine.ActiveState;
+
+        // Press Up key
+        paused.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Up);
+
+        // Then press Enter to select that option
+        paused.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+    }
+    [Test]
+    // Testing the Enter key while in GameOver
+    public void TestGameOverEnterReturnsToMainMenu() {
+        // Switch to GameOver state with win or loss
+        stateMachine.SwitchState(GameStateType.GameOver, new GameOverData(100, true));
+        var gameOver = (GameOver) stateMachine.ActiveState;
+
+        // Press Enter
+        gameOver.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+
+        // Should go back to MainMenu
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+    }
+
+    [Test]
+    // Testing direct swtich to GameRunning state
+    public void TestDirectSwitchToMainMenu() {
+        stateMachine.SwitchState(GameStateType.MainMenu);
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+    }
+
+    [Test]
+    // Testing direct switch to MainMenu state
+    public void TestDirectSwitchToGameRunning() {
+        stateMachine.SwitchState(GameStateType.GameRunning);
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+    }
+
+    [Test]
+    // Testing the fallback from overloaded SwithcState method
+    public void TestFallbackFromOverloadedSwitchState() {
+        // Passing an unsuportted type to overloaded method to hit default branch
+        stateMachine.SwitchState(GameStateType.GamePaused, "not-used");
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GamePaused>());
+    }
 }
