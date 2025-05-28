@@ -35,22 +35,17 @@ public class LevelTimer : GameTimer {
     public int GetRemainingSeconds() {
         if (timeLimitSeconds <= 0)
             return 0;
-        if (isPaused)
-            return GetRemainingSecondsAt(pauseStart);
 
         long now = StaticTimer.GetElapsedMilliseconds();
-        long elapsed = now - startTime - totalPaused;
+        long effectivePaused = totalPaused + (isPaused ? now - pauseStart : 0);
+        long elapsed = now - startTime - effectivePaused;
+
         int remaining = (int) ((timeLimitSeconds * 1000 - elapsed) / 1000);
         return Math.Max(0, remaining);
     }
 
     public bool IsExpired() {
         return GetRemainingSeconds() <= 0;
-    }
-
-    private int GetRemainingSecondsAt(long timestamp) {
-        long elapsed = timestamp - startTime - totalPaused;
-        return Math.Max(0, (int) ((timeLimitSeconds * 1000 - elapsed) / 1000));
     }
 
     public void ReduceTime(int seconds) {

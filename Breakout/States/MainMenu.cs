@@ -50,7 +50,7 @@ public class MainMenu : IGameState {
         } else {
             button.SetColor(255, 255, 255);
         }
-        TextUtils.RenderCenteredX(button, context);
+        TextUtils.CenterTextX(button);
         button.Render(context);
     }
 

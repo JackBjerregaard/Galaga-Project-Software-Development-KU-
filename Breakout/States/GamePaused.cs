@@ -47,9 +47,8 @@ public class GamePaused : IGameState {
         } else {
             button.SetColor(255, 255, 255); // White
         }
-        /* TextUtils.CenterTextX(button); */
-        /* button.Render(context); */
-        TextUtils.RenderCenteredX(button, context);
+        TextUtils.CenterTextX(button);
+        button.Render(context);
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
