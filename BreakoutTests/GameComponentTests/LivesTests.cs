@@ -182,11 +182,24 @@ public class LivesTest {
         lives.SetPlayer(testPlayer);
         testPlayer.SetInvincible(false);
 
-        lives.LoseLife(); 
+        lives.LoseLife();
         lives.ResetLife();
         lives.LoseLife();
 
         Assert.That(lives.GetLives(), Is.EqualTo(0)); // lives should be clamped to 0
+    }
+
+    [Test]
+    // Tests that HandeLivesLost returns true and does not lose life when lives are already zero
+    public void HandleLivesLost_LivesZero_ReturnsTrueWithoutLosingLife() {
+        var lives = new Lives(1);
+        lives.LoseLife();
+        lives.ResetLife();
+
+        var result = lives.HandleLivesLost(false); // Ball inactive
+
+        Assert.IsTrue(result);
+        Assert.That(lives.GetLives(), Is.EqualTo(0));
     }
 }
 
