@@ -138,7 +138,7 @@ public class StateMachineTesting {
         // Go from index 0 to 1
         menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Down);
 
-        // Then press Up to return to 0, verifying both branches
+        // Then press Up to return to 0
         menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Up);
 
         // Press Enter to confirm it wraps back to index 0 (starting new game)
@@ -183,6 +183,10 @@ public class StateMachineTesting {
     [Test]
     // Testing direct swtich to GameRunning state
     public void TestDirectSwitchToMainMenu() {
+        // Checking initial state
+        stateMachine.SwitchState(GameStateType.GameRunning);
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+
         stateMachine.SwitchState(GameStateType.MainMenu);
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
     }
@@ -190,13 +194,18 @@ public class StateMachineTesting {
     [Test]
     // Testing direct switch to MainMenu state
     public void TestDirectSwitchToGameRunning() {
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
         stateMachine.SwitchState(GameStateType.GameRunning);
+
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
     }
 
     [Test]
     // Testing the fallback from overloaded SwithcState method
     public void TestFallbackFromOverloadedSwitchState() {
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
         // Passing an unsuportted type to overloaded method to hit default branch
         stateMachine.SwitchState(GameStateType.GamePaused, "not-used");
 
