@@ -20,6 +20,7 @@ using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
 using Breakout.GameComponents.PowerUps.ConcretePowerUps;
+using Breakout.Collisions;
 
 public class GameRunning : IGameState {
     //-----------------------------------------------------
@@ -35,7 +36,7 @@ public class GameRunning : IGameState {
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
     private Dictionary<Ball, BallManager> ballManagers; // ✅ One manager per ball
-    private CollisionManager collisionManager;
+    private CollisionSystem collisionSystem; 
     private EntityContainer<Ball> balls;
     private FallingEntityManager fallingEntityManager;
 
@@ -74,7 +75,7 @@ public class GameRunning : IGameState {
             new Image("Breakout.Assets.Images.player.png")
         );
 
-        collisionManager = new CollisionManager();
+        collisionSystem = new CollisionSystem();
         ballManagers = new Dictionary<Ball, BallManager>();
         balls = new EntityContainer<Ball>();
         CreateBall();
@@ -370,9 +371,9 @@ public class GameRunning : IGameState {
             if (ballManagers.ContainsKey(ball)) {
                 ballManagers[ball].FollowPaddle(player); 
                 ball.Move();
-                collisionManager.HandlePlayerCollision(ball, player);
-                collisionManager.HandleBlockCollision(ball, blocks, pointsManager);
-                collisionManager.HandleBoundaries(ball); 
+                collisionSystem.HandlePlayerCollision(ball, player);
+                collisionSystem.HandleBlockCollision(ball, blocks, pointsManager);
+                collisionSystem.HandleBoundaries(ball); 
             }
         });
 

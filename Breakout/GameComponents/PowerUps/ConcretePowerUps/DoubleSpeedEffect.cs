@@ -31,8 +31,8 @@ public class DoubleSpeedEffect : IPowerUp {
             return;
         }
 
-        var originalVelocity = player.Shape.AsDynamicShape().Velocity;
-
+/*         var originalVelocity = player.Shape.AsDynamicShape().Velocity;
+ */
         player.SpeedScalar = 2.0f;
         Console.WriteLine($"[DoubleSpeedEffect] Speed boost applied: multiplier set to {speedFactor}");
 
