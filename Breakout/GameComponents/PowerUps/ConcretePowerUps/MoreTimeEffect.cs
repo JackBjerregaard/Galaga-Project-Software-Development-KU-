@@ -2,7 +2,7 @@ namespace Breakout.GameComponents.PowerUps.ConcretePowerUps;
 
 using System;
 using Breakout.Entities;
-using Breakout.Events;
+using Breakout.Entities.Ball;
 using Breakout.Events.PowerUpEvents;
 using Breakout.Timers;
 using DIKUArcade.Entities;

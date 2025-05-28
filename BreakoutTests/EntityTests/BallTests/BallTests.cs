@@ -3,12 +3,11 @@ namespace BreakoutTests.EntityTests.BallTests;
 using System;
 using System.Numerics;
 using Breakout.Blocks;
-using Breakout.Blocks.Types;
 using Breakout.Entities;
+using Breakout.Entities.Ball;
 using Breakout.PlayerRewards;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using DIKUArcade.Physics;
 using NUnit.Framework;
 
 [TestFixture]
@@ -17,11 +16,15 @@ public class BallTests {
     private DynamicShape ballShape;
     private Player player;
     private EntityContainer<Block> blocks;
+    private BallManager ballManager;
+    private CollisionManager collisionManager;
 
     [SetUp]
     public void SetUp() {
         ballShape = new DynamicShape(new Vector2(0.5f, 0.1f), new Vector2(0.03f, 0.03f));
         ball = new Ball(ballShape, new NoImage());
+        ballManager = new BallManager(ball);
+        collisionManager = new CollisionManager();
 
         player = new Player(
             new DynamicShape(new Vector2(0.45f, 0.05f), new Vector2(0.1f, 0.02f)),
@@ -39,11 +42,11 @@ public class BallTests {
     [Category("Specification S.1.1: Ball Reset On Bottom Exit")]
     [Test]
     public void BottomBoundaryReset() {
-        ball.Launch();
+        ballManager.LaunchRandomly();
         Vector2 startPosition = new Vector2(ballShape.Position.X, ballShape.Position.Y);
         ballShape.Position = new Vector2(0.5f, -0.05f);
 
-        ball.Move();
+        collisionManager.HandleBoundaries(ball);
 
         Assert.That(ballShape.Position.X, Is.EqualTo(startPosition.X).Within(0.0001f));
         Assert.That(ballShape.Position.Y, Is.EqualTo(startPosition.Y).Within(0.0001f));
@@ -57,10 +60,10 @@ public class BallTests {
         ball.Activate();
         Vector2 testVelocity = new Vector2(-0.01f, 0.01f);
 
-        ball.SetVelocity(testVelocity);
+        ball.ChangeDirection(testVelocity);
 
         ballShape.Position = new Vector2(-0.001f, 0.5f);
-        ball.Move();
+        collisionManager.HandleBoundaries(ball);
 
         Assert.That(ballShape.Velocity.X, Is.GreaterThan(0));
         Assert.That(ballShape.Velocity.Y, Is.EqualTo(0.01f).Within(0.0001f));
@@ -72,10 +75,10 @@ public class BallTests {
         ball.Activate();
         Vector2 testVelocity = new Vector2(0.01f, 0.01f);
 
-        ball.SetVelocity(testVelocity);
+        ball.ChangeDirection(testVelocity);
 
         ballShape.Position = new Vector2(0.98f, 0.5f);
-        ball.Move();
+        collisionManager.HandleBoundaries(ball);
 
         Assert.That(ballShape.Velocity.X, Is.LessThan(0));
         Assert.That(ballShape.Velocity.Y, Is.EqualTo(0.01f).Within(0.0001f));
@@ -84,11 +87,11 @@ public class BallTests {
     [Category("Specification S.1.2: Boundary Reflection")]
     [Test]
     public void TopBoundaryTest() {
-        ball.Launch();
+        ballManager.LaunchRandomly();
         Vector2 initialVelocity = ballShape.Velocity;
         ballShape.Position = new Vector2(0.5f, 0.98f);
 
-        ball.Move();
+        collisionManager.HandleBoundaries(ball);
 
         Assert.That(ballShape.Velocity.X, Is.EqualTo(initialVelocity.X));
         Assert.That(ballShape.Velocity.Y, Is.EqualTo(-initialVelocity.Y));
@@ -104,7 +107,7 @@ public class BallTests {
 
         ballShape.Position = new Vector2(0.46f, 0.48f);
         ball.Activate();
-        ball.SetVelocity(new Vector2(0.015f, 0.0f));
+        ball.ChangeDirection(new Vector2(0.015f, 0.0f));
 
         Console.WriteLine($"Ball active: {ball.IsActive}");
         Console.WriteLine($"Ball position: ({ballShape.Position.X:F3}, {ballShape.Position.Y:F3})");
@@ -114,7 +117,7 @@ public class BallTests {
         Assert.That(block.IsDeleted(), Is.False);
         Assert.That(pointsManager.TotalPoints, Is.EqualTo(0));
 
-        ball.BlockCollision(blocks, pointsManager);
+        collisionManager.HandleBlockCollision(ball, blocks, pointsManager);
 
         Console.WriteLine($"After collision - Block health: {block.Health}, Block deleted: {block.IsDeleted()}, Points: {pointsManager.TotalPoints}");
 
@@ -135,10 +138,10 @@ public class BallTests {
         blocks.AddEntity(block);
 
         ballShape.Position = new Vector2(0.46f, 0.48f);
-        ball.SetVelocity(new Vector2(0.015f, 0.0f));
         ball.Activate();
+        ball.ChangeDirection(new Vector2(0.015f, 0.0f));
 
-        ball.BlockCollision(blocks, new PointsManager());
+        collisionManager.HandleBlockCollision(ball, blocks, new PointsManager());
 
         Assert.That(ballShape.Velocity.X, Is.LessThan(0));
     }
@@ -150,10 +153,10 @@ public class BallTests {
         blocks.AddEntity(block);
 
         ballShape.Position = new Vector2(0.52f, 0.46f);
-        ball.SetVelocity(new Vector2(0.0f, 0.015f));
         ball.Activate();
+        ball.ChangeDirection(new Vector2(0.0f, 0.015f));
 
-        ball.BlockCollision(blocks, new PointsManager());
+        collisionManager.HandleBlockCollision(ball, blocks, new PointsManager());
 
         Assert.That(ballShape.Velocity.Y, Is.LessThan(0));
     }
@@ -161,16 +164,16 @@ public class BallTests {
     [Category("Specification S.3.1 & S.3.2: Constant Ball Speed")]
     [Test]
     public void BallMaintainsConstantSpeed() {
-        ball.Launch();
+        ballManager.LaunchRandomly();
         float initialSpeed = ballShape.Velocity.Length();
 
         ballShape.Position = new Vector2(-0.001f, 0.5f);
-        ball.Move();
+        collisionManager.HandleBoundaries(ball);
         float speedAfterXCollision = ballShape.Velocity.Length();
         Assert.That(speedAfterXCollision, Is.EqualTo(initialSpeed).Within(0.0001f));
 
         ballShape.Position = new Vector2(0.5f, 0.98f);
-        ball.Move();
+        collisionManager.HandleBoundaries(ball);
         float speedAfterYCollision = ballShape.Velocity.Length();
         Assert.That(speedAfterYCollision, Is.EqualTo(initialSpeed).Within(0.0001f));
 
@@ -179,16 +182,16 @@ public class BallTests {
         blocks.AddEntity(block);
 
         ballShape.Position = new Vector2(0.5f, 0.445f);
-        ballShape.Velocity = new Vector2(0, initialSpeed);
+        ball.ChangeDirection(new Vector2(0, initialSpeed));
 
-        ball.BlockCollision(blocks, new PointsManager());
+        collisionManager.HandleBlockCollision(ball, blocks, new PointsManager());
         float speedAfterBlockCollision = ballShape.Velocity.Length();
         Assert.That(speedAfterBlockCollision, Is.EqualTo(initialSpeed).Within(0.0001f));
 
-        ballShape.Velocity = new Vector2(0, -initialSpeed);
+        ball.ChangeDirection(new Vector2(0, -initialSpeed));
         ballShape.Position = new Vector2(0.5f, 0.075f);
 
-        ball.PlayerCollision(player);
+        collisionManager.HandlePlayerCollision(ball, player);
         float speedAfterPaddleCollision = ballShape.Velocity.Length();
         Assert.That(speedAfterPaddleCollision, Is.EqualTo(initialSpeed).Within(0.0001f));
     }
@@ -196,25 +199,25 @@ public class BallTests {
     [Category("Specification S.4.1: Paddle Collision Reflection")]
     [Test]
     public void PaddleCollisionReflectionAngleTest() {
-        ball.Launch();
+        ballManager.LaunchRandomly();
         float speed = ballShape.Velocity.Length();
-        ball.SetVelocity(new Vector2(0, -speed));
+        ball.ChangeDirection(new Vector2(0, -speed));
         ball.Activate();
 
         ballShape.Position = new Vector2(0.46f, 0.075f);
-        ball.PlayerCollision(player);
+        collisionManager.HandlePlayerCollision(ball, player);
         Vector2 leftVelocity = ballShape.Velocity;
 
-        ball.SetVelocity(new Vector2(0, -speed));
+        ball.ChangeDirection(new Vector2(0, -speed));
         ball.Activate();
         ballShape.Position = new Vector2(0.5f, 0.075f);
-        ball.PlayerCollision(player);
+        collisionManager.HandlePlayerCollision(ball, player);
         Vector2 centreVelocity = ballShape.Velocity;
 
-        ball.SetVelocity(new Vector2(0, -speed));
+        ball.ChangeDirection(new Vector2(0, -speed));
         ball.Activate();
         ballShape.Position = new Vector2(0.54f, 0.075f);
-        ball.PlayerCollision(player);
+        collisionManager.HandlePlayerCollision(ball, player);
         Vector2 rightVelocity = ballShape.Velocity;
 
         Assert.That(leftVelocity.X, Is.LessThan(0));
@@ -231,7 +234,9 @@ public class BallTests {
     [Test]
     public void BallLaunchDirectionTest() {
         ball = new Ball(ballShape, new NoImage());
-        ball.Launch();
+        ballManager = new BallManager(ball);
+        
+        ballManager.LaunchRandomly();
 
         Assert.That(ballShape.Velocity.Y, Is.GreaterThan(0));
         Assert.That(Math.Abs(ballShape.Velocity.Y), Is.GreaterThan(Math.Abs(ballShape.Velocity.X)));
@@ -240,7 +245,7 @@ public class BallTests {
     [Category("Specification S.5.3: Initial Velocity Magnitude")]
     [Test]
     public void BallLaunchSpeedTest() {
-        ball.Launch();
+        ballManager.LaunchRandomly();
 
         float expectedSpeed = 0.015f;
 
@@ -251,13 +256,14 @@ public class BallTests {
     [Test]
     public void FollowPaddlePositionTest() {
         ball = new Ball(ballShape, new NoImage());
+        ballManager = new BallManager(ball);
 
         var playerAtLeft = new Player(
             new DynamicShape(new Vector2(0.3f, 0.05f), new Vector2(0.1f, 0.02f)),
             new NoImage()
         );
 
-        ball.FollowPaddle(playerAtLeft);
+        ballManager.FollowPaddle(playerAtLeft);
 
         Assert.That(ballShape.Position.X, Is.EqualTo(0.3f + 0.05f - 0.015f).Within(0.0001f));
 
@@ -278,14 +284,14 @@ public class BallTests {
             new NoImage()
         );
 
-        ball.FollowPaddle(player);
+        ballManager.FollowPaddle(player);
 
         float expectedX = paddlePos.X + 0.05f - 0.015f;
         float expectedY = paddlePos.Y + 0.02f + 0.018f;
         Assert.That(ballShape.Position.X, Is.EqualTo(expectedX).Within(0.0001f));
         Assert.That(ballShape.Position.Y, Is.EqualTo(expectedY).Within(0.0001f));
 
-        ball.Launch();
+        ballManager.LaunchRandomly();
         Assert.That(ball.IsActive, Is.True);
         Assert.That(ballShape.Velocity.Length(), Is.GreaterThan(0));
 
@@ -294,7 +300,7 @@ public class BallTests {
         Assert.That(ballShape.Position, Is.Not.EqualTo(positionBeforeMove));
 
         ballShape.Position = new Vector2(0.5f, -0.05f);
-        ball.Move();
+        collisionManager.HandleBoundaries(ball);
         Assert.That(ball.IsActive, Is.False);
         Assert.That(ballShape.Velocity.X, Is.EqualTo(0));
         Assert.That(ballShape.Velocity.Y, Is.EqualTo(0));

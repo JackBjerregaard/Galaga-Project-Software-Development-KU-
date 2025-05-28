@@ -1,10 +1,9 @@
 namespace BreakoutTests.PowerUpTests;
 
-using System.Collections.Generic;
 using System.Numerics;
 using Breakout;
 using Breakout.Entities;
-using Breakout.Events;
+using Breakout.Entities.Ball;
 using Breakout.Events.PowerUpEvents;
 using Breakout.GameComponents;
 using Breakout.GameComponents.PowerUps;

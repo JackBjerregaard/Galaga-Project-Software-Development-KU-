@@ -1,7 +1,7 @@
 namespace Breakout.GameComponents.PowerUps;
 
 using Breakout.Entities;
-using Breakout.GameComponents;
+using Breakout.Entities.Ball;
 using Breakout.Timers;
 using DIKUArcade.Entities;
 

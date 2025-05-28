@@ -4,6 +4,7 @@ using System.Numerics;
 using Breakout;
 using Breakout.Blocks;
 using Breakout.Entities;
+using Breakout.Entities.Ball;
 using Breakout.Events;
 using Breakout.Events.PowerUpEvents;
 using Breakout.Events.HazardEvents;
@@ -33,6 +34,8 @@ public class GameRunning : IGameState {
     //-----------------------------------------------------
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
+    private Dictionary<Ball, BallManager> ballManagers; // ✅ One manager per ball
+    private CollisionManager collisionManager;
     private EntityContainer<Ball> balls;
     private FallingEntityManager fallingEntityManager;
 
@@ -71,8 +74,11 @@ public class GameRunning : IGameState {
             new Image("Breakout.Assets.Images.player.png")
         );
 
+        collisionManager = new CollisionManager();
+        ballManagers = new Dictionary<Ball, BallManager>();
         balls = new EntityContainer<Ball>();
         CreateBall();
+
 
         pointsManager = new PointsManager();
         var shape = new StationaryShape(new Vector2(0.31f, 0.935f), new Vector2(0.40f, 0.04f));
@@ -108,7 +114,9 @@ public class GameRunning : IGameState {
     // Ball Management
     //-----------------------------------------------------
     private void CreateBall() {
-        balls.AddEntity(BallFactory.CreateBall());
+        Ball newBall = BallFactory.CreateBall();
+        balls.AddEntity(newBall);
+        ballManagers[newBall] = new BallManager(newBall); 
     }
 
     //-----------------------------------------------------
@@ -147,7 +155,7 @@ public class GameRunning : IGameState {
 
             if (player.Shape is DynamicShape shape) {
                 float originalWidth = 0.13f;
-                float newX = 0.5f - originalWidth/2;
+                float newX = 0.5f - originalWidth / 2;
 
                 shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
                 shape.Position = new Vector2(newX, shape.Position.Y);
@@ -160,6 +168,7 @@ public class GameRunning : IGameState {
 
         if (balls != null) {
             balls.ClearContainer();
+            ballManagers.Clear(); 
             CreateBall();
         }
 
@@ -199,16 +208,16 @@ public class GameRunning : IGameState {
     // Event Handlers
     //-----------------------------------------------------
     private void OnReduceTimeEvent(ReduceTimeEvent evt) {
-            timer?.ReduceTime(evt.SecondsToReduce);
-            Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
-        }
+        timer?.ReduceTime(evt.SecondsToReduce);
+        Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
+    }
     private void OnAddTimeEvent(AddTimeEvent evt) {
-            if (timer != null) {
-                timer.AddTime(evt.SecondsToAdd);
-                Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
-            } else {
-                Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
-            }
+        if (timer != null) {
+            timer.AddTime(evt.SecondsToAdd);
+            Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
+        } else {
+            Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
+        }
     }
 
 
@@ -358,10 +367,13 @@ public class GameRunning : IGameState {
         player.Move();
         pointsDisplay.Update();
         balls.Iterate(ball => {
-            ball.FollowPaddle(player);
-            ball.Move();
-            ball.PlayerCollision(player);
-            ball.BlockCollision(blocks, pointsManager);
+            if (ballManagers.ContainsKey(ball)) {
+                ballManagers[ball].FollowPaddle(player); 
+                ball.Move();
+                collisionManager.HandlePlayerCollision(ball, player);
+                collisionManager.HandleBlockCollision(ball, blocks, pointsManager);
+                collisionManager.HandleBoundaries(ball); 
+            }
         });
 
         gameEventBus.ProcessEvents();
@@ -403,8 +415,8 @@ public class GameRunning : IGameState {
         }
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Space) {
             balls.Iterate(ball => {
-                if (!ball.IsActive) {
-                    ball.Launch();
+                if (!ball.IsActive && ballManagers.ContainsKey(ball)) {
+                    ballManagers[ball].LaunchRandomly();
                     gameStarted = true;
                 }
             });
