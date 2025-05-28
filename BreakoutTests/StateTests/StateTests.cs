@@ -211,4 +211,23 @@ public class StateMachineTesting {
 
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GamePaused>());
     }
+    [Test]
+    public void TestStateSwitchesToGameRunning() {
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
+        stateMachine.SwitchState(GameStateType.GameRunning);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+    }
+    public void TestStateSwitchesToMainMenu() {
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
+        stateMachine.SwitchState(GameStateType.GameRunning);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+
+        stateMachine.SwitchState(GameStateType.MainMenu);
+
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+    }
 }

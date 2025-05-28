@@ -7,9 +7,9 @@ using NUnit.Framework;
 public class LevelTimerTests {
     [Test]
     public void Countdown_DecreasesOverTime() {
-        var timer = new LevelTimer(2); // 2 seconds
+        var timer = new LevelTimer(2);
 
-        Thread.Sleep(1200); // wait ~1.2 sec
+        Thread.Sleep(1200);
         int remaining = timer.GetRemainingSeconds();
 
         Assert.That(remaining, Is.LessThan(2));
@@ -19,7 +19,7 @@ public class LevelTimerTests {
     [Test]
     public void IsExpired_ReturnsTrueWhenTimeIsUp() {
         var timer = new LevelTimer(1);
-        Thread.Sleep(1100); // wait until timer should expire
+        Thread.Sleep(1100);
 
         Assert.That(timer.IsExpired(), Is.True);
     }
@@ -32,7 +32,7 @@ public class LevelTimerTests {
         timer.Pause();
         int pausedRemaining = timer.GetRemainingSeconds();
 
-        Thread.Sleep(1000); // wait while paused
+        Thread.Sleep(1000);
         int stillPaused = timer.GetRemainingSeconds();
 
         Assert.That(stillPaused, Is.EqualTo(pausedRemaining));
@@ -46,9 +46,9 @@ public class LevelTimerTests {
         timer.Pause();
         int beforeResume = timer.GetRemainingSeconds();
 
-        Thread.Sleep(1000); // simulate being paused
+        Thread.Sleep(1000);
         timer.Resume();
-        Thread.Sleep(500); // simulate resumed
+        Thread.Sleep(500);
 
         int afterResume = timer.GetRemainingSeconds();
         Assert.That(afterResume, Is.LessThan(beforeResume));
@@ -66,7 +66,7 @@ public class LevelTimerTests {
     [Test]
     public void ReduceTime_NeverGoesBelowZero() {
         var timer = new LevelTimer(2);
-        timer.ReduceTime(5); // excessive
+        timer.ReduceTime(5);
 
         int remaining = timer.GetRemainingSeconds();
         Assert.That(remaining, Is.EqualTo(0));
