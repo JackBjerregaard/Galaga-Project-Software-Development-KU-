@@ -59,6 +59,9 @@ public class TestsPlayer {
     // Testing for moving left at boundary
     public void LeftBoundaryTest() {
         var startX = testPlayer3.GetPosition().X;
+
+        Assert.That(startX, Is.EqualTo(0.0f));
+
         testPlayer3.SetMoveLeft(true);
         testPlayer3.Move();
 
@@ -69,6 +72,9 @@ public class TestsPlayer {
     // Testing for moving right at boundary
     public void RightBoundaryTest() {
         var startX = testPlayer2.GetPosition().X;
+
+        Assert.That(startX, Is.EqualTo(0.87f));
+
         testPlayer2.SetMoveRight(true);
         testPlayer2.Move();
 
@@ -79,6 +85,8 @@ public class TestsPlayer {
     // Testing for stuttering at the left edge of the screen
     public void NoStutterLeftEdge() {
         var startX = testPlayer3.GetPosition().X;
+
+        Assert.That(startX, Is.EqualTo(0.0f));
 
         testPlayer3.SetMoveLeft(true);
 
@@ -93,6 +101,8 @@ public class TestsPlayer {
     // Testing for stuttering at the right edge of the screen
     public void NoStutterRightEdge() {
         var startX = testPlayer2.GetPosition().X;
+
+        Assert.That(startX, Is.EqualTo(0.87f));
 
         testPlayer2.SetMoveRight(true);
 
@@ -113,6 +123,8 @@ public class TestsPlayer {
     [Test]
     // Testing to verify that player is a rectangular shape
     public void PlayerIsRectangularShape() {
+        Assert.That(testPlayer.Shape, Is.Not.Null);
+       
         var shape = testPlayer.Shape;
 
         Assert.IsInstanceOf<DynamicShape>(shape, "Player shape is not a dynamic shape");
@@ -137,6 +149,9 @@ public class TestsPlayer {
         testPlayer.SpeedScalar = 2.0f;
         var initialX = testPlayer.GetPosition().X;
 
+        Assert.That(initialX, Is.EqualTo(0.435f));
+        Assert.That(testPlayer.SpeedScalar, Is.EqualTo(2.0f));
+
         testPlayer.Move();
         var movedX = testPlayer.GetPosition().X;
 
@@ -146,6 +161,9 @@ public class TestsPlayer {
     // Testing that calling ResetSpeedMultiplier resets the multiplier to 1.0
     public void ResetSpeedMultiplierWorks() {
         testPlayer.SpeedScalar = 3.0f;
+
+        Assert.That(testPlayer.SpeedScalar, Is.EqualTo(3.0f));
+
         testPlayer.ResetSpeedMultiplier();
 
         Assert.That(testPlayer.SpeedScalar, Is.EqualTo(1.0f), "Speed multiplier not reset properly");
@@ -155,6 +173,8 @@ public class TestsPlayer {
     // Testing that moving left and right at the same time results in no movement
     public void SimultaneousLeftAndRight() {
         var startX = testPlayer.GetPosition().X;
+
+        Assert.That(startX, Is.EqualTo(0.435f));
 
         testPlayer.SetMoveLeft(true);
         testPlayer.SetMoveRight(true);
@@ -167,6 +187,9 @@ public class TestsPlayer {
     // Testing that KeyHandler responds to Right key press and moves the player
     public void KeyHandlerMovesPlayerRight() {
         var startX = testPlayer.GetPosition().X;
+
+        Assert.That(startX, Is.EqualTo(0.435f));
+
         testPlayer.KeyHandler(KeyboardAction.KeyPress, KeyboardKey.Right);
         testPlayer.Move();
 
@@ -177,6 +200,9 @@ public class TestsPlayer {
     // Testing that KeyHandler responds to Left key press and moves the player
     public void KeyHandlerMovesPlayerLeft() {
         var startX = testPlayer.GetPosition().X;
+
+        Assert.That(startX, Is.EqualTo(0.435f));
+
         testPlayer.KeyHandler(KeyboardAction.KeyPress, KeyboardKey.Left);
         testPlayer.Move();
 
@@ -187,6 +213,9 @@ public class TestsPlayer {
     // Testing that releasing a movement key stops the player's movement
     public void KeyReleaseStopsMovement() {
         var initialX = testPlayer.GetPosition().X;
+
+        Assert.That(initialX, Is.EqualTo(0.435f));
+
         testPlayer.SetMoveRight(true);
         testPlayer.Move();
         var afterMoveX = testPlayer.GetPosition().X;
@@ -206,6 +235,8 @@ public class TestsPlayer {
         testPlayer.SetMoveLeft(true); // start moving
         var posBefore = testPlayer.GetPosition().X;
 
+        Assert.That(posBefore, Is.EqualTo(0.435f));
+
         testPlayer.KeyHandler(KeyboardAction.KeyRelease, KeyboardKey.Left);
         testPlayer.Move();
 
@@ -218,6 +249,8 @@ public class TestsPlayer {
     public void KeyHandler_ReleasesRightKey_StopsRightMovement() {
         testPlayer.SetMoveRight(true); // start moving
         var posBefore = testPlayer.GetPosition().X;
+
+        Assert.That(posBefore, Is.EqualTo(0.435f));
 
         testPlayer.KeyHandler(KeyboardAction.KeyRelease, KeyboardKey.Right);
         testPlayer.Move();
