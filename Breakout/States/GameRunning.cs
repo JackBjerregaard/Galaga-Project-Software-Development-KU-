@@ -35,7 +35,7 @@ public class GameRunning : IGameState {
     //-----------------------------------------------------
     private EntityContainer<Block> blocks = new EntityContainer<Block>();
     private Player player;
-    private Dictionary<Ball, BallManager> ballManagers;
+    private Dictionary<IBall, BallManager> ballManagers;
     private CollisionSystem collisionSystem;
     private EntityContainer<Ball> balls;
     private FallingEntityManager fallingEntityManager;
@@ -80,7 +80,7 @@ public class GameRunning : IGameState {
             new PlayerCollisionStrategy(),
             new BlockCollisionStrategy()
         });
-        ballManagers = new Dictionary<Ball, BallManager>();
+        ballManagers = new Dictionary<IBall, BallManager>();
         balls = new EntityContainer<Ball>();
         CreateBall();
 

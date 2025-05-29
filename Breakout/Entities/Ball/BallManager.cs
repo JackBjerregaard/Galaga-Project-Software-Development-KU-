@@ -6,10 +6,10 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
 public class BallManager {
-    private Ball ball;
+    private IBall ball;
     private const float PADDLE_Y_OFFSET = 0.018f;
 
-    public BallManager(Ball ball) {
+    public BallManager(IBall ball) {
         this.ball = ball;
     }
 

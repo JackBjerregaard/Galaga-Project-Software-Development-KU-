@@ -15,7 +15,7 @@ public class CollisionSystem {
         this.strategies = strategies ?? throw new ArgumentNullException(nameof(strategies));
     }
 
-    public void HandleCollision(Ball ball, object? other, object? context = null) {
+    public void HandleCollision(IBall ball, object? other, object? context = null) {
         foreach (var strategy in strategies) {
             if (strategy.CanHandle(ball, other)) {
                 strategy.Handle(ball, other, context);

@@ -10,11 +10,11 @@ using DIKUArcade.Physics;
 
 
 public class BlockCollisionStrategy : ICollisionStrategy {
-    public bool CanHandle(Ball ball, object? other) {
+    public bool CanHandle(IBall ball, object? other) {
         return other is EntityContainer<Block>;
     }
 
-    public void Handle(Ball ball, object? other, object? context = null) {
+    public void Handle(IBall ball, object? other, object? context = null) {
         if (other is not EntityContainer<Block> blocks)
             return;
 

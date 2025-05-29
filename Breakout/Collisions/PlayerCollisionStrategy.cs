@@ -11,11 +11,11 @@ using DIKUArcade.Physics;
 public class PlayerCollisionStrategy : ICollisionStrategy {
     private const float PADDLE_TILT = 0.3f;
 
-    public bool CanHandle(Ball ball, object? other) {
+    public bool CanHandle(IBall ball, object? other) {
         return other is Player;
     }
 
-    public void Handle(Ball ball, object? other, object? context = null) {
+    public void Handle(IBall ball, object? other, object? context = null) {
         if (other is not Player player)
             return;
 

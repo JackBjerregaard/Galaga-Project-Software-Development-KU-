@@ -5,7 +5,7 @@ using Breakout.Utilities;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
-public class Ball : Entity {
+public class Ball : Entity,IBall {
     private const float BALL_SPEED = 0.015f;
     public float Speed {
         get; private set;

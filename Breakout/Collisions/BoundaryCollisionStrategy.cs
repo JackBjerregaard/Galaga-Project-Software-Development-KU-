@@ -12,11 +12,11 @@ public class BoundaryCollisionStrategy : ICollisionStrategy {
     private const float SCREEN_TOP_BOUNDARY = 1.0f;
     private const float SCREEN_BOTTOM_BOUNDARY = 0.0f;
 
-    public bool CanHandle(Ball ball, object? other) {
+    public bool CanHandle(IBall ball, object? other) {
         return other == null;
     }
 
-    public void Handle(Ball ball, object? other, object? context = null) {
+    public void Handle(IBall ball, object? other, object? context = null) {
         if (ball.Shape is not DynamicShape shape)
             return;
 
