@@ -23,22 +23,22 @@ public class BoundaryCollisionStrategy : ICollisionStrategy {
         if (shape.Position.X <= SCREEN_LEFT_BOUNDARY) {
             Vector2 velocity = shape.Velocity;
             velocity.X = Math.Abs(velocity.X);
-            shape.Position = new Vector2(SCREEN_LEFT_BOUNDARY + COLLISION_POSITION_OFFSET, shape.Position.Y);
+            ball.AdjustPosition(new Vector2(SCREEN_LEFT_BOUNDARY + COLLISION_POSITION_OFFSET, shape.Position.Y));
             ball.ChangeDirection(velocity);
         } else if (shape.Position.X + shape.Extent.X >= SCREEN_RIGHT_BOUNDARY) {
             Vector2 velocity = shape.Velocity;
             velocity.X = -Math.Abs(velocity.X);
-            shape.Position = new Vector2(SCREEN_RIGHT_BOUNDARY - shape.Extent.X - COLLISION_POSITION_OFFSET, shape.Position.Y);
+            ball.AdjustPosition(new Vector2(SCREEN_RIGHT_BOUNDARY - shape.Extent.X - COLLISION_POSITION_OFFSET, shape.Position.Y));
             ball.ChangeDirection(velocity);
         }
 
         if (shape.Position.Y + shape.Extent.Y >= SCREEN_TOP_BOUNDARY) {
             Vector2 velocity = shape.Velocity;
             velocity.Y = -Math.Abs(velocity.Y);
-            shape.Position = new Vector2(
+            ball.AdjustPosition(new Vector2(
                 shape.Position.X,
                 SCREEN_TOP_BOUNDARY - shape.Extent.Y - COLLISION_POSITION_OFFSET
-            );
+            ));
             ball.ChangeDirection(velocity);
         }
         if (shape.Position.Y <= SCREEN_BOTTOM_BOUNDARY) {

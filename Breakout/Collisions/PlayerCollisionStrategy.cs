@@ -40,10 +40,10 @@ public class PlayerCollisionStrategy : ICollisionStrategy {
                 }
                 ball.ChangeDirection(reflection);
 
-                ballshape.Position = new Vector2(
+                ball.AdjustPosition(new Vector2(
                     ballshape.Position.X,
                     player.Shape.Position.Y + player.Shape.Extent.Y + 0.001f
-                );
+                ));
             }
         }
     }

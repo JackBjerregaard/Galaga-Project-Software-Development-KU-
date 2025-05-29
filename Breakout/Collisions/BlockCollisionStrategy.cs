@@ -35,7 +35,7 @@ public class BlockCollisionStrategy : ICollisionStrategy {
                     Vector2 reflection = CollisionUtils.CalculateReflection(ballShape.Velocity, normal, ball.Speed);
                     ball.ChangeDirection(reflection);
 
-                    CollisionUtils.AdjustBallPosition(ballShape, normal, block.Shape);
+                    CollisionUtils.AdjustBallPosition(ball, normal, block.Shape);
 
                     if (pointsManager != null) {
                         block.Hit();

@@ -7,34 +7,31 @@ using DIKUArcade.Graphics;
 
 public class Ball : Entity {
     private const float BALL_SPEED = 0.015f;
-    private float currentSpeed = BALL_SPEED;
     public float Speed {
-        get => currentSpeed;
-        private set => currentSpeed = value;
-    }   public bool IsActive {
-        get
-            => isActive;
+        get; private set;
+    } = BALL_SPEED;
+    public bool IsActive {
+        get; private set;
     }
-    private bool isActive;
     private Vector2 velocity;
     private Vector2 startPosition;
     public Ball(DynamicShape shape, IBaseImage image) : base(shape, image) {
+        startPosition = shape.Position;
         Deactivate();
-        this.velocity = new Vector2(0.0f, 0.0f);
-        this.startPosition = shape.Position;
+        this.velocity = Vector2.Zero; 
     }
     public void Activate() {
-        isActive = true;
+        IsActive = true;
     }
     public void Deactivate() {
-        isActive = false;
+        IsActive = false;
     }
     public void Move() {
-        if (!isActive)
+        if (!IsActive)
             return;
         if (Shape is DynamicShape dynamicshape) {
-            UpdateVelocity();
             dynamicshape.Position += velocity;
+            UpdateVelocity();
         }
     }
 
@@ -49,15 +46,20 @@ public class Ball : Entity {
         velocity = newVelocity;
         UpdateVelocity();
     }
+    public void AdjustPosition(Vector2 newPosition) {
+        if (Shape is DynamicShape dynamicShape) {
+            dynamicShape.Position = newPosition;
+        }
+    }
 
     public void ChangeDirection(Vector2 newDirection) {
         if (newDirection != Vector2.Zero) {
-            SetVelocity(Vector2.Normalize(newDirection) * currentSpeed);
+            SetVelocity(Vector2.Normalize(newDirection) * Speed);
         }
     }
     public void ChangeSpeed(float newSpeed) {
         Speed = newSpeed;
-        if (isActive && velocity != Vector2.Zero) {
+        if (IsActive && velocity != Vector2.Zero) {
             velocity = Vector2.Normalize(velocity) * Speed;
             UpdateVelocity();
         }
