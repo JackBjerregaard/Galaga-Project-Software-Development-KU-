@@ -5,24 +5,31 @@ using Breakout.Entities;
 using Breakout.Events;
 using Breakout.GameComponents.Hazards;
 using Breakout.Timers;
-using DIKUArcade.Timers;
 
+/// <summary>
+/// Static handler for hazard collection events.
+/// Applies the correct hazard effect to the player.
+/// </summary>
 public static class HazardHandler {
     private static readonly HazardFactory hazardFactory = new HazardFactory();
 
-    public static Player? Player {
-        get; set;
-    }
-    public static LevelTimer? Timer {
-        get; set;
-    }
+    /// <summary>
+    /// The player affected by hazard effects.
+    /// </summary>
+    public static Player? Player { get; set; }
 
+    /// <summary>
+    /// The level timer used for timed hazard effects.
+    /// </summary>
+    public static LevelTimer? Timer { get; set; }
+
+    /// <summary>
+    /// Handles a collected hazard by creating the corresponding effect and applying it to the player.
+    /// </summary>
+    /// <param name="evt">The hazard collection event.</param>
     public static void HandleHazardCollected(HazardCollectedEvent evt) {
-        Console.WriteLine($"[HazardHandler] Hazard triggered: {evt.Type}");
-
-        if (Player == null || Timer == null) {
-            Console.WriteLine("[HazardHandler] ERROR: Player or Timer not initialized.");
-            return;
+       if (Player == null || Timer == null) {
+            throw new InvalidOperationException("Player or Timer is not initialized. Cannot apply hazard effect.");
         }
 
         // Using factory to create hazard effects
