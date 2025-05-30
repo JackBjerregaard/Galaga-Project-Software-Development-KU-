@@ -10,6 +10,11 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
 
+/// <summary>
+/// Unit tests for the <see cref="PointsManager"/> class,
+/// verifying correct behavior for awarding, resetting, and managing points.
+/// </summary>
+
 [TestFixture]
 public class PointsManagerTests {
     private PointsManager pointsManager;
