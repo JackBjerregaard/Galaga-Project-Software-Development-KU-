@@ -342,7 +342,7 @@ public class GameRunning : IGameState {
                 var data = new GameOverData(pointsManager.TotalPoints, false);
                 stateMachine.SwitchState(GameStateType.GameOver, data);
             } else {
-                livesHandler.ResetLife();
+                livesHandler.ResetLifeLossFlag();
                 livesText.SetText($"Lives: {livesHandler.GetLives()}");
 
                 balls.ClearContainer();
