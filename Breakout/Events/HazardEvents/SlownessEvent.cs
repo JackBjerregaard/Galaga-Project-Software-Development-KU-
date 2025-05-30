@@ -18,7 +18,11 @@ public class SlownessEvent {
     public float OriginalVelocity {
         get;
     }
-
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SlownessEvent"/> class.
+    /// </summary>
+    /// <param name="player">The player affected by the slowness.</param>
+    /// <param name="originalVelocity">The player's original horizontal velocity before slowness was applied.</param>
     public SlownessEvent(Player player, float originalVelocity) {
         Player = player;
         OriginalVelocity = originalVelocity;
