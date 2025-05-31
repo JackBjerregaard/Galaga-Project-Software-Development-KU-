@@ -5,7 +5,7 @@ using Breakout.Utilities;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
-public class Ball : Entity,IBall {
+public class Ball : Entity, IBall {
     private const float BALL_SPEED = 0.015f;
     public float Speed {
         get; private set;
@@ -18,7 +18,6 @@ public class Ball : Entity,IBall {
     public Ball(DynamicShape shape, IBaseImage image) : base(shape, image) {
         startPosition = shape.Position;
         Deactivate();
-        this.velocity = Vector2.Zero; 
     }
     public void Activate() {
         IsActive = true;
@@ -30,46 +29,35 @@ public class Ball : Entity,IBall {
         if (!IsActive)
             return;
         if (Shape is DynamicShape dynamicshape) {
-            dynamicshape.Position += velocity;
-            UpdateVelocity();
+            dynamicshape.Move();
         }
     }
 
     public void Reset() {
         if (Shape is DynamicShape dynamicShape) {
             dynamicShape.Position = startPosition;
+            dynamicShape.ChangeVelocity(Vector2.Zero);
             Deactivate();
-            SetVelocity(Vector2.Zero);
         }
-    }
-    private void SetVelocity(Vector2 newVelocity) {
-        velocity = newVelocity;
-        UpdateVelocity();
     }
     public void AdjustPosition(Vector2 newPosition) {
         if (Shape is DynamicShape dynamicShape) {
             dynamicShape.Position = newPosition;
         }
     }
-
     public void ChangeDirection(Vector2 newDirection) {
-        if (newDirection != Vector2.Zero) {
-            SetVelocity(Vector2.Normalize(newDirection) * Speed);
+        if (newDirection != Vector2.Zero && Shape is DynamicShape dynamicShape) {
+            Vector2 newVelocity = Vector2.Normalize(newDirection) * Speed;
+            dynamicShape.ChangeVelocity(newVelocity);
         }
     }
+
     public void ChangeSpeed(float newSpeed) {
         Speed = newSpeed;
-        if (IsActive && velocity != Vector2.Zero) {
-            velocity = Vector2.Normalize(velocity) * Speed;
-            UpdateVelocity();
+        if (IsActive && Shape is DynamicShape dynamicShape && dynamicShape.Velocity != Vector2.Zero) {
+            Vector2 newVelocity = Vector2.Normalize(dynamicShape.Velocity) * Speed;
+            dynamicShape.ChangeVelocity(newVelocity);
         }
     }
-
-    private void UpdateVelocity() {
-        if (Shape is DynamicShape dynamicShape) {
-            dynamicShape.Velocity = velocity;
-        }
-    }
-
 }
 

@@ -8,6 +8,10 @@ using DIKUArcade.Graphics;
 public class BallManager {
     private IBall ball;
     private const float PADDLE_Y_OFFSET = 0.018f;
+    private const float MAX_HORIZONTAL_ANGLE = 0.4f;
+    private const float HORIZONTAL_OFFSET = 0.2f;
+    private const float VERTICAL_COMPONENT = 0.8f;
+    private const float LAUNCH_SPEED = 0.015f;
 
     public BallManager(IBall ball) {
         this.ball = ball;
@@ -18,9 +22,9 @@ public class BallManager {
             ball.Activate();
 
             Random random = new Random();
-            float horizontalFactor = (float) (random.NextDouble() * 0.4f - 0.2f);
-            Vector2 direction = new Vector2(horizontalFactor, 0.8f);
-            direction = Vector2.Normalize(direction) * 0.015f;
+            float horizontalFactor = (float) (random.NextDouble() * MAX_HORIZONTAL_ANGLE - HORIZONTAL_OFFSET);
+            Vector2 direction = new Vector2(horizontalFactor, VERTICAL_COMPONENT);
+            direction = Vector2.Normalize(direction) * LAUNCH_SPEED;
 
             ball.ChangeDirection(direction);
         }
