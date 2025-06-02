@@ -4,18 +4,26 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Breakout;
-using Breakout.PlayerRewards;
 using Breakout.Utilities;
-using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
-using DIKUArcade.Input;
 
+/// <summary>
+/// Represents the game over screen, showing the outcome and final points.
+/// Allows the player to return to the main menu or quit the game.
+/// </summary>
 public class GameOver : MenuStateBase {
     private readonly Text gameOver;
     private readonly Text endPoints;
-
+    
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GameOver"/> class.
+    /// Sets up the display text and menu options based on win/loss and points.
+    /// </summary>
+    /// <param name="stateMachine">Reference to the game state machine.</param>
+    /// <param name="points">The total points the player got.</param>
+    /// <param name="won">Indicates whether the player won or lost.</param>
     public GameOver(StateMachine stateMachine, int points, bool won)
         : base(
             stateMachine,
@@ -30,6 +38,10 @@ public class GameOver : MenuStateBase {
         endPoints = new Text($"Your total points was: {points}", new Vector2(0.1f, 0.6f), 0.5f);
     }
 
+    /// <summary>
+    /// Executes the action corresponding to the currently selected menu item.
+    /// Transitions to main menu or exits application.
+    /// </summary>
     public override void ExecuteSelection() {
         switch (active) {
             case 0:
@@ -41,6 +53,10 @@ public class GameOver : MenuStateBase {
         }
     }
 
+    /// <summary>
+    /// Renders the game over text and points along with the menu.
+    /// </summary>
+    /// <param name="context">The rendering context.</param>
     public override void Render(WindowContext context) {
         base.Render(context);
         TextUtils.CenterTextX(gameOver);
