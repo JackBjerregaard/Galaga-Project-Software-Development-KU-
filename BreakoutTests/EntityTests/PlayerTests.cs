@@ -7,7 +7,10 @@ using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using NUnit.Framework;
 
-
+/// <summary>
+/// Unit tests for the <see cref="Player"/> class, verifying player behavior, movement, boundaries,
+/// input handling, and properties such as speed multiplier and shape.
+/// </summary>
 public class TestsPlayer {
     private Player testPlayer;
     private Player testPlayer2;
