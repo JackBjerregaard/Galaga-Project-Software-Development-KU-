@@ -12,7 +12,7 @@ using DIKUArcade.Graphics;
 /// </summary>
 public class MainMenu : MenuStateBase {
 
-     /// <summary>
+    /// <summary>
     /// Initializes a new instance of the <see cref="MainMenu"/> class.
     /// </summary>
     /// <param name="stateMachine">Reference to the game state machine.</param>
