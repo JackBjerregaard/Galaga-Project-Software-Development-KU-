@@ -1,4 +1,4 @@
-namespace BreakoutTests.EntityTests;
+namespace BreakoutTests.BlockTests;
 
 using System.Numerics;
 using Breakout;
@@ -131,6 +131,7 @@ public class BlockTests {
         // Assert
         Assert.That(receivedEvent, Is.Not.Null, "Expected a HazardSpawnEvent to be fired");
     }
+
     [Test]
     public void PowerUpBlock_SpawnsPowerUp_OnDestruction() {
         var shape = new StationaryShape(new Vector2(0.0f, 0.0f), new Vector2(0.1f, 0.1f));
