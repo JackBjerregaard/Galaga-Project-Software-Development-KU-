@@ -6,6 +6,12 @@ using DIKUArcade.Input;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 
+/// <summary>
+/// Contains unit tests for the StateMachine and its associated game states,
+/// verifying correct state transitions and input handling in the Breakout game.
+/// Tests cover navigation between MainMenu, GameRunning, GamePaused, and GameOver states,
+/// including menu selection and key event processing.
+/// </summary>
 [TestFixture]
 public class StateMachineTesting {
     private StateMachine stateMachine;
@@ -211,7 +217,9 @@ public class StateMachineTesting {
 
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GamePaused>());
     }
+
     [Test]
+    // Testing that switching state to GameRunning works correctly
     public void TestStateSwitchesToGameRunning() {
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
 
@@ -219,6 +227,9 @@ public class StateMachineTesting {
 
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
     }
+
+    [Test]
+    // Testing that switching state to GameRunning and back to MainMenu works correctly
     public void TestStateSwitchesToMainMenu() {
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
 
@@ -229,5 +240,21 @@ public class StateMachineTesting {
         stateMachine.SwitchState(GameStateType.MainMenu);
 
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+    }
+
+    [Test]
+    // Testing that non-KeyPress actions do not affect menu state
+    public void TestKeyActionOtherThanPressDoesNothing() {
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<MainMenu>());
+
+        var menu = (MainMenu) stateMachine.ActiveState;
+
+        // Send a KeyboardAction that is not KeyPress
+        menu.HandleKeyEvent(KeyboardAction.KeyRelease, KeyboardKey.Up);
+
+        menu.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Enter);
+
+        // Should start the game
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
     }
 }

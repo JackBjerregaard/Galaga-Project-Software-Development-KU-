@@ -5,9 +5,12 @@ using Breakout;
 using Breakout.Entities;
 using Breakout.Events;
 using Breakout.GameComponents;
+using Breakout.Handlers;
+using Breakout.Timers;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
+
 
 public class FallingEntityManagerTests {
     private FallingEntityManager manager;
@@ -23,7 +26,9 @@ public class FallingEntityManagerTests {
             new DynamicShape(new Vector2(0.5f, 0.1f), new Vector2(0.13f, 0.02f)),
             new NoImage()
         );
-
+        var dummyTimer = new LevelTimer(60);
+        HazardHandler.Player = dummyPlayer;
+        HazardHandler.Timer = dummyTimer;/*  */
     }
     [Test]
     public void PowerUpSpawnEvent_AddsEntity() {

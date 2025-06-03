@@ -8,23 +8,23 @@ public class LevelContentParser {
         return new Level(map, metadata, legend);
     }
     private static string extractSection(string content, string startMarker, string endMarker) {
-    if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(startMarker) || string.IsNullOrEmpty(endMarker)) {
-        return string.Empty;
-    }
-    int startIndex = content.IndexOf(startMarker);
-    if (startIndex == -1) {
-        return string.Empty;
-    }
+        if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(startMarker) || string.IsNullOrEmpty(endMarker)) {
+            return string.Empty;
+        }
+        int startIndex = content.IndexOf(startMarker);
+        if (startIndex == -1) {
+            return string.Empty;
+        }
 
-    int endIndex = content.IndexOf(endMarker);
-    if (endIndex == -1 || endIndex <= startIndex) {
-        return string.Empty;
-    }
+        int endIndex = content.IndexOf(endMarker);
+        if (endIndex == -1 || endIndex <= startIndex) {
+            return string.Empty;
+        }
 
-    startIndex += startMarker.Length;
+        startIndex += startMarker.Length;
 
-    string section = content.Substring(startIndex, endIndex - startIndex);
-    return section.Trim();
+        string section = content.Substring(startIndex, endIndex - startIndex);
+        return section.Trim();
     }
 
     private static char[][] ParseMapSection(string mapSection) {

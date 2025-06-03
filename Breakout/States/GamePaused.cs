@@ -1,84 +1,62 @@
 namespace Breakout.States;
 
-using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Breakout;
-using Breakout.Utilities;
-using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
 using DIKUArcade.Input;
 
+/// <summary>
+/// Represents the pause menu state, allowing the player to resume or quit to main menu.
+/// </summary>
+public class GamePaused : MenuStateBase {
 
-public class GamePaused : IGameState {
-    private Text continueGame;
-    private Text mainMenu;
-    private StateMachine stateMachine;
-    private Image backGroundImage;
-    private StationaryShape backGroundShape;
-    private int active = 0;
-
-    public GamePaused(StateMachine stateMachine) {
-        this.stateMachine = stateMachine;
-        continueGame = new Text("Continue", new Vector2(0.3f, 0.6f), 0.7f);
-        mainMenu = new Text("Main menu", new Vector2(0.3f, 0.5f), 0.7f);
-        backGroundImage = new Image("Breakout.Assets.Images.SpaceBackground.png");
-        backGroundShape = new StationaryShape(
-            new Vector2(0.0f, 0.0f),
-            new Vector2(1.0f, 1f)
-        );
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GamePaused"/> class with the given state machine.
+    /// </summary>
+    /// <param name="stateMachine">Reference to the game state machine.</param>
+    public GamePaused(StateMachine stateMachine)
+        : base(
+            stateMachine,
+            new List<Text> {
+                new Text("Continue", new Vector2(0.3f, 0.6f), 0.7f),
+                new Text("Main menu", new Vector2(0.3f, 0.5f), 0.7f)
+            },
+            new Image("Breakout.Assets.Images.SpaceBackground.png"),
+            new StationaryShape(new Vector2(0.0f, 0.0f), new Vector2(1.0f, 1.0f))
+        ) {
     }
 
-    public void Update() {
-    }
-
-    public void Render(WindowContext context) {
-        backGroundImage.Render(context, backGroundShape);
-
-        RenderMenuButton(continueGame, 0, context);
-        RenderMenuButton(mainMenu, 1, context);
-    }
-
-    private void RenderMenuButton(Text button, int index, WindowContext context) {
-        if (index == active) {
-            button.SetColor(255, 0, 0); // Red
-        } else {
-            button.SetColor(255, 255, 255); // White
+    /// <summary>
+    /// Executes the action of the currently selected pause menu item.
+    /// Continues the game or returns to main menu.
+    /// </summary>
+    public override void ExecuteSelection() {
+        switch (active) {
+            case 0:
+                if (stateMachine.PreviousState is GameRunning running) {
+                    running.ResumeTimer();
+                }
+                stateMachine.ActiveState = stateMachine.PreviousState;
+                break;
+            case 1:
+                stateMachine.ActiveState = new MainMenu(stateMachine);
+                break;
         }
-        TextUtils.CenterTextX(button);
-        button.Render(context);
     }
 
-    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
+    /// <summary>
+    /// Handles keyboard events for Pause Menu navigation and unpausing.
+    /// </summary>
+    /// <param name="action">The keyboard action (press, release).</param>
+    /// <param name="key">The keyboard key pressed.</param>
+    public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Escape) {
             stateMachine.ActiveState = stateMachine.PreviousState;
+            return;
         }
 
-        const int MAX_INDEX = 2;
-
-        if (action == KeyboardAction.KeyPress) {
-            switch (key) {
-                case KeyboardKey.Up:
-                    active = (active - 1 + MAX_INDEX) % MAX_INDEX;
-                    break;
-
-                case KeyboardKey.Down:
-                    active = (active + 1) % MAX_INDEX;
-                    break;
-
-                case KeyboardKey.Enter:
-                    if (active == 0) {
-                        if (stateMachine.PreviousState is GameRunning running) {
-                            running.ResumeTimer();
-                        }
-                        stateMachine.ActiveState = stateMachine.PreviousState;
-                    } else if (active == 1) {
-                        stateMachine.ActiveState = new MainMenu(stateMachine);
-                    }
-                    break;
-            }
-        }
+        base.HandleKeyEvent(action, key);
     }
 }

@@ -4,97 +4,64 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Breakout;
-using Breakout.PlayerRewards;
 using Breakout.Utilities;
-using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
-using DIKUArcade.Input;
 
-public class GameOver : IGameState {
-    private Text gameOver;
-    private Text endPoints;
-    private Text mainMenu;
-    private Text quit;
-    private StateMachine stateMachine;
-    private Image backGroundImage;
-    private Shape backGroundShape;
-    private int active = 0;
+/// <summary>
+/// Represents the game over screen, showing the outcome and final points.
+/// Allows the player to return to the main menu or quit the game.
+/// </summary>
+public class GameOver : MenuStateBase {
+    private readonly Text gameOver;
+    private readonly Text endPoints;
 
-    public GameOver(StateMachine stateMachine, int points, bool won) {
-        this.stateMachine = stateMachine;
-
-        if (won) {
-            gameOver = new Text("You Won!", new Vector2(0.1f, 0.7f), 0.7f);
-        } else {
-            gameOver = new Text("Game Lost", new Vector2(0.1f, 0.7f), 0.7f);
-        }
-
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GameOver"/> class.
+    /// Sets up the display text and menu options based on win/loss and points.
+    /// </summary>
+    /// <param name="stateMachine">Reference to the game state machine.</param>
+    /// <param name="points">The total points the player got.</param>
+    /// <param name="won">Indicates whether the player won or lost.</param>
+    public GameOver(StateMachine stateMachine, int points, bool won)
+        : base(
+            stateMachine,
+            new List<Text> {
+                new Text("Main menu", new Vector2(0.4f, 0.4f), 0.7f),
+                new Text("Quit", new Vector2(0.5f, 0.3f), 0.7f)
+            },
+            new Image("Breakout.Assets.Images.SpaceBackground.png"),
+            new StationaryShape(new Vector2(0.0f, 0.0f), new Vector2(1.0f, 1.0f))
+        ) {
+        gameOver = new Text(won ? "You Won!" : "Game Lost", new Vector2(0.1f, 0.7f), 0.7f);
         endPoints = new Text($"Your total points was: {points}", new Vector2(0.1f, 0.6f), 0.5f);
-
-        mainMenu = new Text("Main menu", new Vector2(0.4f, 0.4f), 0.7f);
-
-        quit = new Text("Quit", new Vector2(0.5f, 0.3f), 0.7f);
-
-        backGroundImage = new Image("Breakout.Assets.Images.SpaceBackground.png");
-        backGroundShape = new StationaryShape(
-            new Vector2(0.0f, 0.0f),
-            new Vector2(1.0f, 1f)
-        );
     }
 
-    public void Update() {
+    /// <summary>
+    /// Executes the action corresponding to the currently selected menu item.
+    /// Transitions to main menu or exits application.
+    /// </summary>
+    public override void ExecuteSelection() {
+        switch (active) {
+            case 0:
+                stateMachine.ActiveState = new MainMenu(stateMachine);
+                break;
+            case 1:
+                Environment.Exit(0);
+                break;
+        }
     }
 
-    public void Render(WindowContext context) {
-        backGroundImage.Render(context, backGroundShape);
-
+    /// <summary>
+    /// Renders the game over text and points along with the menu.
+    /// </summary>
+    /// <param name="context">The rendering context.</param>
+    public override void Render(WindowContext context) {
+        base.Render(context);
         TextUtils.CenterTextX(gameOver);
         TextUtils.CenterTextX(endPoints);
-        TextUtils.CenterTextX(mainMenu);
-        TextUtils.CenterTextX(quit);
-
         gameOver.Render(context);
         endPoints.Render(context);
-
-        RenderMenuButton(mainMenu, 0, context);
-        RenderMenuButton(quit, 1, context);
-    }
-
-
-
-
-    private void RenderMenuButton(Text button, int index, WindowContext context) {
-        if (index == active) {
-            button.SetColor(255, 0, 0); // Red
-        } else {
-            button.SetColor(255, 255, 255); // White
-        }
-        button.Render(context);
-    }
-
-    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
-        const int MAX_INDEX = 2;
-
-        if (action == KeyboardAction.KeyPress) {
-            switch (key) {
-                case KeyboardKey.Up:
-                    active = (active - 1 + MAX_INDEX) % MAX_INDEX;
-                    break;
-
-                case KeyboardKey.Down:
-                    active = (active + 1) % MAX_INDEX;
-                    break;
-
-                case KeyboardKey.Enter:
-                    if (active == 0) {
-                        stateMachine.ActiveState = new MainMenu(stateMachine);
-                    } else if (active == 1) {
-                        Environment.Exit(0);
-                    }
-                    break;
-            }
-        }
     }
 }

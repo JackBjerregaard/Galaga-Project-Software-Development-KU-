@@ -26,7 +26,7 @@ public class StateMachine {
         activeState = new MainMenu(this);
         PreviousState = activeState;
     }
-    public void SwitchState(GameStateType stateType) {
+    public virtual void SwitchState(GameStateType stateType) {
         switch (stateType) {
             case GameStateType.MainMenu:
                 ActiveState = new MainMenu(this);
@@ -39,7 +39,7 @@ public class StateMachine {
                 break;
         }
     }
-    public void SwitchState(GameStateType stateType, object data) {
+    public virtual void SwitchState(GameStateType stateType, object data) {
         switch (stateType) {
             case GameStateType.GameOver:
                 if (data is GameOverData gameOverData) {

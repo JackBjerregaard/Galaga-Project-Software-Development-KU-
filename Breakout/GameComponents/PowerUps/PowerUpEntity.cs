@@ -4,11 +4,12 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 
 public class PowerUpEntity : Entity {
-    public IPowerUp Effect {
+    public IEffect Effect {
         get;
     }
 
-    public PowerUpEntity(StationaryShape shape, IBaseImage image, IPowerUp effect) : base(shape, image) {
+    public PowerUpEntity(StationaryShape shape, IBaseImage image, IEffect effect)
+        : base(shape, image) {
         this.Effect = effect;
     }
 }

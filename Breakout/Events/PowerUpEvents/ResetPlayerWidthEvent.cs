@@ -1,6 +1,5 @@
 namespace Breakout.Events.PowerUpEvents;
 
-using System.Numerics;
 using Breakout.Entities;
 
 public class ResetPlayerWidthEvent {

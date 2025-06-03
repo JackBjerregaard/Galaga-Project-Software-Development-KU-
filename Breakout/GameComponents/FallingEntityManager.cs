@@ -50,7 +50,7 @@ public class FallingEntityManager {
     }
 
     private void OnPowerUpCollected(PowerUpCollectedEvent evt) {
-        PowerUpHandler.HandlePowerUpCollected(evt);
+        //now handled by PowerUpEventHandler
     }
     private void OnHazardCollected(HazardCollectedEvent evt) {
         HazardHandler.HandleHazardCollected(evt);
@@ -87,5 +87,8 @@ public class FallingEntityManager {
             return entity.Shape.Position.Y;
         }
         return 0f;
+    }
+    public void AddEntity(FallingEntity entity) {
+        fallingEntities.AddEntity(entity);
     }
 }

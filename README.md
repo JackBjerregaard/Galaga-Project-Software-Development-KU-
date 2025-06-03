@@ -45,15 +45,17 @@ dotnet test
 The game features a player-controlled paddle, a ball, and a series of blocks. Your goal is to destroy all the blocks on the screen before the timer runs out. You start with 3 lives, and you lose a life each time the last active ball hits the bottom of the screen.
 
 ### Movement
-Use the left and right arrow keys to move the paddle:
+Use the arrow keys to move the paddle:
 
     - Left Arrow: Move paddle left
 
     - Right Arrow: Move paddle right
 
 ### Starting Game
-The ball begins positioned above the paddle. To launch the ball, press the spacebar.
+The ball starts positioned above the paddle. Press the Spacebar to launch the ball.
 
+### Pausing Game
+Press Escape to pause the game. Use the Continue option to resumeue.
 
 ### Blocks
 There are various types of blocks:
@@ -64,8 +66,13 @@ There are various types of blocks:
 
 Destroying blocks awards points, displayed at the top center of the screen.
 
-Destroyed blocks may also spawn hazards or power-ups, described below.
+Certain blocks can spawn hazards or power-ups when destroyed.
 
+### Lives
+Your current lives are shown in the top-right corner and is set to 3 when you start. You lose a life when the ball touches the bottom of the screen. Lives may also be gained or lost through hazards and power-ups.
+
+### Timer
+The timer is displayed in the top-left corner and counts down every second. Time can be added or reduced via power-ups and hazards.
 
 ## Hazards and Power-Ups
 

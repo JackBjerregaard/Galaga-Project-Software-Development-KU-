@@ -3,16 +3,28 @@ namespace BreakoutTests.HazardTests;
 using System.Numerics;
 using Breakout;
 using Breakout.Entities;
+using Breakout.Events;
 using Breakout.Events.HazardEvents;
 using Breakout.GameComponents.Hazards;
-using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
-using DIKUArcade.Timers;
-using NUnit.Framework;
 using Breakout.Handlers;
 using Breakout.Timers;
-using Breakout.Events;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
+using NUnit.Framework;
 
+/// <summary>
+/// Contains unit tests for verifying the behavior and integration of hazard effects within our Breakout game.
+/// 
+/// This test suite covers:
+/// - The application of various hazard effects (e.g., SlownessEffect, ReduceTimeEffect, LoseLifeEffect) on players.
+/// - Correct event registration and timing of hazard-related events.
+/// - Validation of input parameters and error handling.
+/// - The creation of hazards via the HazardFactory, including correct effect assignment and positioning.
+/// - Interaction between hazard entities, effects, and the event bus.
+/// 
+/// These tests ensure that hazards modify player state as expected, events are dispatched and processed correctly,
+/// and that factory methods handle valid and invalid inputs appropriately.
+/// </summary>
 
 [TestFixture]
 public class HazardEffectsTests {
@@ -104,21 +116,18 @@ public class HazardEffectsTests {
         Assert.That(player.Shape.AsDynamicShape().Velocity.X, Is.EqualTo(0f));
     }
     [Test]
-    // This test verifies the null checks in SlownessEffect.Apply()
-    public void Apply_NullTimer_DoesNotThrow() {
+    // This test verifies that SlownessEffect.Apply() throws ArgumentNullException when player is null
+    public void Apply_NullPlayer_ThrowsArgumentNullException() {
         var slownessEffect = new SlownessEffect(0.5f, 1f);
 
-        // Should not throw an exception
-        Assert.DoesNotThrow(() => slownessEffect.Apply(player, null));
+        Assert.Throws<ArgumentNullException>(() => slownessEffect.Apply(null!, gameTimer));
     }
-
     [Test]
-    // This test verifies the null checks in SlownessEffect.Apply()
-    public void Apply_NullPlayer_DoesNotThrow() {
+    // This test verifies thatSlownessEffect.Apply() throws ArgumentNullException when timer is null
+    public void Apply_NullTimer_ThrowsArgumentNullException() {
         var slownessEffect = new SlownessEffect(0.5f, 1f);
 
-        // Should not throw an exception
-        Assert.DoesNotThrow(() => slownessEffect.Apply(null, gameTimer));
+        Assert.Throws<ArgumentNullException>(() => slownessEffect.Apply(player, null!));
     }
 
     [Test]

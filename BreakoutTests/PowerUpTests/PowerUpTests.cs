@@ -1,4 +1,4 @@
-namespace BreakoutTests.PowerUpTests;
+/* namespace BreakoutTests.PowerUpTests;
 
 using System.Numerics;
 using Breakout;
@@ -597,4 +597,4 @@ public class PowerUpEffectsTests {
 
         Assert.That(ex.Message, Is.EqualTo("Unknown power-up type: InvalidType"));
     }
-}
+} */

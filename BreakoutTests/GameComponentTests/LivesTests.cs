@@ -7,6 +7,12 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
 
+/// <summary>
+/// Contains unit tests for the <see cref="Lives"/> class,
+/// verifying correct behavior of life management logic such as
+/// initialization, life loss, life gain, invincibility, and related state handling.
+/// </summary>
+
 [TestFixture]
 public class LivesTest {
 
@@ -85,22 +91,22 @@ public class LivesTest {
     }
 
     [Test]
-    // Tests that after calling ResetLife, the player can lose a life again
-    public void ResetLife_AllowsLifeToBeLostAgain() {
+    // Tests that after calling ResetLifeLossFlag, the player can lose a life again
+    public void ResetLifeLossFlag_AllowsLifeToBeLostAgain() {
         var lives = new Lives(3);
         lives.LoseLife();
-        lives.ResetLife();
+        lives.ResetLifeLossFlag();
         lives.LoseLife();
 
         Assert.That(lives.GetLives(), Is.EqualTo(1));
     }
 
     [Test]
-    // Tests that ResetLife does not increase lives, it only resets the ability to lose a life again
-    public void ResetLife_DoesNotIncreaseLives() {
+    // Tests that ResetLifeLossFlag does not increase lives, it only resets the ability to lose a life again
+    public void ResetLifeLossFlag_DoesNotIncreaseLives() {
         var lives = new Lives(2);
         lives.LoseLife();
-        lives.ResetLife();
+        lives.ResetLifeLossFlag();
         Assert.That(lives.GetLives(), Is.EqualTo(1));
     }
 
@@ -123,7 +129,7 @@ public class LivesTest {
 
     [Test]
     // Tests a typical gameplay with losing lives, resetting, and handling ball active state
-    public void GameplaySimulation_LoseLife_ResetLife_HandleLivesLost() {
+    public void GameplaySimulation_LoseLife_ResetLifeLossFlag_HandleLivesLost() {
         var lives = new Lives(3);
 
         // Ball inactive, lose life
@@ -135,7 +141,7 @@ public class LivesTest {
         Assert.That(lives.GetLives(), Is.EqualTo(2));
 
         // Reset to allow losing life again
-        lives.ResetLife();
+        lives.ResetLifeLossFlag();
 
         // Ball inactive, lose life again
         Assert.IsTrue(lives.HandleLivesLost(false));
@@ -183,7 +189,7 @@ public class LivesTest {
         testPlayer.SetInvincible(false);
 
         lives.LoseLife();
-        lives.ResetLife();
+        lives.ResetLifeLossFlag();
         lives.LoseLife();
 
         Assert.That(lives.GetLives(), Is.EqualTo(0)); // lives should be clamped to 0
@@ -194,7 +200,7 @@ public class LivesTest {
     public void HandleLivesLost_LivesZero_ReturnsTrueWithoutLosingLife() {
         var lives = new Lives(1);
         lives.LoseLife();
-        lives.ResetLife();
+        lives.ResetLifeLossFlag();
 
         var result = lives.HandleLivesLost(false); // Ball inactive
 

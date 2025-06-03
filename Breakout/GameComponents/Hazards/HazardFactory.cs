@@ -6,8 +6,11 @@ using Breakout;
 using Breakout.Events.HazardEvents;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-
+/// <summary>
+/// Factory class for creating different hazard entities based on type.
+/// </summary>
 public class HazardFactory : IHazardFactory {
+    /// <inheritdoc/>
     public HazardEntity CreateHazard(String effectType, Vector2 position) {
         IHazardEffect effect;
         string imagePath;

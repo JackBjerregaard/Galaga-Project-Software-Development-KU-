@@ -1,24 +1,18 @@
-namespace Breakout.GameComponents.PowerUps.ConcretePowerUps;
+namespace Breakout.GameComponents.PowerUps.PowerUpEffect;
 
 using System;
-using Breakout.Entities;
-using Breakout.Entities.Ball;
 using Breakout.Events.PowerUpEvents;
-using Breakout.Timers;
-using DIKUArcade.Entities;
+using Breakout.GameComponents.PowerUps;
 
-public class MoreTimeEffect : IPowerUp {
+public class IncreaseTimeEffect : IEffect {
     private int secondsToAdd;
     private bool isApplied = false;
 
-    public MoreTimeEffect(int secondsToAdd = 10) {
+    public IncreaseTimeEffect(int secondsToAdd = 10) {
         this.secondsToAdd = secondsToAdd;
     }
 
-    public bool IsInstant => true;
-    public float Duration => 0f;
-
-    public void applyPowerUp(Player player, EntityContainer<Ball> balls, LevelTimer? timer = null) {
+    public void Activate(GameContext context) {
         if (isApplied)
             return;
         isApplied = true;
@@ -28,5 +22,6 @@ public class MoreTimeEffect : IPowerUp {
         BreakoutBus.GetBus().RegisterEvent(addTimeEvent);
         Console.WriteLine($"[MoreTimeEffect] Event registered: Adding {secondsToAdd} seconds to timer");
     }
+
 
 }
