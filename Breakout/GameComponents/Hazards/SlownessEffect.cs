@@ -4,6 +4,7 @@ using Breakout;
 using Breakout.Entities;
 using Breakout.Events.HazardEvents;
 using DIKUArcade.Timers;
+
 /// <summary>
 /// A hazard effect that temporarily slows down the player.
 /// </summary>
@@ -33,11 +34,9 @@ public class SlownessEffect : IHazardEffect {
         var originalVelocity = player.Shape.AsDynamicShape().Velocity;
 
         player.SpeedScalar = 0.5f;
-        Console.WriteLine($"Slowness applied: speed multiplier set to {slowFactor}");
 
         var resetEvent = new SlownessEvent(player, originalVelocity.X);
         var time = TimePeriod.NewSeconds(duration);
         BreakoutBus.GetBus().RegisterTimedEvent(resetEvent, time);
-
     }
 }
