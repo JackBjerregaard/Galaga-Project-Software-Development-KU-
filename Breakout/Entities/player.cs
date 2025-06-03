@@ -2,6 +2,7 @@ namespace Breakout.Entities;
 
 using System;
 using System.Numerics;
+using System.Security.Cryptography.X509Certificates;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
@@ -22,7 +23,7 @@ public class Player : Entity {
     }
 
     private bool isInvincible = false;
-
+    const float NORMAL_WIDTH = 0.13f;
     public Player(DynamicShape shape, IBaseImage image) : base(shape, image) {
     }
 
@@ -75,6 +76,15 @@ public class Player : Entity {
             float centerX = Utilities.ShapeUtils.GetCentreX(Shape);
             float bottomY = 0.1f;
             dynamicShape.Position = new Vector2(centerX, bottomY);
+        }
+    }
+    public void ResetWidth() {
+        if (Shape is DynamicShape dynamicShape) {
+            float currentCenterX = Utilities.ShapeUtils.GetCentreX(dynamicShape);
+            float newX = currentCenterX - NORMAL_WIDTH / 2f;
+            newX = Math.Clamp(newX, 0.0f, 1.0f - NORMAL_WIDTH);
+            dynamicShape.Extent = new Vector2(NORMAL_WIDTH, dynamicShape.Extent.Y);
+            dynamicShape.Position = new Vector2(newX, dynamicShape.Position.Y);
         }
     }
 

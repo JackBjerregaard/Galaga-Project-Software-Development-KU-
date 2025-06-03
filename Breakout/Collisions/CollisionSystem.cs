@@ -19,6 +19,7 @@ public class CollisionSystem {
         foreach (var strategy in strategies) {
             if (strategy.CanHandle(ball, other)) {
                 strategy.Handle(ball, other, context);
+                break;
             }
         }
     }

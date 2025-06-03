@@ -7,6 +7,6 @@ public class ResetPointsEvent {
     /// <summary>
     /// Initializes a new instance of the <see cref="ResetPointsEvent"/> class.
     /// </summary>
-    public ResetPointsEvent(){
+    public ResetPointsEvent() {
     }
 }

@@ -13,7 +13,9 @@ public class PointsManager {
     /// <summary>
     /// Gets the current total points accumulated by the player.
     /// </summary>
-    public int TotalPoints { get; private set; }
+    public int TotalPoints {
+        get; private set;
+    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PointsManager"/> class 
@@ -58,7 +60,7 @@ public class PointsManager {
         }
         TotalPoints += points;
     }
-    
+
     /// <summary>
     /// Event handler for resetting points.
     /// Resets total points to zero.

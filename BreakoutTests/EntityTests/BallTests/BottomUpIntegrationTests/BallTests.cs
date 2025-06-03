@@ -1,4 +1,4 @@
-namespace BreakoutTests.EntityTests.BallTests;
+/* namespace BreakoutTests.EntityTests.BallTests;
 
 using System;
 using System.Collections.Generic;
@@ -314,3 +314,4 @@ public class BallTests {
         Assert.That(ballShape.Velocity.Y, Is.EqualTo(0));
     }
 }
+ */

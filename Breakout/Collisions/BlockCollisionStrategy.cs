@@ -39,6 +39,7 @@ public class BlockCollisionStrategy : ICollisionStrategy {
 
                     if (pointsManager != null) {
                         block.Hit();
+
                     }
                 }
             });

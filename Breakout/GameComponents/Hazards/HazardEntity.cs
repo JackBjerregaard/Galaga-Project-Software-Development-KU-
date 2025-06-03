@@ -10,7 +10,9 @@ public class HazardEntity : Entity {
     /// <summary>
     /// The effect triggered when collected.
     /// </summary>
-    public IHazardEffect Effect { get; }
+    public IHazardEffect Effect {
+        get;
+    }
 
     /// <summary>
     /// Initializes the entity with shape, image, and effect.

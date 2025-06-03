@@ -16,7 +16,7 @@ using DIKUArcade.GUI;
 public class GameOver : MenuStateBase {
     private readonly Text gameOver;
     private readonly Text endPoints;
-    
+
     /// <summary>
     /// Initializes a new instance of the <see cref="GameOver"/> class.
     /// Sets up the display text and menu options based on win/loss and points.

@@ -3,14 +3,14 @@ namespace BreakoutTests.HazardTests;
 using System.Numerics;
 using Breakout;
 using Breakout.Entities;
+using Breakout.Events;
 using Breakout.Events.HazardEvents;
 using Breakout.GameComponents.Hazards;
+using Breakout.Handlers;
+using Breakout.Timers;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using NUnit.Framework;
-using Breakout.Handlers;
-using Breakout.Timers;
-using Breakout.Events;
 
 /// <summary>
 /// Contains unit tests for verifying the behavior and integration of hazard effects within our Breakout game.

@@ -3,13 +3,17 @@ namespace Breakout.States;
 using System.Numerics;
 using Breakout;
 using Breakout.Blocks;
+using Breakout.Collisions;
 using Breakout.Entities;
 using Breakout.Entities.Ball;
 using Breakout.Events;
-using Breakout.Events.PowerUpEvents;
 using Breakout.Events.HazardEvents;
+using Breakout.Events.PowerUpEvents;
 using Breakout.GameComponents;
+using Breakout.GameComponents.PowerUps;
+using Breakout.GameComponents.PowerUps.PowerUpEffect;
 using Breakout.Handlers;
+using Breakout.Handlers.PowerUps;
 using Breakout.LevelLoader;
 using Breakout.PlayerRewards;
 using Breakout.Timers;
@@ -19,8 +23,6 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using Breakout.GameComponents.PowerUps.ConcretePowerUps;
-using Breakout.Collisions;
 
 public class GameRunning : IGameState {
     //-----------------------------------------------------
@@ -29,6 +31,7 @@ public class GameRunning : IGameState {
     private GameEventBus gameEventBus;
     private StateMachine stateMachine;
     private bool gameStarted = false;
+    private EventCoordinator eventCoordinator;
 
     //-----------------------------------------------------
     // Game Entities
@@ -91,7 +94,6 @@ public class GameRunning : IGameState {
         pointsDisplay = new PointsDisplay(pointsManager, backgroundImage, shape);
 
         fallingEntityManager = new FallingEntityManager();
-        LoadLevel(LevelManager.GetCurrentLevel());
 
         timerText = new Text($"Time: {0}", new Vector2(0.05F, 0.95F), 0.40f);
         timerText.SetColor(255, 255, 255);
@@ -100,6 +102,13 @@ public class GameRunning : IGameState {
         livesText = new Text($"Lives: {livesHandler.GetLives()}", new Vector2(0.80F, 0.95F), 0.40f);
         livesText.SetColor(255, 255, 255);
 
+        var powerUpActivator = new PowerUpActivator(new PowerUpFactory());
+        var livesManager = new LivesManager(livesHandler, livesText);
+        var playerEffectManager = new PlayerEffectManager();
+
+        eventCoordinator = new EventCoordinator(powerUpActivator, livesManager, playerEffectManager, gameEventBus, player, balls, timer);
+
+        LoadLevel(LevelManager.GetCurrentLevel());
 
         HazardHandler.Player = player;
         if (timer != null) {
@@ -107,10 +116,6 @@ public class GameRunning : IGameState {
         } else {
             Console.WriteLine("[GameRunning] Warning: Timer not initialized. Hazard effects may fail.");
         }
-
-        PowerUpHandler.Player = player;
-        PowerUpHandler.balls = balls;
-        PowerUpHandler.Timer = timer;
 
 
     }
@@ -144,44 +149,32 @@ public class GameRunning : IGameState {
             levelTime = int.Parse(level.Metadata["Time"]);
             timer = new LevelTimer(levelTime);
             HazardHandler.Timer = timer;
-            PowerUpHandler.Timer = timer;
+            eventCoordinator.UpdateTimer(timer);
         } else {
             timer = null;
+            eventCoordinator.UpdateTimer(null);
         }
     }
 
 
     private void ResetLevel() {
         WidePlayerEffect.ResetEffect();
+        DoubleSpeedEffect.ResetEffect();
+        PlayerInvincibilityEffect.ResetEffect();
+
         if (player != null) {
             player.ResetSpeedMultiplier();
             player.SetInvincible(false);
             player.ResetPosition();
-
-            if (player.Shape is DynamicShape shape) {
-                float originalWidth = 0.13f;
-                float newX = 0.5f - originalWidth / 2;
-
-                shape.Extent = new Vector2(originalWidth, shape.Extent.Y);
-                shape.Position = new Vector2(newX, shape.Position.Y);
-            }
+            player.ResetWidth();
         }
 
-        if (fallingEntityManager != null) {
-            fallingEntityManager.Reset();
-        }
-
-        if (balls != null) {
-            balls.ClearContainer();
-            ballManagers.Clear();
-            CreateBall();
-        }
-
+        fallingEntityManager?.Reset();
+        balls?.ClearContainer();
+        ballManagers.Clear();
+        CreateBall();
         gameStarted = false;
-
-        if (gameEventBus != null) {
-            gameEventBus.ProcessEvents();
-        }
+        gameEventBus?.ProcessEvents();
 
         Console.WriteLine("[GameRunning] All power-ups, entities, and balls reset");
     }
@@ -246,80 +239,28 @@ public class GameRunning : IGameState {
         }
     }
 
-    private void OnAddLivesEvent(AddLivesEvent evt) {
-        if (livesHandler.IsPlayerDead()) {
-            return;
-        }
-
-        int currentLives = livesHandler.GetLives();
-        int maxLives = evt.MaxLives;
-
-        int livesToActuallyAdd = Math.Min(evt.LivesAdded, maxLives - currentLives);
-
-        for (int i = 0; i < livesToActuallyAdd; i++) {
-            livesHandler.GainLife();
-        }
-        UpdateLivesUI();
-        Console.WriteLine($"[AddLivesEvent] Added {livesToActuallyAdd} lives. Current lives: {livesHandler.GetLives()}");
-    }
-
     private void OnSlownessEvent(SlownessEvent evt) {
         if (evt.Player.Shape is DynamicShape shape) {
             evt.Player.ResetSpeedMultiplier();
             Console.WriteLine($"[SlownessEvent] Speed multiplier reset to normal");
         }
     }
-    private void OnSpeedResetEvent(SpeedResetEvent evt) {
-        if (evt.Player != null) {
-            evt.Player.ResetSpeedMultiplier();
-            Console.WriteLine("[SpeedResetEvent] Player speed reset to normal");
-        }
-    }
-    private void UpdateLivesUI() {
-        livesText.SetText($"Lives: {livesHandler.GetLives()}");
-    }
-    private void OnPlayerInvincibilityEndEvent(PlayerInvincibilityEndEvent evt) {
-        if (evt.Player != null) {
-            evt.Player.SetInvincible(false);
-            Console.WriteLine("[GameRunning] Player invincibility ended");
-        }
-    }
-    private void OnResetPlayerWidthEvent(ResetPlayerWidthEvent evt) {
-        if (evt.Player != null && evt.Player.Shape is DynamicShape shape) {
-            float currentCenter = shape.Position.X + shape.Extent.X / 2;
 
-            float newX = currentCenter - evt.OriginalWidth / 2;
-
-            newX = Math.Clamp(newX, 0.0f, 1.0f - evt.OriginalWidth);
-
-            shape.Extent = new Vector2(evt.OriginalWidth, shape.Extent.Y);
-            shape.Position = new Vector2(newX, shape.Position.Y);
-
-            WidePlayerEffect.ResetEffect();
-
-            Console.WriteLine("[GameRunning] Player width reset to normal");
-        }
-    }
     private void SubscribeToEvents() {
         gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLifeEvent);
         gameEventBus.Subscribe<SlownessEvent>(OnSlownessEvent);
         gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
-        gameEventBus.Subscribe<AddLivesEvent>(OnAddLivesEvent);
-        gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
-        gameEventBus.Subscribe<SpeedResetEvent>(OnSpeedResetEvent);
-        gameEventBus.Subscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
-        gameEventBus.Subscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
+        /*         gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
+         */
     }
 
     private void UnsubscribeFromEvents() {
         gameEventBus.Unsubscribe<LoseLifeEvent>(OnLoseLifeEvent);
         gameEventBus.Unsubscribe<SlownessEvent>(OnSlownessEvent);
         gameEventBus.Unsubscribe<ReduceTimeEvent>(OnReduceTimeEvent);
-        gameEventBus.Unsubscribe<AddLivesEvent>(OnAddLivesEvent);
-        gameEventBus.Unsubscribe<AddTimeEvent>(OnAddTimeEvent);
-        gameEventBus.Unsubscribe<SpeedResetEvent>(OnSpeedResetEvent);
-        gameEventBus.Unsubscribe<PlayerInvincibilityEndEvent>(OnPlayerInvincibilityEndEvent);
-        gameEventBus.Unsubscribe<ResetPlayerWidthEvent>(OnResetPlayerWidthEvent);
+        /*        gameEventBus.Unsubscribe<AddTimeEvent>(OnAddTimeEvent);
+        */
+        eventCoordinator?.UnsubscribeFromEvents();
     }
     //-----------------------------------------------------
     // Life Management
@@ -379,7 +320,7 @@ public class GameRunning : IGameState {
                 collisionSystem.HandleCollision(ball, player);
                 collisionSystem.HandleCollision(ball, blocks, pointsManager);
                 collisionSystem.HandleCollision(ball, null);
-                
+
             }
         });
 

@@ -7,7 +7,9 @@ public class ReduceTimeEvent {
     /// <summary>
     /// The number of seconds to subtract from the timer.
     /// </summary>
-    public int SecondsToReduce { get; }
+    public int SecondsToReduce {
+        get;
+    }
 
     public ReduceTimeEvent(int secondsToReduce) {
         SecondsToReduce = secondsToReduce;

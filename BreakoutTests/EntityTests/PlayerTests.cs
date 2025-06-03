@@ -127,7 +127,7 @@ public class TestsPlayer {
     // Testing to verify that player is a rectangular shape
     public void PlayerIsRectangularShape() {
         Assert.That(testPlayer.Shape, Is.Not.Null);
-       
+
         var shape = testPlayer.Shape;
 
         Assert.IsInstanceOf<DynamicShape>(shape, "Player shape is not a dynamic shape");

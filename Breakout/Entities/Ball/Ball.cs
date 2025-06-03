@@ -13,7 +13,6 @@ public class Ball : Entity, IBall {
     public bool IsActive {
         get; private set;
     }
-    private Vector2 velocity;
     private Vector2 startPosition;
     public Ball(DynamicShape shape, IBaseImage image) : base(shape, image) {
         startPosition = shape.Position;
@@ -54,10 +53,9 @@ public class Ball : Entity, IBall {
 
     public void ChangeSpeed(float newSpeed) {
         Speed = newSpeed;
-        if (IsActive && Shape is DynamicShape dynamicShape && dynamicShape.Velocity != Vector2.Zero) {
+        if (Shape is DynamicShape dynamicShape && dynamicShape.Velocity != Vector2.Zero) {
             Vector2 newVelocity = Vector2.Normalize(dynamicShape.Velocity) * Speed;
             dynamicShape.ChangeVelocity(newVelocity);
         }
     }
 }
-

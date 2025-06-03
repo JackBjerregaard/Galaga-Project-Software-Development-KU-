@@ -7,7 +7,9 @@ public class LoseLifeEvent {
     /// <summary>
     /// The number of lives lost.
     /// </summary>
-    public int LivesLost { get; }
+    public int LivesLost {
+        get;
+    }
 
     public LoseLifeEvent(int livesLost) {
         LivesLost = livesLost;

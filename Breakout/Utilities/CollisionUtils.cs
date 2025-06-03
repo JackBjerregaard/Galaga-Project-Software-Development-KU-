@@ -1,17 +1,18 @@
 namespace Breakout.Utilities;
 
 using System.Numerics;
+using Breakout.Entities.Ball;
 using DIKUArcade.Entities;
 using DIKUArcade.Physics;
-using Breakout.Entities.Ball;
 
 
 public static class CollisionUtils {
     private const float POSITION_OFFSET = 0.001f;
 
     public static void AdjustBallPosition(IBall ball, Vector2 normal, Shape otherShape) {
-        if (ball.Shape is not DynamicShape ballShape) return;
-        
+        if (ball.Shape is not DynamicShape ballShape)
+            return;
+
         if (normal.X != 0) {
             float overlap = ShapeUtils.GetOverlapX(ballShape, otherShape);
             ball.AdjustPosition(new Vector2(

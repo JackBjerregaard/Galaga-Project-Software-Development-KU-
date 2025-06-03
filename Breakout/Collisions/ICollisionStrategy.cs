@@ -1,5 +1,5 @@
-using DIKUArcade.Entities;
 using Breakout.Entities.Ball;
+using DIKUArcade.Entities;
 
 public interface ICollisionStrategy {
     bool CanHandle(IBall ball, object? other);

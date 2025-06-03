@@ -16,19 +16,23 @@ public static class HazardHandler {
     /// <summary>
     /// The player affected by hazard effects.
     /// </summary>
-    public static Player? Player { get; set; }
+    public static Player? Player {
+        get; set;
+    }
 
     /// <summary>
     /// The level timer used for timed hazard effects.
     /// </summary>
-    public static LevelTimer? Timer { get; set; }
+    public static LevelTimer? Timer {
+        get; set;
+    }
 
     /// <summary>
     /// Handles a collected hazard by creating the corresponding effect and applying it to the player.
     /// </summary>
     /// <param name="evt">The hazard collection event.</param>
     public static void HandleHazardCollected(HazardCollectedEvent evt) {
-       if (Player == null || Timer == null) {
+        if (Player == null || Timer == null) {
             throw new InvalidOperationException("Player or Timer is not initialized. Cannot apply hazard effect.");
         }
 
