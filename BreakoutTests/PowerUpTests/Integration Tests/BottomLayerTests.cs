@@ -36,7 +36,6 @@ public class BottomLayerTests {
     [Test]
     [Category("DoubleSpeedEffect")]
     public void DoubleSpeedEffect_AppliesCorrectSpeedMultiplier() {
-        // Precondition: Player starts with normal speed
         Assert.That(testPlayer.SpeedScalar, Is.EqualTo(1.0f), "Player should start with normal speed");
 
         var effect = new DoubleSpeedEffect(3.0f, 10.0f);
@@ -48,7 +47,6 @@ public class BottomLayerTests {
     [Test]
     [Category("DoubleSpeedEffect")]
     public void DoubleSpeedEffect_IncrementsActiveTimerCount() {
-        // Precondition: No active timers initially
         Assert.That(DoubleSpeedEffect.ActiveTimers, Is.EqualTo(0), "Should start with no active timers");
 
         var effect = new DoubleSpeedEffect(2.0f, 10.0f);
@@ -60,7 +58,6 @@ public class BottomLayerTests {
     [Test]
     [Category("DoubleSpeedEffect")]
     public void DoubleSpeedEffect_MultipleActivations_IncrementsTimerCount() {
-        // Precondition: No active timers initially
         Assert.That(DoubleSpeedEffect.ActiveTimers, Is.EqualTo(0), "Should start with no active timers");
 
         var effect1 = new DoubleSpeedEffect(2.0f, 10.0f);
@@ -80,7 +77,6 @@ public class BottomLayerTests {
 
         DoubleSpeedEffect.ResetEffect();
 
-        // Should be able to activate again after reset
         var newEffect = new DoubleSpeedEffect(2.0f, 10.0f);
         newEffect.Activate(testContext);
         Assert.That(DoubleSpeedEffect.ActiveTimers, Is.EqualTo(1));
@@ -103,7 +99,6 @@ public class BottomLayerTests {
     [Test]
     [Category("WidePlayerEffect")]
     public void WidePlayerEffect_ChangesPlayerWidth() {
-        // Precondition: Player starts with normal width
         const float NORMAL_WIDTH = 0.13f;
         Assert.That(testPlayer.Shape.Extent.X, Is.EqualTo(NORMAL_WIDTH), "Player should start with normal width");
 
@@ -118,7 +113,6 @@ public class BottomLayerTests {
     [Test]
     [Category("WidePlayerEffect")]
     public void WidePlayerEffect_IncrementsActiveTimerCount() {
-        // Precondition: No active timers initially
         Assert.That(WidePlayerEffect.ActiveTimers, Is.EqualTo(0), "Should start with no active timers");
 
         var effect = new WidePlayerEffect(10.0f, 1.5f);
@@ -135,7 +129,6 @@ public class BottomLayerTests {
 
         WidePlayerEffect.ResetEffect();
 
-        // Should be able to activate again after reset
         var newEffect = new WidePlayerEffect(10.0f, 1.5f);
         newEffect.Activate(testContext);
         Assert.That(WidePlayerEffect.ActiveTimers, Is.EqualTo(1));
@@ -144,7 +137,6 @@ public class BottomLayerTests {
     [Test]
     [Category("WidePlayerEffect")]
     public void WidePlayerEffect_MultipleActivations_RefreshesEffect() {
-        // Precondition: No active timers initially
         Assert.That(WidePlayerEffect.ActiveTimers, Is.EqualTo(0), "Should start with no active timers");
 
         var effect1 = new WidePlayerEffect(10.0f, 1.5f);
@@ -161,7 +153,6 @@ public class BottomLayerTests {
     [Test]
     [Category("PlayerInvincibilityEffect")]
     public void PlayerInvincibilityEffect_SetsInvincibilityTrue() {
-        // Precondition: Player starts vulnerable
         Assert.That(testPlayer.IsInvincible, Is.False, "Player should start vulnerable");
 
         var effect = new PlayerInvincibilityEffect(10.0f);
@@ -173,7 +164,6 @@ public class BottomLayerTests {
     [Test]
     [Category("PlayerInvincibilityEffect")]
     public void PlayerInvincibilityEffect_IncrementsActiveTimerCount() {
-        // Precondition: No active timers initially
         Assert.That(PlayerInvincibilityEffect.ActiveTimers, Is.EqualTo(0), "Should start with no active timers");
 
         var effect = new PlayerInvincibilityEffect(10.0f);
@@ -483,13 +473,11 @@ public class BottomLayerTests {
     [Test]
     [Category("StaticMethods")]
     public void WidePlayerEffect_ResetEffect_SetsIsAppliedToFalse() {
-        // Activate effect first
         var effect = new WidePlayerEffect();
         effect.Activate(testContext);
 
         WidePlayerEffect.ResetEffect();
 
-        // Should be able to activate again (proving isApplied was reset)
         var newEffect = new WidePlayerEffect();
         Assert.DoesNotThrow(() => newEffect.Activate(testContext));
     }
@@ -497,13 +485,11 @@ public class BottomLayerTests {
     [Test]
     [Category("StaticMethods")]
     public void DoubleSpeedEffect_ResetEffect_SetsAppliedToFalse() {
-        // Activate effect first
         var effect = new DoubleSpeedEffect();
         effect.Activate(testContext);
 
         DoubleSpeedEffect.ResetEffect();
 
-        // Should be able to activate again (proving applied was reset)
         var newEffect = new DoubleSpeedEffect();
         Assert.DoesNotThrow(() => newEffect.Activate(testContext));
     }
@@ -511,13 +497,11 @@ public class BottomLayerTests {
     [Test]
     [Category("StaticMethods")]
     public void PlayerInvincibilityEffect_ResetEffect_SetsAppliedToFalse() {
-        // Activate effect first
         var effect = new PlayerInvincibilityEffect();
         effect.Activate(testContext);
 
         PlayerInvincibilityEffect.ResetEffect();
 
-        // Should be able to activate again (proving applied was reset)
         var newEffect = new PlayerInvincibilityEffect();
         Assert.DoesNotThrow(() => newEffect.Activate(testContext));
     }

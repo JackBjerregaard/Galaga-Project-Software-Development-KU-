@@ -62,7 +62,6 @@ public class MiddleLayerTests {
     [Test]
     [Category("PowerUpActivator")]
     public void PowerUpActivator_ValidPowerUp_CallsFactory() {
-        // Precondition: Factory hasn't been called yet
         Assert.That(testFactory.CreateEffectCalls.Count, Is.EqualTo(0));
 
         var evt = new PowerUpCollectedEvent("SpeedPowerUp");
@@ -76,7 +75,6 @@ public class MiddleLayerTests {
     [Test]
     [Category("PowerUpActivator")]
     public void PowerUpActivator_ValidPowerUp_ActivatesEffect() {
-        // Precondition: No effects activated yet
         Assert.That(testFactory.CreatedEffects.Count, Is.EqualTo(0));
 
         var evt = new PowerUpCollectedEvent("WidePowerUp");
@@ -91,19 +89,16 @@ public class MiddleLayerTests {
     [Test]
     [Category("PowerUpActivator")]
     public void PowerUpActivator_InvalidPowerUp_HandlesGracefully() {
-        // Precondition: Factory ready to throw exception
         testFactory.ShouldThrowOnUnknownType = true;
 
         var evt = new PowerUpCollectedEvent("InvalidType");
 
-        // Should handle exception gracefully
         Assert.DoesNotThrow(() => powerUpActivator.ActivatePowerUp(evt, testContext));
     }
 
     [Test]
     [Category("PowerUpActivator")]
     public void PowerUpActivator_MultipleActivations_ProcessesAll() {
-        // Precondition: Factory starts clean
         Assert.That(testFactory.CreateEffectCalls.Count, Is.EqualTo(0));
 
         powerUpActivator.ActivatePowerUp(new PowerUpCollectedEvent("SpeedPowerUp"), testContext);
@@ -112,7 +107,6 @@ public class MiddleLayerTests {
 
         Assert.That(testFactory.CreateEffectCalls.Count, Is.EqualTo(3));
 
-        // Simple checks - no complex Contains.Substring
         bool hasSpeed = testFactory.CreateEffectCalls.Contains("SpeedPowerUp");
         bool hasWide = testFactory.CreateEffectCalls.Contains("WidePowerUp");
         bool hasInvincible = testFactory.CreateEffectCalls.Contains("Invincible");
@@ -128,7 +122,6 @@ public class MiddleLayerTests {
 
         var evt = new PowerUpCollectedEvent("InvalidType");
 
-        // If catch block runs, method won't throw and no effect is created
         Assert.DoesNotThrow(() => powerUpActivator.ActivatePowerUp(evt, testContext));
         Assert.That(testFactory.CreatedEffects.Count, Is.EqualTo(0));
     }
@@ -138,7 +131,6 @@ public class MiddleLayerTests {
     [Test]
     [Category("LivesManager")]
     public void LivesManager_AddLives_IncreasesLivesCount() {
-        // Precondition: Player starts with 3 lives
         int initialLives = testLives.GetLives();
         Assert.That(initialLives, Is.EqualTo(3));
 
@@ -150,12 +142,10 @@ public class MiddleLayerTests {
     [Test]
     [Category("LivesManager")]
     public void LivesManager_AddLives_DeadPlayer_EarlyReturn() {
-        // Kill the player first
         while (!testLives.IsPlayerDead()) {
             testLives.LoseLife();
         }
 
-        // Precondition: Player is dead
         Assert.That(testLives.IsPlayerDead(), Is.True);
 
         int livesBeforeCall = testLives.GetLives();
@@ -164,7 +154,6 @@ public class MiddleLayerTests {
         var evt = new AddLivesEvent(2, 5);
         livesManager.HandleAddLives(evt);
 
-        // Verify early return - nothing should change
         Assert.That(testLives.GetLives(), Is.EqualTo(livesBeforeCall));
         Assert.That(testLivesText.GetCurrentText(), Is.EqualTo(textBeforeCall));
     }
@@ -172,43 +161,39 @@ public class MiddleLayerTests {
     [Test]
     [Category("LivesManager")]
     public void LivesManager_AddLives_UpdatesDisplayText() {
-        // Precondition: Display shows initial lives
         string initialText = testLivesText.GetCurrentText();
-        Assert.That(initialText, Does.Contain("3")); // Simple syntax
+        Assert.That(initialText, Does.Contain("3"));
 
         var evt = new AddLivesEvent(1, 5);
         livesManager.HandleAddLives(evt);
 
         string updatedText = testLivesText.GetCurrentText();
-        Assert.That(updatedText, Does.Contain("4")); // Simple syntax
+        Assert.That(updatedText, Does.Contain("4"));
     }
 
     [Test]
     [Category("LivesManager")]
     public void LivesManager_AddLives_RespectsMaxLives() {
-        // Precondition: Player has 3 lives
         Assert.That(testLives.GetLives(), Is.EqualTo(3));
 
-        var evt = new AddLivesEvent(5, 4); // Try to add 5, but max is 4
+        var evt = new AddLivesEvent(5, 4);
         livesManager.HandleAddLives(evt);
 
-        Assert.That(testLives.GetLives(), Is.EqualTo(4)); // Should cap at max
+        Assert.That(testLives.GetLives(), Is.EqualTo(4));
     }
 
     [Test]
     [Category("LivesManager")]
     public void LivesManager_AddLives_DeadPlayer_DoesNothing() {
-        // Make player dead (lose all lives)
         while (!testLives.IsPlayerDead()) {
             testLives.LoseLife();
         }
-        // Precondition: Player is dead
         Assert.That(testLives.IsPlayerDead(), Is.True);
 
         var evt = new AddLivesEvent(2, 5);
         livesManager.HandleAddLives(evt);
 
-        Assert.That(testLives.GetLives(), Is.EqualTo(0)); // Should remain dead
+        Assert.That(testLives.GetLives(), Is.EqualTo(0));
     }
 
     // PlayerEffectManager Tests (Middle Layer with Drivers)
@@ -216,9 +201,7 @@ public class MiddleLayerTests {
     [Test]
     [Category("PlayerEffectManager")]
     public void PlayerEffectManager_SpeedReset_ResetsPlayerSpeed() {
-        // Setup: Player has modified speed
         testPlayer.SpeedScalar = 2.0f;
-        // Precondition: Player has boosted speed
         Assert.That(testPlayer.SpeedScalar, Is.EqualTo(2.0f));
 
         var evt = new SpeedResetEvent(testPlayer);
@@ -230,9 +213,7 @@ public class MiddleLayerTests {
     [Test]
     [Category("PlayerEffectManager")]
     public void PlayerEffectManager_InvincibilityEnd_RemovesInvincibility() {
-        // Setup: Player is invincible
         testPlayer.SetInvincible(true);
-        // Precondition: Player is invincible
         Assert.That(testPlayer.IsInvincible, Is.True);
 
         var evt = new PlayerInvincibilityEndEvent(testPlayer);
@@ -244,11 +225,9 @@ public class MiddleLayerTests {
     [Test]
     [Category("PlayerEffectManager")]
     public void PlayerEffectManager_WidthReset_ResetsPlayerWidth() {
-        // Setup: Player has modified width
         if (testPlayer.Shape is DynamicShape shape) {
-            shape.Extent = new Vector2(0.2f, shape.Extent.Y); // Wide player
+            shape.Extent = new Vector2(0.2f, shape.Extent.Y);
         }
-        // Precondition: Player has wide width
         Assert.That(testPlayer.Shape.Extent.X, Is.EqualTo(0.2f));
 
         var evt = new ResetPlayerWidthEvent(testPlayer, 0.13f);
@@ -260,16 +239,14 @@ public class MiddleLayerTests {
     [Test]
     [Category("PlayerEffectManager")]
     public void PlayerEffectManager_MultipleTimers_HandlesCorrectly() {
-        // Setup: Multiple speed timers active
         DoubleSpeedEffect.ActiveTimers = 3;
         testPlayer.SpeedScalar = 2.0f;
 
         var evt = new SpeedResetEvent(testPlayer);
         playerEffectManager.HandleSpeedReset(evt);
 
-        // Should decrement but not reset player (still 2 timers left)
         Assert.That(DoubleSpeedEffect.ActiveTimers, Is.EqualTo(2));
-        Assert.That(testPlayer.SpeedScalar, Is.EqualTo(2.0f)); // Speed unchanged
+        Assert.That(testPlayer.SpeedScalar, Is.EqualTo(2.0f));
     }
 
     // Simple Integration Tests
@@ -277,14 +254,11 @@ public class MiddleLayerTests {
     [Test]
     [Category("Integration")]
     public void MiddleLayer_PowerUpActivation_WorksEndToEnd() {
-        // Test: PowerUpActivator + TestFactory working together
-        // Precondition: System starts clean
         Assert.That(testFactory.CreateEffectCalls.Count, Is.EqualTo(0));
 
         var evt = new PowerUpCollectedEvent("ExtraLife");
         powerUpActivator.ActivatePowerUp(evt, testContext);
 
-        // Verify the chain worked
         Assert.That(testFactory.CreateEffectCalls.Count, Is.EqualTo(1));
         Assert.That(testFactory.CreatedEffects.Count, Is.EqualTo(1));
         Assert.That(testFactory.CreatedEffects[0].WasActivated, Is.True);
@@ -293,13 +267,11 @@ public class MiddleLayerTests {
     [Test]
     [Category("Integration")]
     public void MiddleLayer_LifeManagement_WorksEndToEnd() {
-        // Test: LivesManager + Lives + TestText working together
         int initialLives = testLives.GetLives();
 
         var evt = new AddLivesEvent(2, 6);
         livesManager.HandleAddLives(evt);
 
-        // Verify both lives and display updated
         Assert.That(testLives.GetLives(), Is.EqualTo(initialLives + 2));
 
         string displayText = testLivesText.GetCurrentText();
@@ -310,15 +282,12 @@ public class MiddleLayerTests {
     [Test]
     [Category("Integration")]
     public void MiddleLayer_EffectCleanup_WorksEndToEnd() {
-        // Test: PlayerEffectManager + Player working together
         testPlayer.SpeedScalar = 3.0f;
         testPlayer.SetInvincible(true);
 
-        // Apply cleanup events
         playerEffectManager.HandleSpeedReset(new SpeedResetEvent(testPlayer));
         playerEffectManager.HandleInvincibilityEnd(new PlayerInvincibilityEndEvent(testPlayer));
 
-        // Verify both effects were cleaned up
         Assert.That(testPlayer.SpeedScalar, Is.EqualTo(1.0f));
         Assert.That(testPlayer.IsInvincible, Is.False);
     }
@@ -326,12 +295,9 @@ public class MiddleLayerTests {
     [Test]
     [Category("Integration")]
     public void MiddleLayer_ErrorRecovery_HandlesProblems() {
-        // Test error handling
         Assert.DoesNotThrow(() => {
-            // Invalid power-up
             powerUpActivator.ActivatePowerUp(new PowerUpCollectedEvent("InvalidType"), testContext);
 
-            // Invalid life event
             livesManager.HandleAddLives(new AddLivesEvent(-1, 5));
         });
     }
@@ -345,12 +311,10 @@ public class MiddleLayerTests {
         var livesManager = new LivesManager(lives, livesText);
         var effectManager = new PlayerEffectManager();
 
-        // Create coordinator with VALID timer
         var coordinator = new EventCoordinator(
             powerUpActivator, livesManager, effectManager,
             BreakoutBus.GetBus(), testPlayer, testBalls, testTimer);
 
-        // Fire AddTimeEvent to trigger private OnAddTimeEvent with valid timer
         var addTimeEvent = new AddTimeEvent(15);
         BreakoutBus.GetBus().RegisterEvent(addTimeEvent);
         BreakoutBus.GetBus().ProcessEvents();
@@ -371,11 +335,9 @@ public class MiddleLayerTests {
             powerUpActivator, livesManager, effectManager,
             BreakoutBus.GetBus(), testPlayer, testBalls, testTimer);
 
-        // Fire actual event to trigger private OnPowerUpCollected method
         var powerUpEvent = new PowerUpCollectedEvent("ExtraLife");
         BreakoutBus.GetBus().RegisterEvent(powerUpEvent);
 
-        // Process the event
         BreakoutBus.GetBus().ProcessEvents();
 
         Assert.Pass("PowerUpCollected event processed");
@@ -391,12 +353,10 @@ public class MiddleLayerTests {
         var livesManager = new LivesManager(lives, livesText);
         var effectManager = new PlayerEffectManager();
 
-        // Create coordinator with NULL timer
         var coordinator = new EventCoordinator(
             powerUpActivator, livesManager, effectManager,
             BreakoutBus.GetBus(), testPlayer, testBalls, null);
 
-        // Fire AddTimeEvent to trigger private OnAddTimeEvent with null timer
         var addTimeEvent = new AddTimeEvent(10);
         BreakoutBus.GetBus().RegisterEvent(addTimeEvent);
         BreakoutBus.GetBus().ProcessEvents();

@@ -253,7 +253,6 @@ public class TopLayerTests {
     [Test]
     [Category("GameRunning")]
     public void GameRunning_EscapeKey_TriggersStateTransition() {
-        // Precondition: No state transitions yet
         Assert.That(testStateMachine.StateTransitions.Count, Is.EqualTo(0), "Should start with no transitions");
 
         gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
@@ -265,7 +264,6 @@ public class TopLayerTests {
     [Test]
     [Category("GameRunning")]
     public void GameRunning_SpaceKey_DoesNotCrash() {
-        // Test ball launch functionality
         Assert.DoesNotThrow(() =>
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Space));
     }
@@ -273,7 +271,6 @@ public class TopLayerTests {
     [Test]
     [Category("GameRunning")]
     public void GameRunning_PlayerMovement_DoesNotCrash() {
-        // Test player controls
         Assert.DoesNotThrow(() => {
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Left);
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Right);
@@ -285,7 +282,6 @@ public class TopLayerTests {
     [Test]
     [Category("GameRunning")]
     public void GameRunning_NKey_DoesNotCrash() {
-        // Test next level functionality
         Assert.DoesNotThrow(() =>
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.N));
     }
@@ -293,7 +289,6 @@ public class TopLayerTests {
     [Test]
     [Category("GameRunning")]
     public void GameRunning_BKey_DoesNotCrash() {
-        // Test create ball functionality
         Assert.DoesNotThrow(() =>
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.B));
     }
@@ -301,7 +296,6 @@ public class TopLayerTests {
     [Test]
     [Category("GameRunning")]
     public void GameRunning_KeyRelease_DoesNotCrash() {
-        // Test that key release events don't crash
         Assert.DoesNotThrow(() =>
             gameRunning.HandleKeyEvent(KeyboardAction.KeyRelease, KeyboardKey.Space));
     }
@@ -309,17 +303,14 @@ public class TopLayerTests {
     [Test]
     [Category("GameRunning")]
     public void GameRunning_PlusKey_DoesNotCrash() {
-        // Test game over trigger
         Assert.DoesNotThrow(() =>
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Plus));
     }
 
-    // Integration between Top Layer Components
 
     [Test]
     [Category("Integration")]
     public void GameRunning_And_FallingEntityManager_Integration() {
-        // Test that both components can work together
         Assert.DoesNotThrow(() => {
             gameRunning.Update();
             fallingEntityManager.Update(testPlayer);
@@ -329,7 +320,6 @@ public class TopLayerTests {
     [Test]
     [Category("Integration")]
     public void CompleteGameLoop_WithFallingEntities_DoesNotCrash() {
-        // Add a falling entity
         var entity = new FallingPowerUpEntity(
             new Vector2(0.5f, 0.8f),
             new Vector2(0.05f, 0.05f),
@@ -338,7 +328,6 @@ public class TopLayerTests {
         );
         fallingEntityManager.AddEntity(entity);
 
-        // Run complete game loop
         Assert.DoesNotThrow(() => {
             gameRunning.Update();
             fallingEntityManager.Update(testPlayer);
@@ -356,7 +345,6 @@ public class TopLayerTests {
         );
         fallingEntityManager.AddEntity(entity);
 
-        // Test that game state changes don't break falling entity manager
         Assert.DoesNotThrow(() => {
             fallingEntityManager.Update(testPlayer);
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
@@ -385,7 +373,6 @@ public class TopLayerTests {
         fallingEntityManager.AddEntity(powerUp);
         fallingEntityManager.AddEntity(hazard);
 
-        // Test complete integration
         Assert.DoesNotThrow(() => {
             for (int i = 0; i < 5; i++) {
                 gameRunning.Update();
@@ -394,12 +381,10 @@ public class TopLayerTests {
         });
     }
 
-    // State Management Tests
 
     [Test]
     [Category("StateManagement")]
     public void GameRunning_ConsistentState_ThroughUpdates() {
-        // Test that game maintains consistent state through updates
         Assert.DoesNotThrow(() => {
             for (int i = 0; i < 10; i++) {
                 gameRunning.Update();
@@ -410,7 +395,6 @@ public class TopLayerTests {
     [Test]
     [Category("StateManagement")]
     public void GameRunning_HandlesContinuousInput() {
-        // Test continuous input handling
         Assert.DoesNotThrow(() => {
             for (int i = 0; i < 5; i++) {
                 gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Left);
@@ -423,10 +407,8 @@ public class TopLayerTests {
     [Test]
     [Category("StateManagement")]
     public void GameRunning_MultipleStateTransitions_DoesNotCrash() {
-        // Precondition: Start with no transitions
         Assert.That(testStateMachine.StateTransitions.Count, Is.EqualTo(0), "Should start with no transitions");
 
-        // Test multiple state transition triggers
         Assert.DoesNotThrow(() => {
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
@@ -436,43 +418,31 @@ public class TopLayerTests {
     }
 }
 
-// TEST-FRIENDLY StateMachine that doesn't create real states
 public class TestStateMachine : StateMachine {
     public List<string> StateTransitions = new();
     private IGameState dummyState;
 
     public TestStateMachine() : base() {
-        // Initialize with dummy state to avoid null references
         dummyState = new DummyGameState();
         ActiveState = dummyState;
-        // Don't set PreviousState to avoid issues
     }
 
     public override void SwitchState(GameStateType stateType) {
         StateTransitions.Add(stateType.ToString());
-        // Don't actually switch states - just record the call
-        Console.WriteLine($"[TestStateMachine] Would switch to: {stateType}");
     }
 
     public override void SwitchState(GameStateType stateType, object data) {
         StateTransitions.Add(stateType.ToString());
-        // Don't actually switch states - just record the call
-        Console.WriteLine($"[TestStateMachine] Would switch to: {stateType} with data");
     }
 }
 
-// DUMMY GameState that implements all IGameState methods properly
 public class DummyGameState : IGameState {
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
-        // Do nothing - stub implementation
     }
 
     public void Update() {
-        // Do nothing - stub implementation
     }
 
     public void Render(WindowContext context) {
-        // Do nothing - stub implementation
-        // Properly accepts WindowContext parameter
     }
 }
