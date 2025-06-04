@@ -113,8 +113,6 @@ public class GameRunning : IGameState {
         HazardHandler.Player = player;
         if (timer != null) {
             HazardHandler.Timer = timer;
-        } else {
-            Console.WriteLine("[GameRunning] Warning: Timer not initialized. Hazard effects may fail.");
         }
 
 
@@ -197,7 +195,6 @@ public class GameRunning : IGameState {
     public void ReduceTime(int seconds) {
         if (timer != null) {
             timer.ReduceTime(seconds);
-            Console.WriteLine($"[GameRunning] Time reduced by {seconds} seconds. New time: {timer.GetRemainingSeconds()}s");
         }
     }
 
@@ -206,7 +203,6 @@ public class GameRunning : IGameState {
     //-----------------------------------------------------
     private void OnReduceTimeEvent(ReduceTimeEvent evt) {
         timer?.ReduceTime(evt.SecondsToReduce);
-        Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
     }
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
@@ -231,7 +227,6 @@ public class GameRunning : IGameState {
     private void OnSlownessEvent(SlownessEvent evt) {
         if (evt.Player.Shape is DynamicShape shape) {
             evt.Player.ResetSpeedMultiplier();
-            Console.WriteLine($"[SlownessEvent] Speed multiplier reset to normal");
         }
     }
 
@@ -343,9 +338,6 @@ public class GameRunning : IGameState {
             PauseTimer();
             stateMachine.SwitchState(GameStateType.GamePaused);
         }
-        if (action == KeyboardAction.KeyPress && key == KeyboardKey.N) {
-            LoadLevel(LevelManager.LoadNextLevel());
-        }
         if (action == KeyboardAction.KeyPress && key == KeyboardKey.Space) {
             balls.Iterate(ball => {
                 if (!ball.IsActive && ballManagers.ContainsKey(ball)) {
@@ -353,48 +345,6 @@ public class GameRunning : IGameState {
                     gameStarted = true;
                 }
             });
-        }
-        if (action == KeyboardAction.KeyPress && key == KeyboardKey.Plus) {
-            stateMachine.SwitchState(GameStateType.GameOver, pointsManager.TotalPoints);
-        }
-        if (action == KeyboardAction.KeyPress && key == KeyboardKey.B) {
-            CreateBall();
-        }
-        if (action == KeyboardAction.KeyPress) {
-            switch (key) {
-                case KeyboardKey.Num1:
-                    Console.WriteLine("[DEBUG] Testing ExtraLife power-up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("ExtraLife"));
-                    break;
-                case KeyboardKey.Num2:
-                    Console.WriteLine("[DEBUG] Testing MoreTime Power up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("IncreaseTime"));
-                    break;
-                case KeyboardKey.Num3:
-                    Console.WriteLine("[DEBUG] Testing DoubleSpeed power-up");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("SpeedPowerUp"));
-                    break;
-                case KeyboardKey.Num4:
-                    Console.WriteLine("[DEBUG] Testing invincibilty");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("Invincible"));
-                    break;
-                case KeyboardKey.Num5:
-                    Console.WriteLine("[DEBUG] testing wide player ");
-                    gameEventBus.RegisterEvent(new PowerUpCollectedEvent("WidePowerUp"));
-                    break;
-                case KeyboardKey.Num6:
-                    Console.WriteLine("[DEBUG] Testing Slowness hazard");
-                    gameEventBus.RegisterEvent(new HazardCollectedEvent("Slowness"));
-                    break;
-                case KeyboardKey.Num7:
-                    Console.WriteLine("[DEBUG] Testing ReduceTime hazard");
-                    gameEventBus.RegisterEvent(new HazardCollectedEvent("ReduceTime"));
-                    break;
-                case KeyboardKey.Num8:
-                    Console.WriteLine("[DEBUG] Testing LoseLife hazard");
-                    gameEventBus.RegisterEvent(new HazardCollectedEvent("LoseLife"));
-                    break;
-            }
         }
     }
 }

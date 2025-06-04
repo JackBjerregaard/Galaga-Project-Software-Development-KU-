@@ -33,7 +33,6 @@ public class PowerUpBlock : Block {
                 BreakoutBus.GetBus().RegisterEvent(new AddPointsEvent(Value));
                 DeleteEntity();
 
-                Console.WriteLine($"[PowerUpBlock] Spawned {chosenType} power-up");
             }
         }
     }

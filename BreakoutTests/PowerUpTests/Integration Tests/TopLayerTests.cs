@@ -429,7 +429,7 @@ public class TopLayerTests {
         // Test multiple state transition triggers
         Assert.DoesNotThrow(() => {
             gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
-            gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Plus);
+            gameRunning.HandleKeyEvent(KeyboardAction.KeyPress, KeyboardKey.Escape);
         });
 
         Assert.That(testStateMachine.StateTransitions.Count, Is.EqualTo(2), "Should have recorded 2 transitions");

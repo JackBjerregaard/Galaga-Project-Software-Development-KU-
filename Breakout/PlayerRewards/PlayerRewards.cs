@@ -5,11 +5,10 @@ using Breakout.Events;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 /// <summary>
-/// Manages the player's accumulated points by listening to events 
+/// Manages the player's accumulated points by listening to events
 /// such as adding points and resetting points.
-/// </summary>  
+/// </summary>
 public class PointsManager {
-    private int totalPoints;
     /// <summary>
     /// Gets the current total points accumulated by the player.
     /// </summary>
@@ -18,13 +17,12 @@ public class PointsManager {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="PointsManager"/> class 
+    /// Initializes a new instance of the <see cref="PointsManager"/> class
     /// and subscribes to relevant events.
     /// </summary>
     public PointsManager() {
         BreakoutBus.GetBus().Subscribe<AddPointsEvent>(HandleAddPoints);
         BreakoutBus.GetBus().Subscribe<ResetPointsEvent>(HandleResetPoints);
-        totalPoints = 0;
     }
 
     /// <summary>
