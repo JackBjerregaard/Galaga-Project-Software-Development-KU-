@@ -57,11 +57,11 @@ public class BallSystemTests {
         blocks.AddEntity(block);
 
         // Precondition: System should be in initial state
-        Assert.That(block.Health, Is.EqualTo(1), "Precondition: Block should have full health");
-        Assert.That(block.IsDeleted(), Is.False, "Precondition: Block should not be deleted");
-        Assert.That(pointsManager.TotalPoints, Is.EqualTo(0), "Precondition: Points should be zero");
-        Assert.That(ball.IsActive, Is.False, "Precondition: Ball should be inactive");
-        Assert.That(blocks.CountEntities(), Is.EqualTo(1), "Precondition: Block container should have one block");
+        Assert.That(block.Health, Is.EqualTo(1));
+        Assert.That(block.IsDeleted(), Is.False);
+        Assert.That(pointsManager.TotalPoints, Is.EqualTo(0));
+        Assert.That(ball.IsActive, Is.False);
+        Assert.That(blocks.CountEntities(), Is.EqualTo(1));
 
         ball.Activate();
         // FIXED: Position ball OUTSIDE block bounds, moving TOWARD it
@@ -69,9 +69,9 @@ public class BallSystemTests {
         ball.ChangeDirection(new Vector2(0.015f, 0.0f)); // Moving right toward block
 
         // Precondition: Ball should be active and positioned for collision
-        Assert.That(ball.IsActive, Is.True, "Precondition: Ball should be active");
-        Assert.That(ballShape.Velocity, Is.Not.EqualTo(Vector2.Zero), "Precondition: Ball should have velocity");
-        Assert.That(ballShape.Position.X, Is.LessThan(0.5f), "Precondition: Ball should be left of block");
+        Assert.That(ball.IsActive, Is.True);
+        Assert.That(ballShape.Velocity, Is.Not.EqualTo(Vector2.Zero));
+        Assert.That(ballShape.Position.X, Is.LessThan(0.5f));
 
         // Act
         collisionSystem.HandleCollision(ball, blocks, pointsManager);
@@ -436,8 +436,8 @@ public class BallSystemTests {
         blocks.AddEntity(block);
 
         // Precondition: Block should be present
-        Assert.That(block.Health, Is.EqualTo(1), "Precondition: Block should have full health");
-        Assert.That(ball.IsActive, Is.False, "Precondition: Ball should be inactive");
+        Assert.That(block.Health, Is.EqualTo(1));
+        Assert.That(ball.IsActive, Is.False);
 
         ball.Activate();
         ball.ChangeSpeed(0.030f); // Double speed
@@ -446,16 +446,16 @@ public class BallSystemTests {
         ball.ChangeDirection(new Vector2(0.030f, 0.0f));
 
         // Precondition: Ball should have high speed
-        Assert.That(ball.Speed, Is.EqualTo(0.030f), "Precondition: Ball should have high speed");
-        Assert.That(ballShape.Velocity.Length(), Is.EqualTo(0.030f).Within(0.0001f), "Precondition: Ball velocity should match high speed");
+        Assert.That(ball.Speed, Is.EqualTo(0.030f));
+        Assert.That(ballShape.Velocity.Length(), Is.EqualTo(0.030f).Within(0.0001f));
 
         // Act
         collisionSystem.HandleCollision(ball, blocks, pointsManager);
         BreakoutBus.GetBus().ProcessEvents(); // Process events after collision
 
         // Assert
-        Assert.That(block.IsDeleted(), Is.True, "Block should be destroyed even at high speed");
-        Assert.That(pointsManager.TotalPoints, Is.EqualTo(100), "Points should be awarded even at high speed");
-        Assert.That(ballShape.Velocity.Length(), Is.EqualTo(0.030f).Within(0.0001f), "High speed should be maintained after collision");
+        Assert.That(block.IsDeleted(), Is.True);
+        Assert.That(pointsManager.TotalPoints, Is.EqualTo(100));
+        Assert.That(ballShape.Velocity.Length(), Is.EqualTo(0.030f).Within(0.0001f));
     }
 }
