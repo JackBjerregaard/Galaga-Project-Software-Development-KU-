@@ -73,7 +73,7 @@ public class Player : Entity {
     public void ResetPosition() {
         if (Shape is DynamicShape dynamicShape) {
             float playerWidth = dynamicShape.Extent.X;
-            float centerX = Utilities.ShapeUtils.GetCentreX(Shape);
+            float centerX = 0.5f - playerWidth / 2.0f; 
             float bottomY = 0.1f;
             dynamicShape.Position = new Vector2(centerX, bottomY);
         }
