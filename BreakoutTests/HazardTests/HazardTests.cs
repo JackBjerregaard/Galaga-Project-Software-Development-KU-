@@ -27,7 +27,7 @@ using NUnit.Framework;
 /// </summary>
 
 [TestFixture]
-public class HazardEffectsTests {
+public class HazardTests {
     private Player player;
     private LevelTimer gameTimer;
 
