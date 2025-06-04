@@ -176,7 +176,6 @@ public class GameRunning : IGameState {
         gameStarted = false;
         gameEventBus?.ProcessEvents();
 
-        Console.WriteLine("[GameRunning] All power-ups, entities, and balls reset");
     }
     public void CleanupStateForTransition() {
         UnsubscribeFromEvents();
@@ -209,16 +208,6 @@ public class GameRunning : IGameState {
         timer?.ReduceTime(evt.SecondsToReduce);
         Console.WriteLine($"[ReduceTimeEvent] Timer reduced by {evt.SecondsToReduce} seconds");
     }
-    private void OnAddTimeEvent(AddTimeEvent evt) {
-        if (timer != null) {
-            timer.AddTime(evt.SecondsToAdd);
-            Console.WriteLine($"[AddTimeEvent] Timer increased by {evt.SecondsToAdd} seconds. New time: {timer.GetRemainingSeconds()}s");
-        } else {
-            Console.WriteLine("[AddTimeEvent] Timer is null, cannot add time");
-        }
-    }
-
-
     private void OnLoseLifeEvent(LoseLifeEvent evt) {
         if (livesHandler.IsPlayerDead()) {
             return;
@@ -250,16 +239,12 @@ public class GameRunning : IGameState {
         gameEventBus.Subscribe<LoseLifeEvent>(OnLoseLifeEvent);
         gameEventBus.Subscribe<SlownessEvent>(OnSlownessEvent);
         gameEventBus.Subscribe<ReduceTimeEvent>(OnReduceTimeEvent);
-        /*         gameEventBus.Subscribe<AddTimeEvent>(OnAddTimeEvent);
-         */
     }
 
     private void UnsubscribeFromEvents() {
         gameEventBus.Unsubscribe<LoseLifeEvent>(OnLoseLifeEvent);
         gameEventBus.Unsubscribe<SlownessEvent>(OnSlownessEvent);
         gameEventBus.Unsubscribe<ReduceTimeEvent>(OnReduceTimeEvent);
-        /*        gameEventBus.Unsubscribe<AddTimeEvent>(OnAddTimeEvent);
-        */
         eventCoordinator?.UnsubscribeFromEvents();
     }
     //-----------------------------------------------------

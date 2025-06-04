@@ -13,9 +13,7 @@ public class PlayerEffectManager {
         if (DoubleSpeedEffect.ActiveTimers <= 0) {
             evt.Player.ResetSpeedMultiplier();
             DoubleSpeedEffect.ResetEffect();
-            Console.WriteLine("[PlayerEffectManager] All speed timers expired - effect ended");
         } else {
-            Console.WriteLine($"[PlayerEffectManager] Speed timer expired, {DoubleSpeedEffect.ActiveTimers} timers remaining");
         }
     }
 
@@ -25,9 +23,6 @@ public class PlayerEffectManager {
         if (PlayerInvincibilityEffect.ActiveTimers <= 0) {
             evt.Player.SetInvincible(false);
             PlayerInvincibilityEffect.ResetEffect();
-            Console.WriteLine("[PlayerEffectManager] Invincibility ended");
-        } else {
-            Console.WriteLine($"[PlayerEffectManager] Invincibility timer expired, {PlayerInvincibilityEffect.ActiveTimers} remaining");
         }
     }
 
@@ -43,9 +38,6 @@ public class PlayerEffectManager {
                 shape.Extent = new Vector2(evt.OriginalWidth, shape.Extent.Y);
             }
             WidePlayerEffect.ResetEffect();
-            Console.WriteLine("[PlayerEffectManager] Wide effect ended");
-        } else {
-            Console.WriteLine($"[PlayerEffectManager] Wide timer expired, {WidePlayerEffect.ActiveTimers} remaining");
         }
     }
 }

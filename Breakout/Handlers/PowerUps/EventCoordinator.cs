@@ -63,9 +63,6 @@ public class EventCoordinator {
     private void OnAddTimeEvent(AddTimeEvent evt) {
         if (timer != null) {
             timer.AddTime(evt.SecondsToAdd);
-            Console.WriteLine($"[EventCoordinator] Added {evt.SecondsToAdd} seconds. Timer now: {timer.GetRemainingSeconds()}s");
-        } else {
-            Console.WriteLine("[EventCoordinator] Timer is null, cannot add time");
         }
     }
 

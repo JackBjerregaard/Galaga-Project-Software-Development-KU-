@@ -17,10 +17,8 @@ public class IncreaseTimeEffect : IEffect {
             return;
         isApplied = true;
 
-        Console.WriteLine($"[MoreTimeEffect] Creating event with secondsToAdd={secondsToAdd}");
         var addTimeEvent = new AddTimeEvent(secondsToAdd);
         BreakoutBus.GetBus().RegisterEvent(addTimeEvent);
-        Console.WriteLine($"[MoreTimeEffect] Event registered: Adding {secondsToAdd} seconds to timer");
     }
 
 

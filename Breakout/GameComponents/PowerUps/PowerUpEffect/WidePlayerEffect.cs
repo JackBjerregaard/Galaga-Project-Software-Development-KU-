@@ -35,7 +35,6 @@ public class WidePlayerEffect : IEffect {
             shape.Position = new Vector2(newX, shape.Position.Y);
             shape.Extent = new Vector2(WIDE_WIDTH, shape.Extent.Y);
 
-            Console.WriteLine($"[WidePlayerEffect] Player width set to {WIDE_WIDTH} for {duration} seconds");
 
 
         }
@@ -48,6 +47,5 @@ public class WidePlayerEffect : IEffect {
     public static void ResetEffect() {
         isApplied = false;
         ActiveTimers = 0;
-        Console.WriteLine("Wideplayer effect reset");
     }
 }

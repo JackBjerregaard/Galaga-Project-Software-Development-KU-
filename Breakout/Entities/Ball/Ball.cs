@@ -1,7 +1,6 @@
 namespace Breakout.Entities.Ball;
 
 using System.Numerics;
-using Breakout.Utilities;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 

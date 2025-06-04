@@ -2,10 +2,8 @@ namespace Breakout.Entities;
 
 using System;
 using System.Numerics;
-using System.Security.Cryptography.X509Certificates;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
 using DIKUArcade.Input;
 
 public class Player : Entity {
@@ -64,7 +62,6 @@ public class Player : Entity {
 
     public void SetInvincible(bool invincible) {
         isInvincible = invincible;
-        Console.WriteLine($"[Player] Invincibility set to: {invincible}");
     }
 
     public bool IsInvincible() {

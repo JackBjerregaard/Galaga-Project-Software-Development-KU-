@@ -25,7 +25,6 @@ public class LivesManager {
         }
 
         UpdateLivesDisplay();
-        Console.WriteLine($"[LivesManager] Added {livesToAdd} lives");
     }
 
     private void UpdateLivesDisplay() {

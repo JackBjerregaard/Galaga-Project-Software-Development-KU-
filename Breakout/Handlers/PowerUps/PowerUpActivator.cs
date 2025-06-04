@@ -10,12 +10,10 @@ public class PowerUpActivator {
     }
 
     public void ActivatePowerUp(PowerUpCollectedEvent evt, GameContext context) {
-        Console.WriteLine($"[PowerUpActivator] Activating: {evt.Type}");
 
         try {
             var effect = powerUpFactory.CreateEffect(evt.Type);
             effect.Activate(context);
-            Console.WriteLine($"[PowerUpActivator] Success: {evt.Type}");
         } catch (ArgumentException ex) {
             Console.WriteLine($"[PowerUpActivator] Error: {ex.Message}");
         }

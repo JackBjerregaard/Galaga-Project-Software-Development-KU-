@@ -12,7 +12,6 @@ public class IncrementLivesEffect : IEffect {
             return;
         isApplied = true;
 
-        Console.WriteLine("[IncrementLivesEffect] Adding extra life");
         var addLivesEvent = new AddLivesEvent(1, 10);
         BreakoutBus.GetBus().RegisterEvent(addLivesEvent);
     }

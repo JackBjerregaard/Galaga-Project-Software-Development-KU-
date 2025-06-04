@@ -21,7 +21,6 @@ public class PlayerInvincibilityEffect : IEffect {
         context.Player.SetInvincible(true);
         ActiveTimers++;
 
-        Console.WriteLine($"[PlayerInvincibilityEffect] Player is now invincible for {duration} seconds");
 
         var endEvent = new PlayerInvincibilityEndEvent(context.Player);
         var timePeriod = TimePeriod.NewSeconds(duration);
@@ -32,6 +31,5 @@ public class PlayerInvincibilityEffect : IEffect {
     public static void ResetEffect() {
         applied = false;
         ActiveTimers = 0;
-        Console.WriteLine("[PlayerInvincibilityEffect] Effect reset");
     }
 }

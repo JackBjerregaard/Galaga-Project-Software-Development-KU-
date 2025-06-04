@@ -21,12 +21,10 @@ public class DoubleSpeedEffect : IEffect {
             applied = true;
 
         if (context.Player == null) {
-            Console.WriteLine("[DoubleSpeedEffect] ERROR: Called with null player");
             return;
         }
 
         context.Player.SpeedScalar = speedFactor;
-        Console.WriteLine($"[DoubleSpeedEffect] Speed boost applied: multiplier set to {speedFactor}");
 
         ActiveTimers++;
 
@@ -37,6 +35,5 @@ public class DoubleSpeedEffect : IEffect {
     public static void ResetEffect() {
         applied = false;
         ActiveTimers = 0;
-        Console.WriteLine("[DoubleSpeedEffect] Effect reset");
     }
 }
