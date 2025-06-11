@@ -214,7 +214,7 @@ public class GameRunning : IGameState {
             livesHandler.LoseLife();
         }
 
-
+        livesHandler.ResetLifeLossFlag();
         livesText.SetText($"Lives: {livesHandler.GetLives()}");
 
         if (livesHandler.IsPlayerDead()) {
