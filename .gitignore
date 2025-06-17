@@ -406,3 +406,5 @@ FodyWeavers.xsd
 # Ignore macOS system files
 .DS_Store
 
+# Ignore report
+BreakoutTests/Report/

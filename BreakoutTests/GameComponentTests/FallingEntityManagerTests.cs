@@ -28,12 +28,13 @@ public class FallingEntityManagerTests {
         );
         var dummyTimer = new LevelTimer(60);
         HazardHandler.Player = dummyPlayer;
-        HazardHandler.Timer = dummyTimer;/*  */
+        HazardHandler.Timer = dummyTimer;
     }
     [Test]
     public void PowerUpSpawnEvent_AddsEntity() {
         // Arrange
         var evt = new PowerUpSpawnEvent(new Vector2(0.5f, 0.8f), "SplitPowerUp");
+        Assert.That(manager.CountActiveEntities(), Is.EqualTo(0));
 
         // Act
         BreakoutBus.GetBus().RegisterEvent(evt);
@@ -46,6 +47,7 @@ public class FallingEntityManagerTests {
     public void HazardSpawnEvent_AddsEntity() {
         // Arrange
         var evt = new HazardSpawnEvent(new Vector2(0.5f, 0.8f), "LoseLife");
+        Assert.That(manager.CountActiveEntities(), Is.EqualTo(0));
 
         // Act
         BreakoutBus.GetBus().RegisterEvent(evt);
@@ -61,7 +63,7 @@ public class FallingEntityManagerTests {
         BreakoutBus.GetBus().RegisterEvent(evt);
         BreakoutBus.GetBus().ProcessEvents();
 
-        var beforeY = manager.GetFirstEntityY(); // you’ll need to expose this
+        var beforeY = manager.GetFirstEntityY();
         manager.Update(dummyPlayer);
         var afterY = manager.GetFirstEntityY();
 
